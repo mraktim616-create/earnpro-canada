@@ -86,7 +86,7 @@ db.exec(`
 function ensureColumn(table, col, defSql) {
   const cols = db.prepare(`PRAGMA table_info(${table})`).all().map(c => c.name);
   if (!cols.includes(col)) {
-    db.exec(`ALTER TABLE ${table} ADD COLUMN ${col}${defSql}`);
+    db.exec(`ALTER TABLE ${table} ADD COLUMN ${col} ${defSql}`);
   }
 }
 ensureColumn('users', 'referral_count', 'INTEGER NOT NULL DEFAULT 0');
@@ -387,4 +387,71 @@ app.post('/api/admin/users/:id/moderate', authAdmin, (req, res) => {
   const nextBlk = (blocked === 0 || blocked === 1) ? blocked : user.blocked;
 
   db.prepare(`
-    UPDATE users SET balance
+    UPDATE users SET balance = ?, verified = ?, blocked = ? WHERE id = ?
+  `).run(nextBal, nextVer, nextBlk, user.id);
+  res.json({ ok: true });
+});
+
+app.post('/api/admin/verifications/:id', authAdmin, (req, res) => {
+  const status = req.body?.approve ? 'approved' : 'rejected';
+  const ver = db.prepare(`SELECT * FROM verifications WHERE id = ?`).get(req.params.id);
+  if (!ver) return res.status(404).json({ error: 'Not found' });
+  const tx = db.transaction(() => {
+    db.prepare(`UPDATE verifications SET status = ? WHERE id = ?`).run(status, ver.id);
+    if (status === 'approved') db.prepare(`UPDATE users SET verified = 1 WHERE id = ?`).run(ver.user_id);
+  });
+  tx();
+  res.json({ ok: true, status });
+});
+
+app.post('/api/admin/withdrawals/:id', authAdmin, (req, res) => {
+  const { status, refund } = req.body || {};
+  const wd = db.prepare(`SELECT * FROM withdrawals WHERE id = ?`).get(req.params.id);
+  if (!wd) return res.status(404).json({ error: 'Not found' });
+  const nextStatus = ['approved', 'rejected', 'paid'].includes(status) ? status : 'approved';
+  const tx = db.transaction(() => {
+    db.prepare(`UPDATE withdrawals SET status = ? WHERE id = ?`).run(nextStatus, wd.id);
+    if (nextStatus === 'rejected' && refund && wd.status !== 'rejected') {
+      db.prepare(`UPDATE users SET balance = ROUND(balance + ?, 2) WHERE id = ?`).run(wd.amount, wd.user_id);
+    }
+  });
+  tx();
+  res.json({ ok: true, status: nextStatus });
+});
+
+app.post('/api/admin/settings', authAdmin, (req, res) => {
+  const link = String(req.body?.telegramLink ?? req.body?.link ?? '').trim().slice(0, 240);
+  const binanceId = String(req.body?.adminBinanceId ?? DEFAULT_BINANCE_ID).trim().slice(0, 40);
+  const quizReward = Number(req.body?.quizReward);
+  const dailyQuizCap = Number(req.body?.dailyQuizCap);
+
+  const tx = db.transaction(() => {
+    db.prepare(`INSERT OR REPLACE INTO settings (key, value) VALUES ('telegram_link', ?)`).run(link);
+    if (binanceId) db.prepare(`INSERT OR REPLACE INTO settings (key, value) VALUES ('binance_id', ?)`).run(binanceId);
+    if (Number.isFinite(quizReward) && quizReward >= 0 && quizReward <= 20) {
+      db.prepare(`INSERT OR REPLACE INTO settings (key, value) VALUES ('quiz_reward', ?)`).run(String(quizReward));
+    }
+    if (Number.isFinite(dailyQuizCap) && dailyQuizCap >= 0 && dailyQuizCap <= 100) {
+      db.prepare(`INSERT OR REPLACE INTO settings (key, value) VALUES ('daily_quiz_cap', ?)`).run(String(dailyQuizCap));
+    }
+  });
+  tx();
+  res.json({ ok: true });
+});
+
+app.post('/api/admin/telegram', authAdmin, (req, res) => {
+  const link = String(req.body?.link || '').trim().slice(0, 240);
+  db.prepare(`INSERT OR REPLACE INTO settings (key, value) VALUES ('telegram_link', ?)`).run(link);
+  res.json({ ok: true, link });
+});
+
+app.get('*', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'index.html'));
+});
+
+app.use((err, req, res, next) => {
+  console.error(err);
+  res.status(500).json({ error: 'Internal server error' });
+});
+
+app.listen(PORT, () => console.log(`EarnPro-Canada server running on port ${PORT}`));
