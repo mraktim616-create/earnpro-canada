@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -27,7 +27,7 @@
       padding-bottom: 88px;
       min-height: 100vh;
     }
-    .wrap { max-width: 540px; margin: 0 auto; padding: 14px; }
+    .wrap { max-width: 560px; margin: 0 auto; padding: 14px; }
     .topbar {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
       background: rgba(14,24,36,.92); backdrop-filter: blur(10px);
@@ -37,7 +37,8 @@
     .brand { display: flex; align-items: center; gap: 10px; }
     .logo {
       width: 38px; height: 38px; border-radius: 12px;
-      background: linear-gradient(135deg, #10b981, #047857);
+      background: linear-gradient(135deg, #d93829, #991b1b);
+      border: 1px solid rgba(255,255,255,.22);
       display: grid; place-items: center; font-weight: 800; font-size: 18px;
     }
     .top-right { display: flex; align-items: center; gap: 8px; }
@@ -49,10 +50,9 @@
     .hero {
       background: linear-gradient(135deg, #0b3d38 0%, #0d1b2c 72%);
       border: 1px solid #1e6258; border-radius: 22px; padding: 18px; margin-bottom: 12px;
-      box-shadow: 0 12px 32px rgba(0,0,0,.35);
     }
     .hero-top { display: flex; justify-content: space-between; gap: 10px; }
-    .big-bal { font-size: 36px; font-weight: 800; color: #6ee7b7; margin: 4px 0; letter-spacing: -.5px; }
+    .big-bal { font-size: 36px; font-weight: 800; color: #6ee7b7; margin: 4px 0; }
     .ref-banner {
       background: linear-gradient(135deg, rgba(16,185,129,.2), rgba(59,130,246,.14));
       border: 1px solid rgba(52,211,153,.45); border-radius: 18px; padding: 14px; margin-bottom: 12px;
@@ -63,7 +63,8 @@
       background: rgba(245,158,11,.15); color: #fcd34d; border: 1px solid rgba(245,158,11,.35);
     }
     .badge.ok { background: rgba(16,185,129,.16); color: #6ee7b7; border-color: rgba(16,185,129,.38); }
-    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+    .badge.bad { background: rgba(239,68,68,.16); color: #fca5a5; border-color: rgba(239,68,68,.38); }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
     .stat {
       background: rgba(6,12,19,.6); border: 1px solid rgba(255,255,255,.08);
       border-radius: 14px; padding: 10px; text-align: center;
@@ -79,6 +80,10 @@
     .notice {
       background: rgba(59,130,246,.08); border: 1px solid rgba(59,130,246,.28);
       border-radius: 14px; padding: 12px; margin-bottom: 12px;
+    }
+    .audit-box {
+      background: rgba(16,185,129,.08); border: 1px solid rgba(16,185,129,.32);
+      border-radius: 14px; padding: 10px 12px; margin-bottom: 12px; font-size: 12px;
     }
     .v-box {
       background: var(--card-2); border: 1px solid var(--line);
@@ -96,7 +101,7 @@
     .drop img { max-width: 100%; max-height: 180px; border-radius: 10px; margin-top: 8px; display: block; margin-inline: auto; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
     .item { background: var(--card-2); border: 1px solid var(--line); border-radius: 14px; padding: 12px; margin-bottom: 10px; overflow-wrap: anywhere; }
-    .row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     input, select, button {
       width: 100%; border-radius: 12px; border: 1px solid var(--line);
       background: var(--bg); color: var(--text); padding: 11px 12px; font: inherit; margin-bottom: 10px;
@@ -106,12 +111,15 @@
     button:disabled { opacity: .55; cursor: not-allowed; }
     button.green { background: var(--green); color: #052e16; }
     button.red { background: var(--red); color: #fff; }
+    button.amber { background: var(--amber); color: #241600; }
     button.ghost { background: var(--card-2); border: 1px solid var(--line); color: var(--text); }
-    button.mini { width: auto; margin: 0; padding: 9px 12px; font-size: 12px; }
+    button.mini { width: auto; margin: 0; padding: 8px 11px; font-size: 12px; }
     .opt-btn { text-align: left; background: var(--card-2); border: 1px solid var(--line); }
-    .opt-btn:hover:not(:disabled) { border-color: var(--green); }
     .muted { color: var(--muted); font-size: 13px; }
     .hidden { display: none !important; }
+    .subtabs { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+    .subtabs button { width: auto; margin: 0; padding: 8px 12px; font-size: 12px; background: var(--card-2); border: 1px solid var(--line); color: var(--muted); }
+    .subtabs button.active { background: rgba(16,185,129,.18); border-color: var(--green); color: #6ee7b7; }
     .nav {
       position: fixed; left: 0; right: 0; bottom: 0;
       background: rgba(9,16,25,.95); backdrop-filter: blur(10px); border-top: 1px solid var(--line);
@@ -135,13 +143,13 @@
         <div class="logo">🍁</div>
         <div>
           <div style="font-weight:800">EarnPro Canada</div>
-          <div class="muted" id="apiStatus">কানেক্টিং...</div>
+          <div class="muted" id="apiStatus">API Live</div>
         </div>
       </div>
       <div class="top-right">
         <select id="langSelect" aria-label="Language">
-          <option value="bn">বাংলা</option>
           <option value="en">English</option>
+          <option value="bn">বাংলা</option>
           <option value="hi">हिन्दी</option>
           <option value="ar">العربية</option>
           <option value="fr">Français</option>
@@ -152,17 +160,15 @@
     </div>
 
     <div id="authBox" class="card">
-      <h3 id="authTitle" style="margin-top:0">লগইন / রেজিস্টার</h3>
-      <div class="notice" style="margin-bottom:12px">
-        <b>🔥 রেফার প্রোগ্রাম:</b> প্রতিটি সফল রেফারে <b>$1.00</b> বোনাস!
-      </div>
-      <input id="authName" placeholder="নাম (রেজিস্টারের জন্য)" autocomplete="name" />
-      <input id="authEmail" type="email" placeholder="ইমেইল" autocomplete="email" />
-      <input id="authPass" type="password" placeholder="পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)" autocomplete="current-password" />
-      <input id="authRef" placeholder="রেফারেল কোড (ঐচ্ছিক)" />
+      <h3 id="authTitle" style="margin-top:0">Sign In / Create Account</h3>
+      <div class="notice" id="authRefBanner"><b>Referral Program:</b> Earn <b>$1.00 USD</b> per verified referral.</div>
+      <input id="authName" placeholder="Full Name (for registration)" autocomplete="name" />
+      <input id="authEmail" type="email" placeholder="Email Address" autocomplete="email" />
+      <input id="authPass" type="password" placeholder="Password (min. 6 characters)" autocomplete="current-password" />
+      <input id="authRef" placeholder="Referral Code (optional)" />
       <div class="row">
-        <button id="btnLogin" class="green" style="flex:1" onclick="doAuth('login', this)">লগইন</button>
-        <button id="btnReg" style="flex:1" onclick="doAuth('register', this)">রেজিস্টার</button>
+        <button id="btnLogin" class="green" style="flex:1" onclick="doAuth('login', this)">Sign In</button>
+        <button id="btnReg" style="flex:1" onclick="doAuth('register', this)">Register</button>
       </div>
     </div>
 
@@ -171,7 +177,7 @@
         <div class="hero">
           <div class="hero-top">
             <div>
-              <div class="muted" id="lblBal">মোট ব্যালেন্স (USD)</div>
+              <div class="muted" id="lblBal">Total Balance (CAD/USD)</div>
               <div class="big-bal" id="heroBal">$0.00</div>
               <div class="muted" id="userEmail">-</div>
             </div>
@@ -183,48 +189,48 @@
           <div class="bar"><i id="goalBar" style="width:0%"></i></div>
           <div class="row" style="justify-content:space-between;margin-top:6px">
             <span class="muted" id="goalText">$0.00 / $20.00</span>
-            <button class="ghost mini" style="padding:4px 10px" onclick="refreshMe(true)">রিফ্রেশ</button>
+            <button class="ghost mini" style="padding:4px 10px" id="btnRefresh" onclick="refreshMe(true)">Refresh</button>
           </div>
           <div class="stats">
-            <div class="stat"><small id="lblQuiz">আজকের কুইজ</small><strong id="statQuiz">$0.00 / $1.00</strong></div>
-            <div class="stat"><small id="lblRef">রেফার কোড</small><strong id="statRef">-</strong></div>
-            <div class="stat"><small id="lblMin">উইথড্র সীমা</small><strong>$20.00</strong></div>
+            <div class="stat"><small id="lblQuiz">Today Quiz</small><strong id="statQuiz">$0.00 / $1.00</strong></div>
+            <div class="stat"><small id="lblRef">Ref Code</small><strong id="statRef">-</strong></div>
+            <div class="stat"><small id="lblRefs">Referrals</small><strong id="statRefs">0</strong></div>
           </div>
         </div>
 
         <div class="ref-banner">
           <div class="row" style="justify-content:space-between;align-items:center">
             <div>
-              <div class="muted">মূল আকর্ষণ • Referral Program</div>
-              <div class="ref-price">$1.00 / রেফার</div>
+              <div class="muted" id="lblRefSub">Featured • Referral Program</div>
+              <div class="ref-price">$1.00 / Referral</div>
             </div>
-            <button class="green mini" onclick="switchTab('ref')">লিংক নিন</button>
+            <button class="green mini" id="btnRefGo" onclick="switchTab('ref')">Get Link</button>
           </div>
         </div>
 
         <div class="grid-2">
           <div class="card" style="margin:0">
-            <div style="font-weight:700">ডেইলি কুইজ</div>
-            <div class="muted" style="margin:6px 0 10px">যেকোনো অপশনে ফিক্সড আয়</div>
-            <button onclick="switchTab('quiz')">কুইজ খুলুন</button>
+            <div style="font-weight:700" id="lblQuizCard">Daily Quiz</div>
+            <div class="muted" style="margin:6px 0 10px" id="lblQuizSub">Fixed daily reward</div>
+            <button id="btnQuizGo" onclick="switchTab('quiz')">Open Quiz</button>
           </div>
           <div class="card" style="margin:0">
-            <div style="font-weight:700" id="lblTg">টেলিগ্রাম কমিউনিটি</div>
-            <div class="muted" style="margin:6px 0 10px" id="tgLabel">অপেক্ষমাণ</div>
-            <button class="green" onclick="openTg()">ফলো করুন</button>
+            <div style="font-weight:700" id="lblTg">Telegram Community</div>
+            <div class="muted" style="margin:6px 0 10px" id="tgLabel">Pending</div>
+            <button class="green" id="btnTgGo" onclick="openTg()">Join</button>
           </div>
         </div>
 
         <div id="homeReadyBanner" class="card hidden" style="margin-top:12px;border-color:rgba(16,185,129,.45)">
-          <b>🎉 $20.00 লক্ষ্য পূর্ণ হয়েছে!</b>
-          <div class="muted" style="margin:6px 0 10px">উইথড্র ও ভেরিফিকেশন সম্পন্ন করতে উইথড্র ট্যাবে যান।</div>
-          <button class="green" onclick="switchTab('withdraw')">উইথড্র অপশনে যান</button>
+          <b id="lblReadyTitle">$20.00 Threshold Reached</b>
+          <div class="muted" style="margin:6px 0 10px" id="lblReadySub">Complete verification & payout inside the Withdraw tab.</div>
+          <button class="green" id="btnReadyGo" onclick="switchTab('withdraw')">Go to Withdraw</button>
         </div>
       </section>
 
       <section id="tab-tasks" class="hidden">
         <div class="card">
-          <h3 style="margin-top:0">ভেরিফিকেশন হিস্ট্রি</h3>
+          <h3 id="lblVerHist" style="margin-top:0">Verification History</h3>
           <div id="verifyHistory"></div>
         </div>
       </section>
@@ -232,10 +238,10 @@
       <section id="tab-quiz" class="hidden">
         <div class="card">
           <div class="row" style="justify-content:space-between;align-items:center">
-            <h3 id="quizTitle" style="margin:0">ডেইলি কুইজ</h3>
+            <h3 id="quizTitle" style="margin:0">Daily Quiz</h3>
             <span class="pill" id="quizPoolPill">$0.00 / $1.00</span>
           </div>
-          <div class="muted" style="margin:8px 0 12px">যেকোনো একটি অপশন সিলেক্ট করলেই ফিক্সড অ্যামাউন্ট যোগ হবে (দিনে একবার)।</div>
+          <div class="muted" id="quizSub" style="margin:8px 0 12px">Select any option to claim the fixed daily reward (once per day).</div>
           <div id="quizList"></div>
         </div>
       </section>
@@ -243,83 +249,117 @@
       <section id="tab-ref" class="hidden">
         <div class="ref-banner">
           <div class="muted">Referral Earnings</div>
-          <div class="ref-price">$1.00 প্রতি রেফারে</div>
-          <div class="muted" style="margin-top:4px">বন্ধুদের লিংক শেয়ার করুন—ইনকামের প্রধান মাধ্যম রেফার প্রোগ্রাম।</div>
+          <div class="ref-price">$1.00 per Referral</div>
+          <div class="muted" id="refDesc" style="margin-top:4px">Share your invite link—referrals are the primary earning stream.</div>
         </div>
         <div class="card">
-          <h3 style="margin-top:0">আপনার রেফারেল লিংক</h3>
+          <h3 id="lblRefLink" style="margin-top:0">Your Referral Link</h3>
           <input id="refInput" readonly />
-          <button class="green" onclick="copyRef()">লিংক কপি করুন</button>
+          <button class="green" id="btnCopyRef" onclick="copyRef()">Copy Link</button>
         </div>
       </section>
 
       <section id="tab-withdraw" class="hidden">
         <div class="card">
-          <h3 style="margin-top:0">উইথড্র রিকোয়েস্ট</h3>
+          <h3 id="lblWdTitle" style="margin-top:0">Withdrawal Request</h3>
           <div id="wdLockedBox" class="notice">
-            <b>🔒 উইথড্র এখনো লক আছে</b>
+            <b id="lblWdLocked">Withdrawal Locked</b>
             <div class="muted" id="wdLockedText" style="margin-top:4px"></div>
           </div>
 
           <div id="wdVerifyBox" class="v-box hidden" style="margin-bottom:12px">
             <div class="row" style="justify-content:space-between;align-items:center">
-              <strong>অ্যাকাউন্ট ভেরিফিকেশন ($1.50 কস্টিং ফি)</strong>
+              <strong>Account Verification ($1.50 Fee)</strong>
               <span class="badge">Required at $20</span>
             </div>
             <p class="muted" style="margin:8px 0 0">
-              $20 পূর্ণ হওয়ায় কস্টিং খরচ বাবদ <b>$1.50</b> (১৫০ টাকা সমমূল্যের USDT) নিচের Binance Pay ID-তে সেন্ড করে স্ক্রিনশট আপলোড করুন।
+              Send <b>$1.50 USD</b> (~150 BDT equivalent USDT) costing fee to Binance Pay ID below and upload proof.
             </p>
             <div class="pay-row">
               <div class="pay-id" id="payIdText">1000095239</div>
-              <button class="green mini" onclick="copyPayId()">কপি</button>
+              <button class="green mini" onclick="copyPayId()">Copy</button>
             </div>
             <label class="drop">
-              পেমেন্ট প্রুফ স্ক্রিনশট আপলোড করুন (JPG, PNG)
+              Upload Payment Proof (JPG, PNG)
               <input id="proofInput" type="file" accept="image/*" hidden />
               <img id="proofPreview" class="hidden" alt="Proof" />
             </label>
-            <input id="proofNote" placeholder="আপনার Binance ID / TxID / নোট" />
-            <button class="green" onclick="submitVerify(this)">ভেরিফিকেশন পাঠান</button>
+            <input id="proofNote" placeholder="Your Binance UID / TxID / Note" />
+            <button class="green" onclick="submitVerify(this)">Submit Verification</button>
           </div>
 
           <div id="wdForm" class="hidden">
-            <select id="wdMethod">
-              <option value="Binance Pay">Binance Pay</option>
+            <label class="muted" id="lblWdMethod">Payout Method</label>
+            <select id="wdMethod" onchange="updateDestPlaceholder()">
+              <option value="Binance Pay">Binance Pay (UID)</option>
               <option value="USDT (TRC20)">USDT (TRC20)</option>
             </select>
-            <input id="wdCurrency" value="USD" placeholder="Currency" />
-            <input id="wdDest" placeholder="Binance ID / Wallet / Email" />
-            <input id="wdAmount" type="number" step="0.01" min="20" placeholder="Amount ($20+)" />
-            <button id="btnWithdraw" class="green" onclick="requestWithdraw(this)">উইথড্র পাঠান</button>
+            <input id="wdCurrency" value="USD" placeholder="Currency (USD)" />
+            <input id="wdDest" placeholder="Enter your Binance UID (e.g. 123456789)" inputmode="numeric" />
+            <input id="wdAmount" type="number" step="0.01" min="20" placeholder="Amount ($20.00 min)" />
+            <button id="btnWithdraw" class="green" onclick="requestWithdraw(this)">Submit Withdrawal</button>
           </div>
         </div>
         <div class="card">
-          <h4 style="margin-top:0">উইথড্র হিস্ট্রি</h4>
+          <h4 id="lblWdHist" style="margin-top:0">Withdrawal History</h4>
           <div id="wdHistory"></div>
         </div>
       </section>
 
       <section id="tab-admin" class="hidden">
         <div class="card">
-          <h3 style="margin-top:0">অ্যাডমিন প্যানেল</h3>
+          <h3 style="margin-top:0">Admin Moderation Console</h3>
           <div id="adminLogin">
-            <div class="muted" style="margin-bottom:8px">ডিফল্ট পাসওয়ার্ড: <code>#Raktim121</code> (env-এ <code>ADMIN_PASS</code> থাকলে সেটাই দিন)</div>
-            <input id="adminPassInput" type="password" placeholder="Admin Password" />
-            <button onclick="adminLogin(this)">লগইন</button>
+            <input id="adminPassInput" type="password" placeholder="Enter Admin Passcode" autocomplete="off" />
+            <button onclick="adminLogin(this)">Authenticate</button>
           </div>
           <div id="adminPanel" class="hidden">
-            <div class="row">
+            <div class="row" style="margin-bottom:10px">
               <button class="green mini" onclick="loadAdmin(true)">Sync DB</button>
-              <button class="red mini" onclick="logout()">Logout</button>
+              <button class="red mini" onclick="adminLogout()">Lock Session</button>
             </div>
-            <input id="tgInput" placeholder="Telegram Channel Link (https://t.me/...)" />
-            <input id="payInput" placeholder="Admin Binance Pay ID (1000095239)" />
-            <button class="ghost" onclick="saveSettings(this)">Save Settings</button>
+            <div id="adminAuditLog" class="audit-box hidden"></div>
             <div id="adminStats" class="stats" style="margin-bottom:12px"></div>
-            <input id="adminSearch" placeholder="Search user email or IP" oninput="filterAdminUsers()" />
-            <div id="adminUsers"></div>
-            <div id="adminVerifies"></div>
-            <div id="adminWithdraws"></div>
+
+            <div class="subtabs" id="adminSubtabs">
+              <button class="active" data-sub="users" onclick="switchAdminSub('users')">Users</button>
+              <button data-sub="verifies" onclick="switchAdminSub('verifies')">Verifications</button>
+              <button data-sub="withdraws" onclick="switchAdminSub('withdraws')">Withdrawals</button>
+              <button data-sub="settings" onclick="switchAdminSub('settings')">Settings</button>
+            </div>
+
+            <div id="admin-sub-users">
+              <input id="adminSearch" placeholder="Search email, IP, device, ref_code" oninput="filterAdminUsers()" />
+              <div id="adminUsers"></div>
+            </div>
+
+            <div id="admin-sub-verifies" class="hidden">
+              <div id="adminVerifies"></div>
+            </div>
+
+            <div id="admin-sub-withdraws" class="hidden">
+              <div id="adminWithdraws"></div>
+            </div>
+
+            <div id="admin-sub-settings" class="hidden">
+              <div class="card" style="margin:0">
+                <label class="muted">Telegram Channel Link</label>
+                <input id="tgInput" placeholder="https://t.me/yourchannel" />
+                <label class="muted">Admin Binance Pay ID</label>
+                <input id="payInput" placeholder="1000095239" />
+                <div class="grid-2" style="margin-bottom:0">
+                  <div>
+                    <label class="muted">Quiz Reward (USD)</label>
+                    <input id="quizRewardInput" type="number" step="0.05" min="0" max="20" />
+                  </div>
+                  <div>
+                    <label class="muted">Daily Quiz Cap (USD)</label>
+                    <input id="quizCapInput" type="number" step="0.1" min="0" max="100" />
+                  </div>
+                </div>
+                <button class="green" onclick="saveSettings(this)">Save All Settings</button>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -327,57 +367,93 @@
   </div>
 
   <nav class="nav" id="bottomNav">
-    <button class="active" data-tab="home" onclick="switchTab('home')">হোম</button>
-    <button data-tab="tasks" onclick="switchTab('tasks')">টাস্ক</button>
-    <button data-tab="quiz" onclick="switchTab('quiz')">কুইজ</button>
-    <button data-tab="ref" onclick="switchTab('ref')">রেফার</button>
-    <button data-tab="withdraw" onclick="switchTab('withdraw')">উইথড্র</button>
-    <button data-tab="admin" onclick="switchTab('admin')">অ্যাডমিন</button>
+    <button class="active" data-tab="home" onclick="switchTab('home')">Home</button>
+    <button data-tab="tasks" onclick="switchTab('tasks')">Tasks</button>
+    <button data-tab="quiz" onclick="switchTab('quiz')">Quiz</button>
+    <button data-tab="ref" onclick="switchTab('ref')">Refer</button>
+    <button data-tab="withdraw" onclick="switchTab('withdraw')">Withdraw</button>
+    <button data-tab="admin" onclick="switchTab('admin')">Admin</button>
   </nav>
 
   <script>
     const API = '';
-    const DAILY_QUIZ_CAP = 1.00;
-    const FIXED_QUIZ_REWARD = 0.25;
+    let DAILY_QUIZ_CAP = 1.00;
+    let FIXED_QUIZ_REWARD = 0.25;
 
     const I18N = {
-      bn: { authTitle: 'লগইন / রেজিস্টার', login: 'লগইন', reg: 'রেজিস্টার', bal: 'মোট ব্যালেন্স (USD)', quiz: 'আজকের কুইজ', ref: 'রেফার কোড', min: 'উইথড্র সীমা', tg: 'টেলিগ্রাম কমিউনিটি', quizTitle: 'ডেইলি কুইজ' },
-      en: { authTitle: 'Login / Register', login: 'Log in', reg: 'Register', bal: 'Total Balance (USD)', quiz: 'Today Quiz', ref: 'Ref Code', min: 'Min Withdraw', tg: 'Telegram Community', quizTitle: 'Daily Quiz' },
-      hi: { authTitle: 'लॉगिन / रजिस्टर', login: 'लॉग इन', reg: 'रजिस्टर', bal: 'कुल बैलेंस (USD)', quiz: 'आज का क्विज़', ref: 'रेफर कोड', min: 'न्यूनतम निकासी', tg: 'टेलीग्राम समुदाय', quizTitle: 'डेली क्विज़' },
-      ar: { authTitle: 'تسجيل الدخول / إنشاء حساب', login: 'دخول', reg: 'تسجيل', bal: 'الرصيد الكلي (USD)', quiz: 'اختبار اليوم', ref: 'رمز الإحالة', min: 'الحد الأدنى', tg: 'مجتمع تيليجرام', quizTitle: 'الاختبار اليومي' },
-      fr: { authTitle: 'Connexion / Inscription', login: 'Connexion', reg: 'Inscription', bal: 'Solde total (USD)', quiz: 'Quiz du jour', ref: 'Code parrainage', min: 'Retrait min.', tg: 'Communauté Telegram', quizTitle: 'Quiz quotidien' },
-      es: { authTitle: 'Iniciar sesión / Registro', login: 'Entrar', reg: 'Registrarse', bal: 'Saldo total (USD)', quiz: 'Quiz de hoy', ref: 'Código ref.', min: 'Retiro mín.', tg: 'Comunidad Telegram', quizTitle: 'Quiz diario' }
+      en: {
+        authTitle: 'Sign In / Create Account',
+        authRefBanner: '<b>Referral Program:</b> Earn <b>$1.00 USD</b> per verified referral.',
+        namePh: 'Full Name (for registration)', emailPh: 'Email Address', passPh: 'Password (min. 6 characters)', refPh: 'Referral Code (optional)',
+        login: 'Sign In', reg: 'Register', bal: 'Total Balance (CAD/USD)', quiz: 'Today Quiz', ref: 'Ref Code', refs: 'Referrals',
+        tg: 'Telegram Community', tgPending: 'Pending', tgActive: 'Active', quizTitle: 'Daily Quiz',
+        nav: ['Home', 'Tasks', 'Quiz', 'Refer', 'Withdraw', 'Admin'],
+        wdTitle: 'Withdrawal Request', wdBtn: 'Submit Withdrawal', wdHist: 'Withdrawal History', verHist: 'Verification History'
+      },
+      bn: {
+        authTitle: 'লগইন / অ্যাকাউন্ট তৈরি',
+        authRefBanner: '<b>রেফার প্রোগ্রাম:</b> প্রতিটি সফল রেফারে <b>$1.00 USD</b> বোনাস।',
+        namePh: 'পূর্ণ নাম', emailPh: 'ইমেইল অ্যাড্রেস', passPh: 'পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)', refPh: 'রেফারেল কোড (ঐচ্ছিক)',
+        login: 'লগইন', reg: 'রেজিস্টার', bal: 'মোট ব্যালেন্স', quiz: 'আজকের কুইজ', ref: 'রেফার কোড', refs: 'মোট রেফার',
+        tg: 'টেলিগ্রাম কমিউনিটি', tgPending: 'অপেক্ষমাণ', tgActive: 'সক্রিয়', quizTitle: 'ডেইলি কুইজ',
+        nav: ['হোম', 'টাস্ক', 'কুইজ', 'রেফার', 'উইথড্র', 'অ্যাডমিন'],
+        wdTitle: 'উইথড্র রিকোয়েস্ট', wdBtn: 'উইথড্র পাঠান', wdHist: 'উইথড্র হিস্ট্রি', verHist: 'ভেরিফিকেশন হিস্ট্রি'
+      },
+      hi: {
+        authTitle: 'Sign In / Register', authRefBanner: '<b>Referral Program:</b> $1.00 per referral.',
+        namePh: 'Full Name', emailPh: 'Email Address', passPh: 'Password (min. 6)', refPh: 'Referral Code',
+        login: 'Sign In', reg: 'Register', bal: 'Total Balance', quiz: 'Today Quiz', ref: 'Ref Code', refs: 'Referrals',
+        tg: 'Telegram Community', tgPending: 'Pending', tgActive: 'Active', quizTitle: 'Daily Quiz',
+        nav: ['Home', 'Tasks', 'Quiz', 'Refer', 'Withdraw', 'Admin'],
+        wdTitle: 'Withdrawal Request', wdBtn: 'Submit Withdrawal', wdHist: 'Withdrawal History', verHist: 'Verification History'
+      },
+      ar: {
+        authTitle: 'تسجيل الدخول / إنشاء حساب', authRefBanner: '<b>Referral Program:</b> $1.00 per referral.',
+        namePh: 'الاسم الكامل', emailPh: 'البريد الإلكتروني', passPh: 'كلمة المرور', refPh: 'رمز الإحالة',
+        login: 'دخول', reg: 'تسجيل', bal: 'الرصيد الكلي', quiz: 'اختبار اليوم', ref: 'رمز الإحالة', refs: 'الإحالات',
+        tg: 'مجتمع تيليجرام', tgPending: 'قيد الانتظار', tgActive: 'نشط', quizTitle: 'الاختبار اليومي',
+        nav: ['الرئيسية', 'المهام', 'اختبار', 'إحالة', 'سحب', 'إدارة'],
+        wdTitle: 'طلب سحب', wdBtn: 'إرسال السحب', wdHist: 'سجل السحب', verHist: 'سجل التحقق'
+      },
+      fr: {
+        authTitle: 'Connexion / Inscription', authRefBanner: '<b>Programme de parrainage :</b> 1,00 $ par filleul.',
+        namePh: 'Nom complet', emailPh: 'Adresse e-mail', passPh: 'Mot de passe (6+)', refPh: 'Code parrainage',
+        login: 'Connexion', reg: 'Inscription', bal: 'Solde total', quiz: 'Quiz du jour', ref: 'Code réf.', refs: 'Parrainages',
+        tg: 'Communauté Telegram', tgPending: 'En attente', tgActive: 'Actif', quizTitle: 'Quiz quotidien',
+        nav: ['Accueil', 'Tâches', 'Quiz', 'Parrain.', 'Retrait', 'Admin'],
+        wdTitle: 'Demande de retrait', wdBtn: 'Envoyer le retrait', wdHist: 'Historique des retraits', verHist: 'Historique vérif.'
+      },
+      es: {
+        authTitle: 'Iniciar sesión / Registro', authRefBanner: '<b>Programa de referidos:</b> $1.00 por referido.',
+        namePh: 'Nombre completo', emailPh: 'Correo electrónico', passPh: 'Contraseña (6+)', refPh: 'Código referido',
+        login: 'Entrar', reg: 'Registrarse', bal: 'Saldo total', quiz: 'Quiz de hoy', ref: 'Cód. ref.', refs: 'Referidos',
+        tg: 'Comunidad Telegram', tgPending: 'Pendiente', tgActive: 'Activo', quizTitle: 'Quiz diario',
+        nav: ['Inicio', 'Tareas', 'Quiz', 'Referir', 'Retirar', 'Admin'],
+        wdTitle: 'Solicitud de retiro', wdBtn: 'Enviar retiro', wdHist: 'Historial de retiros', verHist: 'Historial verif.'
+      }
     };
 
     const QUIZZES = [
-      { id: 'q1', q: 'কানাডার রাজধানী কোনটি?', opts: ['Toronto', 'Ottawa', 'Vancouver'], reward: FIXED_QUIZ_REWARD },
-      { id: 'q2', q: 'বিশ্বের দ্রুততম রেফার বোনাস কোন অ্যাপে?', opts: ['EarnPro $1', 'Option B', 'Option C'], reward: FIXED_QUIZ_REWARD },
-      { id: 'q3', q: 'উইথড্র করার সর্বনিম্ন ব্যালেন্স কত?', opts: ['$10.00', '$20.00', '$50.00'], reward: FIXED_QUIZ_REWARD },
-      { id: 'q4', q: 'আজকের বোনাস পিক করুন', opts: ['Option 1', 'Option 2', 'Option 3'], reward: FIXED_QUIZ_REWARD }
+      { id: 'q1', q: 'What is the capital city of Canada?', opts: ['Toronto', 'Ottawa', 'Vancouver'] },
+      { id: 'q2', q: 'Which reward program pays $1.00 per referral?', opts: ['EarnPro Canada', 'Option B', 'Option C'] },
+      { id: 'q3', q: 'What is the minimum withdrawal threshold?', opts: ['$10.00', '$20.00', '$50.00'] },
+      { id: 'q4', q: 'Claim today’s bonus pick', opts: ['Pick A', 'Pick B', 'Pick C'] }
     ];
 
     const safeParse = (raw, fb) => { try { return raw ? JSON.parse(raw) : fb; } catch { return fb; } };
     const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
 
-    function detectLangByTz() {
-      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
-      if (/Dhaka/i.test(tz)) return 'bn';
-      if (/Kolkata|Calcutta/i.test(tz)) return 'hi';
-      if (/Riyadh|Dubai|Qatar|Kuwait|Cairo|Amman|Baghdad/i.test(tz)) return 'ar';
-      if (/Paris|Montreal|Brussels/i.test(tz)) return 'fr';
-      if (/Madrid|Mexico|Bogota|Lima|Buenos_Aires/i.test(tz)) return 'es';
-      return 'en';
-    }
-
-    let lang = localStorage.getItem('ep_lang') || detectLangByTz();
+    let lang = localStorage.getItem('ep_lang') || 'en';
     let token = localStorage.getItem('ep_token') || '';
     let user = safeParse(localStorage.getItem('ep_user'), null);
-    let adminPass = localStorage.getItem('ep_admin') || '';
+    let adminPass = sessionStorage.getItem('ep_admin_sess') || '';
     let payId = '1000095239';
     let tgLink = '';
     let proofBase64 = '';
     let busy = false;
     let adminCache = null;
+    let serverClaimedToday = [];
+    let auditLogs = [];
 
     const todayKey = () => new Date().toISOString().slice(0, 10);
     const getQuizState = () => safeParse(localStorage.getItem('ep_qstate_' + todayKey()), { claimedIds: [], earned: 0 });
@@ -392,23 +468,55 @@
       el.textContent = String(msg || '');
       el.style.display = 'block';
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => { el.style.display = 'none'; }, 2500);
+      toastTimer = setTimeout(() => { el.style.display = 'none'; }, 2600);
+    }
+
+    function pushAudit(text) {
+      const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      auditLogs.unshift(`[${time}] ${text}`);
+      auditLogs = auditLogs.slice(0, 5);
+      const box = document.getElementById('adminAuditLog');
+      box.classList.remove('hidden');
+      box.innerHTML = '<b>Last Actions:</b><br>' + auditLogs.map(x => esc(x)).join('<br>');
+    }
+
+    function updateDestPlaceholder() {
+      const method = document.getElementById('wdMethod').value;
+      const inp = document.getElementById('wdDest');
+      if (method === 'Binance Pay') {
+        inp.placeholder = 'Enter your Binance UID (e.g. 123456789)';
+        inp.inputMode = 'numeric';
+      } else {
+        inp.placeholder = 'Enter USDT (TRC20) wallet address';
+        inp.inputMode = 'text';
+      }
     }
 
     function applyLang() {
-      const d = I18N[lang] || I18N.bn;
+      const d = I18N[lang] || I18N.en;
       document.documentElement.lang = lang;
       document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
       document.getElementById('langSelect').value = lang;
       document.getElementById('authTitle').textContent = d.authTitle;
+      document.getElementById('authRefBanner').innerHTML = d.authRefBanner;
+      document.getElementById('authName').placeholder = d.namePh;
+      document.getElementById('authEmail').placeholder = d.emailPh;
+      document.getElementById('authPass').placeholder = d.passPh;
+      document.getElementById('authRef').placeholder = d.refPh;
       document.getElementById('btnLogin').textContent = d.login;
       document.getElementById('btnReg').textContent = d.reg;
       document.getElementById('lblBal').textContent = d.bal;
       document.getElementById('lblQuiz').textContent = d.quiz;
       document.getElementById('lblRef').textContent = d.ref;
-      document.getElementById('lblMin').textContent = d.min;
+      document.getElementById('lblRefs').textContent = d.refs;
       document.getElementById('lblTg').textContent = d.tg;
       document.getElementById('quizTitle').textContent = d.quizTitle;
+      document.getElementById('lblWdTitle').textContent = d.wdTitle;
+      document.getElementById('btnWithdraw').textContent = d.wdBtn;
+      document.getElementById('lblWdHist').textContent = d.wdHist;
+      document.getElementById('lblVerHist').textContent = d.verHist;
+      document.querySelectorAll('#bottomNav button').forEach((b, i) => { if (d.nav[i]) b.textContent = d.nav[i]; });
+      render();
     }
 
     document.getElementById('langSelect').addEventListener('change', e => {
@@ -432,6 +540,13 @@
       if (name === 'admin' && adminPass) loadAdmin();
     }
 
+    function switchAdminSub(sub) {
+      ['users', 'verifies', 'withdraws', 'settings'].forEach(k => {
+        document.getElementById('admin-sub-' + k).classList.toggle('hidden', k !== sub);
+      });
+      document.querySelectorAll('#adminSubtabs button').forEach(b => b.classList.toggle('active', b.dataset.sub === sub));
+    }
+
     function saveSession(nextToken, nextUser) {
       token = nextToken || '';
       user = nextUser || null;
@@ -440,6 +555,7 @@
     }
 
     function render() {
+      const d = I18N[lang] || I18N.en;
       const loggedIn = Boolean(token && user);
       document.getElementById('authBox').classList.toggle('hidden', loggedIn);
       document.getElementById('appBox').classList.toggle('hidden', !loggedIn);
@@ -447,8 +563,8 @@
 
       const balNum = Number(user.balance || 0);
       const bal = balNum.toFixed(2);
-      const qs = getQuizState();
-      const earnedToday = Math.min(DAILY_QUIZ_CAP, Number(qs.earned || 0));
+      const serverEarned = serverClaimedToday.reduce((a, b) => a + Number(b.reward || 0), 0);
+      const earnedToday = Math.min(DAILY_QUIZ_CAP, serverEarned || Number(getQuizState().earned || 0));
 
       document.getElementById('topBal').textContent = '$' + bal;
       document.getElementById('heroBal').textContent = '$' + bal;
@@ -459,36 +575,40 @@
       document.getElementById('statQuiz').textContent = `$${earnedToday.toFixed(2)} / $${DAILY_QUIZ_CAP.toFixed(2)}`;
       document.getElementById('quizPoolPill').textContent = `$${earnedToday.toFixed(2)} / $${DAILY_QUIZ_CAP.toFixed(2)}`;
       document.getElementById('statRef').textContent = user.ref_code || '-';
+      document.getElementById('statRefs').textContent = Number(user.referral_count || 0);
       document.getElementById('refInput').value = `${location.origin}/?ref=${encodeURIComponent(user.ref_code || '')}`;
       document.getElementById('payIdText').textContent = payId;
+      document.getElementById('tgLabel').textContent = tgLink ? d.tgActive : d.tgPending;
 
       const vb = document.getElementById('verBadge');
-      vb.textContent = user.verified ? 'Verified' : 'Unverified';
-      vb.className = 'badge' + (user.verified ? ' ok' : '');
+      if (user.blocked) { vb.textContent = 'Blocked'; vb.className = 'badge bad'; }
+      else if (user.verified) { vb.textContent = 'Verified'; vb.className = 'badge ok'; }
+      else { vb.textContent = 'Unverified'; vb.className = 'badge'; }
 
       const reachedMin = balNum >= 20;
       const isVerified = Boolean(user.verified);
       document.getElementById('homeReadyBanner').classList.toggle('hidden', !reachedMin);
       document.getElementById('wdLockedBox').classList.toggle('hidden', reachedMin);
-      document.getElementById('wdLockedText').textContent =
-        `উইথড্র চালু হতে আরও $${(20 - balNum).toFixed(2)} লাগবে (সর্বনিম্ন $20.00)।`;
-
+      document.getElementById('wdLockedText').textContent = `Need $${(20 - balNum).toFixed(2)} more to unlock withdrawals ($20.00 min).`;
       document.getElementById('wdVerifyBox').classList.toggle('hidden', !(reachedMin && !isVerified));
       document.getElementById('wdForm').classList.toggle('hidden', !(reachedMin && isVerified));
     }
 
     function renderQuizzes() {
       const qs = getQuizState();
-      const capReached = Number(qs.earned || 0) >= DAILY_QUIZ_CAP;
+      const claimedSet = new Set([...qs.claimedIds, ...serverClaimedToday.map(x => x.quiz_id)]);
+      const serverEarned = serverClaimedToday.reduce((a, b) => a + Number(b.reward || 0), 0);
+      const capReached = (serverEarned || Number(qs.earned || 0)) >= DAILY_QUIZ_CAP;
+
       document.getElementById('quizList').innerHTML = QUIZZES.map(z => {
-        const isDone = qs.claimedIds.includes(z.id) || capReached;
+        const isDone = claimedSet.has(z.id) || capReached;
         return `
           <div class="item">
-            <b>${esc(z.q)}</b> <span class="muted">(+$${z.reward.toFixed(2)})</span>
+            <b>${esc(z.q)}</b> <span class="muted">(+$${FIXED_QUIZ_REWARD.toFixed(2)})</span>
             <div style="margin-top:8px">
-              ${z.opts.map(o => `<button class="opt-btn" ${isDone ? 'disabled' : ''} onclick="claimAnyOption('${z.id}', ${z.reward}, this)">${esc(o)}</button>`).join('')}
+              ${z.opts.map(o => `<button class="opt-btn" ${isDone ? 'disabled' : ''} onclick="claimAnyOption('${z.id}', this)">${esc(o)}</button>`).join('')}
             </div>
-            <div class="muted">${qs.claimedIds.includes(z.id) ? 'আজকের ক্লেইম সম্পন্ন' : (capReached ? 'আজকের ফিক্সড লিমিট শেষ' : 'যেকোনো একটা সিলেক্ট করুন')}</div>
+            <div class="muted">${claimedSet.has(z.id) ? 'Claimed today' : (capReached ? 'Daily cap reached' : 'Tap any option to claim')}</div>
           </div>
         `;
       }).join('');
@@ -501,6 +621,8 @@
         const r = await fetch(API + '/api/health');
         const d = await readJson(r);
         if (d.adminBinanceId) payId = String(d.adminBinanceId);
+        if (Number(d.quizReward) >= 0) FIXED_QUIZ_REWARD = Number(d.quizReward);
+        if (Number(d.dailyQuizCap) > 0) DAILY_QUIZ_CAP = Number(d.dailyQuizCap);
         document.getElementById('apiStatus').textContent = r.ok ? 'API Live' : 'Offline';
         render();
       } catch { document.getElementById('apiStatus').textContent = 'Offline'; }
@@ -511,25 +633,25 @@
         const r = await fetch(API + '/api/telegram');
         const d = await readJson(r);
         tgLink = d.link || '';
-        document.getElementById('tgLabel').textContent = d.active || tgLink ? 'সক্রিয়' : 'পরে অ্যাডমিন থেকে দিন';
+        render();
       } catch {}
     }
 
     function openTg() {
-      if (!tgLink || !/^https?:\/\//i.test(tgLink)) return toast('অ্যাডমিন প্যানেলে টেলিগ্রাম লিংক সেট করুন');
+      if (!tgLink || !/^https?:\/\//i.test(tgLink)) return toast('Telegram link not configured yet');
       window.open(tgLink, '_blank', 'noopener,noreferrer');
     }
 
     async function copyText(val, okMsg) {
-      try { await navigator.clipboard.writeText(val); toast(okMsg); } catch { toast('কপি করা যায়নি'); }
+      try { await navigator.clipboard.writeText(val); toast(okMsg); } catch { toast('Copy failed'); }
     }
-    function copyPayId() { copyText(payId, 'Binance Pay ID কপি হয়েছে'); }
-    function copyRef() { copyText(document.getElementById('refInput').value, 'রেফারেল লিংক কপি হয়েছে'); }
+    function copyPayId() { copyText(payId, 'Binance Pay ID copied'); }
+    function copyRef() { copyText(document.getElementById('refInput').value, 'Referral link copied'); }
 
     document.getElementById('proofInput').addEventListener('change', e => {
       const file = e.target.files?.[0];
       if (!file) return;
-      if (file.size > 5 * 1024 * 1024) return toast('ফাইল ৫MB-এর কম হতে হবে');
+      if (file.size > 5 * 1024 * 1024) return toast('File must be under 5MB');
       const reader = new FileReader();
       reader.onload = () => {
         const img = new Image();
@@ -563,21 +685,20 @@
         const password = document.getElementById('authPass').value;
         const refCode = document.getElementById('authRef').value.trim();
         const r = await fetch(`${API}/api/auth/${mode}`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             name, email, password, refCode,
             deviceName: navigator.userAgent.slice(0, 80),
-            timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'
+            timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || 'America/Toronto'
           })
         });
         const d = await readJson(r);
-        if (!r.ok || !d.token) return toast(d.error || 'লগইন/রেজিস্টার ব্যর্থ');
+        if (!r.ok || !d.token) return toast(d.error || 'Authentication failed');
         saveSession(d.token, d.user || { email, balance: 0, verified: 0, quiz_count: 0, ref_code: '' });
         switchTab('home');
         render();
         await refreshMe(false);
-        toast(mode === 'register' ? 'অ্যাকাউন্ট তৈরি হয়েছে' : 'লগইন সফল');
+        toast(mode === 'register' ? 'Account created' : 'Signed in');
       });
     }
 
@@ -586,42 +707,39 @@
       try {
         const r = await fetch(`${API}/api/me`, { headers: { Authorization: 'Bearer ' + token } });
         const d = await readJson(r);
-        if (r.status === 401 || r.status === 403) { logout(); return toast(d.error || 'সেশন শেষ'); }
+        if (r.status === 401 || r.status === 403) { logout(); return toast(d.error || 'Session expired'); }
         if (!r.ok) return;
         if (d.adminBinanceId) payId = String(d.adminBinanceId);
-        if (d.user) saveSession(token, d.user);
-        render();
-        document.getElementById('verifyHistory').innerHTML = (d.verifications || []).map(v =>
-          `<div class="item"><b>#${esc(v.id)}</b> • ${esc(v.status)}<div class="muted">${esc(v.proof_note || '')}</div></div>`
-        ).join('') || '<div class="muted">কোনো রিকোয়েস্ট নেই</div>';
-        document.getElementById('wdHistory').innerHTML = (d.withdrawals || []).map(w =>
-          `<div class="item"><b>$${Number(w.amount || 0).toFixed(2)}</b> (${esc(w.method)}) • ${esc(w.status)}<div class="muted">${esc(w.destination)}</div></div>`
-        ).join('') || '<div class="muted">কোনো উইথড্র নেই</div>';
-        if (showToast) toast('আপডেট হয়েছে');
-      } catch {}
-    }
-
-    async function claimAnyOption(qid, reward, btn) {
-      const qs = getQuizState();
-      const remaining = Number((DAILY_QUIZ_CAP - Number(qs.earned || 0)).toFixed(2));
-      if (qs.claimedIds.includes(qid) || remaining <= 0) return toast('আজকের কুইজ লিমিট পূর্ণ');
-      const amt = Math.min(reward, remaining);
-
-      await runBusy(btn, async () => {
-        const r = await fetch(`${API}/api/quiz/claim`, {
-          method: 'POST',
-          headers: authHeaders(),
-          body: JSON.stringify({ quizId: qid, amount: amt })
-        });
-        const d = await readJson(r);
-        if (!r.ok) return toast(d.error || 'ক্লেইম ব্যর্থ');
-        qs.claimedIds.push(qid);
-        qs.earned = Number((Number(qs.earned || 0) + amt).toFixed(2));
-        setQuizState(qs);
+        if (Number(d.quizReward) >= 0) FIXED_QUIZ_REWARD = Number(d.quizReward);
+        if (Number(d.dailyQuizCap) > 0) DAILY_QUIZ_CAP = Number(d.dailyQuizCap);
+        serverClaimedToday = Array.isArray(d.claimedToday) ? d.claimedToday : [];
         if (d.user) saveSession(token, d.user);
         render();
         renderQuizzes();
-        toast(`+$${amt.toFixed(2)} যোগ হয়েছে`);
+        document.getElementById('verifyHistory').innerHTML = (d.verifications || []).map(v =>
+          `<div class="item"><b>#${esc(v.id)}</b> • <span class="badge">${esc(v.status)}</span><div class="muted">${esc(v.proof_note || '')}</div></div>`
+        ).join('') || '<div class="muted">No verification requests</div>';
+        document.getElementById('wdHistory').innerHTML = (d.withdrawals || []).map(w =>
+          `<div class="item"><b>$${Number(w.amount || 0).toFixed(2)}</b> (${esc(w.method)}) • <span class="badge">${esc(w.status)}</span><div class="muted">UID/Addr: ${esc(w.destination)}</div></div>`
+        ).join('') || '<div class="muted">No withdrawals yet</div>';
+        if (showToast) toast('Balance synced');
+      } catch {}
+    }
+
+    async function claimAnyOption(qid, btn) {
+      await runBusy(btn, async () => {
+        const r = await fetch(`${API}/api/quiz/claim`, {
+          method: 'POST', headers: authHeaders(), body: JSON.stringify({ quizId: qid })
+        });
+        const d = await readJson(r);
+        if (!r.ok) return toast(d.error || 'Claim failed');
+        const qs = getQuizState();
+        if (!qs.claimedIds.includes(qid)) qs.claimedIds.push(qid);
+        qs.earned = Number((Number(qs.earned || 0) + Number(d.reward || 0)).toFixed(2));
+        setQuizState(qs);
+        if (d.user) saveSession(token, d.user);
+        await refreshMe(false);
+        toast(`+$${Number(d.reward || 0).toFixed(2)} credited`);
       });
     }
 
@@ -629,56 +747,71 @@
       await runBusy(btn, async () => {
         const note = document.getElementById('proofNote').value.trim();
         const r = await fetch(`${API}/api/verify/submit`, {
-          method: 'POST',
-          headers: authHeaders(),
+          method: 'POST', headers: authHeaders(),
           body: JSON.stringify({ proofNote: note, proofImage: proofBase64 || null })
         });
         const d = await readJson(r);
-        if (!r.ok) return toast(d.error || 'ভেরিফিকেশন ব্যর্থ');
+        if (!r.ok) return toast(d.error || 'Verification failed');
         proofBase64 = '';
         document.getElementById('proofInput').value = '';
         document.getElementById('proofPreview').classList.add('hidden');
         document.getElementById('proofNote').value = '';
         await refreshMe(false);
-        toast('ভেরিফিকেশন পেন্ডিং হয়েছে');
+        toast('Verification submitted');
       });
     }
 
     async function requestWithdraw(btn) {
       await runBusy(btn, async () => {
+        const method = document.getElementById('wdMethod').value;
         const amount = Number(document.getElementById('wdAmount').value);
         const destination = document.getElementById('wdDest').value.trim();
-        if (!destination || !Number.isFinite(amount) || amount < 20) return toast('সর্বনিম্ন $20 ও সঠিক তথ্য দিন');
+        if (method === 'Binance Pay' && !/^\d{6,14}$/.test(destination)) {
+          return toast('Enter a valid Binance UID (6–14 digits)');
+        }
+        if (!destination || !Number.isFinite(amount) || amount < 20) {
+          return toast('Minimum $20.00 and valid UID/address required');
+        }
         const r = await fetch(`${API}/api/withdraw`, {
-          method: 'POST',
-          headers: authHeaders(),
+          method: 'POST', headers: authHeaders(),
           body: JSON.stringify({
-            method: document.getElementById('wdMethod').value,
+            method,
             currency: document.getElementById('wdCurrency').value.trim() || 'USD',
-            destination,
-            amount
+            destination, amount
           })
         });
         const d = await readJson(r);
-        if (!r.ok) return toast(d.error || 'উইথড্র ব্যর্থ');
+        if (!r.ok) return toast(d.error || 'Withdrawal failed');
         document.getElementById('wdAmount').value = '';
         await refreshMe(false);
-        toast('উইথড্র পেন্ডিং হয়েছে');
+        toast('Withdrawal submitted');
       });
     }
 
     async function adminLogin(btn) {
       await runBusy(btn, async () => {
         const pass = document.getElementById('adminPassInput').value;
+        document.getElementById('adminPassInput').value = '';
         const r = await fetch(`${API}/api/admin/overview`, { headers: { 'x-admin-pass': pass } });
         const d = await readJson(r);
-        if (!r.ok) return toast(d.error || 'ভুল পাসওয়ার্ড');
+        if (!r.ok) return toast(d.error || 'Invalid passcode');
         adminPass = pass;
-        localStorage.setItem('ep_admin', adminPass);
+        sessionStorage.setItem('ep_admin_sess', adminPass);
         document.getElementById('adminLogin').classList.add('hidden');
         document.getElementById('adminPanel').classList.remove('hidden');
+        pushAudit('Admin session unlocked');
         renderAdmin(d);
       });
+    }
+
+    function adminLogout() {
+      adminPass = '';
+      sessionStorage.removeItem('ep_admin_sess');
+      adminCache = null;
+      auditLogs = [];
+      document.getElementById('adminAuditLog').classList.add('hidden');
+      document.getElementById('adminPanel').classList.add('hidden');
+      document.getElementById('adminLogin').classList.remove('hidden');
     }
 
     async function loadAdmin(showToast = false) {
@@ -686,11 +819,12 @@
       try {
         const r = await fetch(`${API}/api/admin/overview`, { headers: { 'x-admin-pass': adminPass } });
         const d = await readJson(r);
+        if (r.status === 403) return adminLogout();
         if (!r.ok) return;
         document.getElementById('adminLogin').classList.add('hidden');
         document.getElementById('adminPanel').classList.remove('hidden');
         renderAdmin(d);
-        if (showToast) toast('DB Sync হয়েছে');
+        if (showToast) { pushAudit('Database synced'); toast('Synced'); }
       } catch {}
     }
 
@@ -698,93 +832,140 @@
       adminCache = d;
       document.getElementById('tgInput').value = d.telegramLink || '';
       document.getElementById('payInput').value = d.adminBinanceId || payId;
+      document.getElementById('quizRewardInput').value = d.quizReward ?? FIXED_QUIZ_REWARD;
+      document.getElementById('quizCapInput').value = d.dailyQuizCap ?? DAILY_QUIZ_CAP;
+
       const users = d.users || [];
       const pendingWd = (d.withdrawals || []).filter(w => w.status === 'pending').length;
+      const pendingVer = (d.verifications || []).filter(v => v.status === 'pending').length;
       document.getElementById('adminStats').innerHTML = `
         <div class="stat"><small>Users</small><strong>${users.length}</strong></div>
+        <div class="stat"><small>Pending Verify</small><strong>${pendingVer}</strong></div>
         <div class="stat"><small>Pending WD</small><strong>${pendingWd}</strong></div>
-        <div class="stat"><small>Verifies</small><strong>${(d.verifications || []).length}</strong></div>
       `;
       filterAdminUsers();
 
-      document.getElementById('adminVerifies').innerHTML = '<h4>Verifications</h4>' + (d.verifications || []).map(v => {
+      document.getElementById('adminVerifies').innerHTML = (d.verifications || []).map(v => {
         const imgHtml = v.proof_image && /^data:image\/(png|jpeg|jpg|webp);base64,/i.test(v.proof_image)
-          ? `<img src="${v.proof_image}" style="max-width:100%;max-height:180px;border-radius:10px;margin-top:8px" alt="Proof" />` : '';
-        return `<div class="item"><b>${esc(v.email)}</b> • ${esc(v.status)}<div class="muted">${esc(v.proof_note || '')}</div>${imgHtml}
+          ? `<a href="${v.proof_image}" target="_blank" rel="noopener"><img src="${v.proof_image}" style="max-width:100%;max-height:200px;border-radius:10px;margin-top:8px;display:block" alt="Proof" /></a>` : '';
+        const cls = v.status === 'approved' ? 'badge ok' : (v.status === 'rejected' ? 'badge bad' : 'badge');
+        return `<div class="item">
+          <b>${esc(v.email)}</b> • <span class="${cls}">${esc(v.status.toUpperCase())}</span>
+          <div class="muted" style="margin-top:4px">Pay ID: ${esc(v.binance_id || payId)} • Note: ${esc(v.proof_note || '-')}</div>
+          ${imgHtml}
           <div class="row" style="margin-top:8px">
-            <button class="green mini" onclick="decideVer(${Number(v.id)}, true)">Approve</button>
-            <button class="red mini" onclick="decideVer(${Number(v.id)}, false)">Reject</button>
-          </div></div>`;
-      }).join('');
+            <button class="green mini" onclick="decideVer(${Number(v.id)}, true, '${esc(v.email)}')">Approve</button>
+            <button class="red mini" onclick="decideVer(${Number(v.id)}, false, '${esc(v.email)}')">Reject</button>
+          </div>
+        </div>`;
+      }).join('') || '<div class="muted">No verifications</div>';
 
-      document.getElementById('adminWithdraws').innerHTML = '<h4>Withdrawals</h4>' + (d.withdrawals || []).map(w => `
-        <div class="item"><b>${esc(w.email)}</b> • $${Number(w.amount || 0).toFixed(2)} • ${esc(w.status)}
-          <div class="muted">${esc(w.method)} — ${esc(w.destination)}</div>
+      document.getElementById('adminWithdraws').innerHTML = (d.withdrawals || []).map(w => {
+        const cls = w.status === 'paid' || w.status === 'approved' ? 'badge ok' : (w.status === 'rejected' ? 'badge bad' : 'badge');
+        return `<div class="item">
+          <b>${esc(w.email)}</b> • $${Number(w.amount || 0).toFixed(2)} (Net $${Number(w.net_amount || 0).toFixed(2)}) • <span class="${cls}">${esc(w.status.toUpperCase())}</span>
+          <div class="muted">${esc(w.method)} — UID/Addr: <b>${esc(w.destination)}</b></div>
           <div class="row" style="margin-top:8px">
-            <button class="green mini" onclick="decideWd(${Number(w.id)}, 'paid', false)">Paid</button>
-            <button class="red mini" onclick="decideWd(${Number(w.id)}, 'rejected', true)">Reject & Refund</button>
-          </div></div>`).join('');
+            <button class="amber mini" onclick="decideWd(${Number(w.id)}, 'approved', false, '${esc(w.email)}')">Approve</button>
+            <button class="green mini" onclick="decideWd(${Number(w.id)}, 'paid', false, '${esc(w.email)}')">Paid</button>
+            <button class="red mini" onclick="decideWd(${Number(w.id)}, 'rejected', true, '${esc(w.email)}')">Reject & Refund</button>
+          </div>
+        </div>`;
+      }).join('') || '<div class="muted">No withdrawals</div>';
     }
 
     function filterAdminUsers() {
       if (!adminCache) return;
-      const q = (document.getElementById('adminSearch').value || '').toLowerCase();
+      const q = (document.getElementById('adminSearch').value || '').toLowerCase().trim();
       const users = (adminCache.users || []).filter(u =>
-        String(u.email || '').toLowerCase().includes(q) || String(u.ip_address || '').toLowerCase().includes(q)
+        [u.email, u.name, u.ip_address, u.device_name, u.ref_code].some(v => String(v || '').toLowerCase().includes(q))
       );
-      document.getElementById('adminUsers').innerHTML = '<h4>Users</h4>' + users.map(u => {
-        const nextBal = (Number(u.balance || 0) + 1).toFixed(2);
-        return `<div class="item">
-          <b>${esc(u.email)}</b> (ID #${esc(u.id)})
-          <div class="muted">$${Number(u.balance || 0).toFixed(2)} • IP: ${esc(u.ip_address || '-')} • Device: ${esc(u.device_name || '-')}</div>
-          <div class="muted">${u.blocked ? 'Blocked' : 'Active'} • ${u.verified ? 'Verified' : 'Unverified'}</div>
+      document.getElementById('adminUsers').innerHTML = users.map(u => `
+        <div class="item">
+          <div class="row" style="justify-content:space-between">
+            <b>${esc(u.email)}</b>
+            <span class="muted">ID #${esc(u.id)} • Refs: ${Number(u.referral_count || 0)}</span>
+          </div>
+          <div class="muted" style="margin-top:4px">
+            Balance: <b>$${Number(u.balance || 0).toFixed(2)}</b> • Ref: ${esc(u.ref_code)} • ${u.verified ? 'Verified' : 'Unverified'} • ${u.blocked ? 'Blocked' : 'Active'}
+          </div>
+          <div class="muted">IP: ${esc(u.ip_address || '-')} • TZ: ${esc(u.timezone || '-')} • VPN: ${u.vpn_flag ? 'Yes' : 'No'}</div>
           <div class="row" style="margin-top:8px">
-            <button class="red mini" onclick="modUser(${Number(u.id)}, { blocked: ${u.blocked ? 0 : 1} })">${u.blocked ? 'Unblock' : 'Block'}</button>
-            <button class="mini" onclick="modUser(${Number(u.id)}, { balance: ${nextBal} })">+$1</button>
-            <button class="green mini" onclick="modUser(${Number(u.id)}, { verified: 1 })">Verify</button>
-          </div></div>`;
-      }).join('');
+            <button class="red mini" onclick="modUser(${Number(u.id)}, { blocked: ${u.blocked ? 0 : 1} }, '${u.blocked ? 'Unblocked' : 'Blocked'} #${Number(u.id)}')">${u.blocked ? 'Unblock' : 'Block'}</button>
+            <button class="green mini" onclick="modUser(${Number(u.id)}, { verified: ${u.verified ? 0 : 1} }, '${u.verified ? 'Unverified' : 'Verified'} #${Number(u.id)}')">${u.verified ? 'Unverify' : 'Verify'}</button>
+            <button class="mini" onclick="setExactBalance(${Number(u.id)}, ${Number(u.balance || 0)})">Set Balance</button>
+          </div>
+        </div>
+      `).join('') || '<div class="muted">No users found</div>';
     }
 
-    async function modUser(id, body) {
+    async function setExactBalance(id, currentBal) {
+      const raw = prompt(`New exact balance (USD) for user #${id}:`, Number(currentBal).toFixed(2));
+      if (raw === null) return;
+      const val = Number(raw);
+      if (!Number.isFinite(val) || val < 0) return toast('Invalid balance');
+      await modUser(id, { balance: val }, `Balance set to $${val.toFixed(2)} for #${id}`);
+    }
+
+    async function modUser(id, body, label) {
       const r = await fetch(`${API}/api/admin/users/${id}/moderate`, {
         method: 'POST', headers: { 'Content-Type': 'application/json', 'x-admin-pass': adminPass }, body: JSON.stringify(body)
       });
-      if (!r.ok) return toast('আপডেট ব্যর্থ');
-      await loadAdmin(false); await refreshMe(false); toast('আপডেট হয়েছে');
+      if (!r.ok) return toast('Update failed');
+      pushAudit(label || `Updated user #${id}`);
+      await loadAdmin(false);
+      await refreshMe(false);
+      toast(label || 'Updated');
     }
 
-    async function decideVer(id, approve) {
+    async function decideVer(id, approve, email) {
       const r = await fetch(`${API}/api/admin/verifications/${id}`, {
         method: 'POST', headers: { 'Content-Type': 'application/json', 'x-admin-pass': adminPass }, body: JSON.stringify({ approve })
       });
-      if (!r.ok) return toast('ব্যর্থ');
-      await loadAdmin(false); toast(approve ? 'Approved' : 'Rejected');
+      if (!r.ok) return toast('Action failed');
+      const msg = `${approve ? 'APPROVED' : 'REJECTED'} verification #${id} (${email})`;
+      pushAudit(msg);
+      await loadAdmin(false);
+      await refreshMe(false);
+      toast(msg);
     }
 
-    async function decideWd(id, status, refund) {
+    async function decideWd(id, status, refund, email) {
       const r = await fetch(`${API}/api/admin/withdrawals/${id}`, {
         method: 'POST', headers: { 'Content-Type': 'application/json', 'x-admin-pass': adminPass }, body: JSON.stringify({ status, refund })
       });
-      if (!r.ok) return toast('ব্যর্থ');
-      await loadAdmin(false); await refreshMe(false); toast('Updated');
+      if (!r.ok) return toast('Action failed');
+      const msg = `${status.toUpperCase()}${refund ? ' + REFUNDED' : ''} WD #${id} (${email})`;
+      pushAudit(msg);
+      await loadAdmin(false);
+      await refreshMe(false);
+      toast(msg);
     }
 
     async function saveSettings(btn) {
       await runBusy(btn, async () => {
-        const link = document.getElementById('tgInput').value.trim();
-        const nextPay = document.getElementById('payInput').value.trim() || '1000095239';
-        const r = await fetch(`${API}/api/admin/telegram`, {
-          method: 'POST', headers: { 'Content-Type': 'application/json', 'x-admin-pass': adminPass }, body: JSON.stringify({ link })
+        const telegramLink = document.getElementById('tgInput').value.trim();
+        const adminBinanceId = document.getElementById('payInput').value.trim() || '1000095239';
+        const quizReward = Number(document.getElementById('quizRewardInput').value);
+        const dailyQuizCap = Number(document.getElementById('quizCapInput').value);
+
+        const r = await fetch(`${API}/api/admin/settings`, {
+          method: 'POST', headers: { 'Content-Type': 'application/json', 'x-admin-pass': adminPass },
+          body: JSON.stringify({ telegramLink, adminBinanceId, quizReward, dailyQuizCap })
         });
-        if (!r.ok) return toast('সেভ ব্যর্থ');
-        payId = nextPay;
-        render(); await loadTg(); toast('সেটিংস সেভ হয়েছে');
+        if (!r.ok) return toast('Save failed');
+        payId = adminBinanceId;
+        pushAudit('Saved app settings');
+        await checkHealth();
+        await loadTg();
+        await loadAdmin(false);
+        toast('Settings saved');
       });
     }
 
-    function logout() { saveSession('', null); switchTab('home'); render(); }
+    function logout() { saveSession('', null); serverClaimedToday = []; switchTab('home'); render(); }
 
+    updateDestPlaceholder();
     applyLang();
     checkHealth();
     loadTg();
