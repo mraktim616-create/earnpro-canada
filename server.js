@@ -2,103 +2,111 @@ require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 const crypto = require('crypto');
+const fs = require('fs');
 const path = require('path');
 const jwt = require('jsonwebtoken');
-const Database = require('better-sqlite3');
+const { createClient } = require('@libsql/client');
 
 const app = express();
-const dbPath = process.env.DB_PATH || path.join(__dirname, 'earnpro.db');
-const db = new Database(dbPath);
-
-db.pragma('journal_mode = WAL');
-db.pragma('busy_timeout = 5000');
-db.pragma('foreign_keys = ON');
-
 const PORT = process.env.PORT || 3000;
 const JWT_SECRET = process.env.JWT_SECRET || 'earnpro_canada_change_me';
 const ADMIN_PASS = process.env.ADMIN_PASS || '#Raktim121';
 const DEFAULT_BINANCE_ID = process.env.ADMIN_BINANCE_ID || '1000095239';
+
+const tursoUrl = process.env.TURSO_DATABASE_URL;
+const tursoToken = process.env.TURSO_AUTH_TOKEN;
+if (!tursoUrl || !tursoToken) {
+  console.error('Missing TURSO_DATABASE_URL or TURSO_AUTH_TOKEN');
+  process.exit(1);
+}
+
+const db = createClient({ url: tursoUrl, authToken: tursoToken });
 
 app.set('trust proxy', true);
 app.use(cors());
 app.use(express.json({ limit: '6mb' }));
 app.use(express.static(path.join(__dirname, 'public')));
 
-db.exec(`
-  CREATE TABLE IF NOT EXISTS users (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    email TEXT UNIQUE NOT NULL,
-    name TEXT NOT NULL,
-    password_hash TEXT NOT NULL,
-    balance REAL NOT NULL DEFAULT 0,
-    verified INTEGER NOT NULL DEFAULT 0,
-    blocked INTEGER NOT NULL DEFAULT 0,
-    ref_code TEXT UNIQUE NOT NULL,
-    referred_by TEXT,
-    referral_count INTEGER NOT NULL DEFAULT 0,
-    ip_address TEXT,
-    device_name TEXT,
-    device_fp TEXT,
-    timezone TEXT,
-    vpn_flag INTEGER NOT NULL DEFAULT 0,
-    quiz_count INTEGER NOT NULL DEFAULT 0,
-    created_at TEXT DEFAULT CURRENT_TIMESTAMP
-  );
+function escapeHtml(s) {
+  return String(s || '').replace(/[&<>"']/g, c => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[c]));
+}
 
-  CREATE TABLE IF NOT EXISTS quiz_claims (
-    user_id INTEGER NOT NULL,
-    quiz_id TEXT NOT NULL,
-    day TEXT NOT NULL,
-    reward REAL NOT NULL DEFAULT 0.25,
-    created_at TEXT DEFAULT CURRENT_TIMESTAMP,
-    PRIMARY KEY (user_id, quiz_id, day)
-  );
+async function initDb() {
+  const statements = [
+    `CREATE TABLE IF NOT EXISTS users (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      email TEXT UNIQUE NOT NULL,
+      name TEXT NOT NULL,
+      password_hash TEXT NOT NULL,
+      balance REAL NOT NULL DEFAULT 0,
+      verified INTEGER NOT NULL DEFAULT 0,
+      blocked INTEGER NOT NULL DEFAULT 0,
+      ref_code TEXT UNIQUE NOT NULL,
+      referred_by TEXT,
+      referral_count INTEGER NOT NULL DEFAULT 0,
+      ip_address TEXT,
+      device_name TEXT,
+      device_fp TEXT,
+      timezone TEXT,
+      vpn_flag INTEGER NOT NULL DEFAULT 0,
+      quiz_count INTEGER NOT NULL DEFAULT 0,
+      created_at TEXT DEFAULT CURRENT_TIMESTAMP
+    )`,
+    `CREATE TABLE IF NOT EXISTS quiz_claims (
+      user_id INTEGER NOT NULL,
+      quiz_id TEXT NOT NULL,
+      day TEXT NOT NULL,
+      reward REAL NOT NULL DEFAULT 0.25,
+      created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+      PRIMARY KEY (user_id, quiz_id, day)
+    )`,
+    `CREATE TABLE IF NOT EXISTS verifications (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      user_id INTEGER NOT NULL,
+      binance_id TEXT NOT NULL,
+      proof_note TEXT,
+      proof_image TEXT,
+      status TEXT NOT NULL DEFAULT 'pending',
+      created_at TEXT DEFAULT CURRENT_TIMESTAMP
+    )`,
+    `CREATE TABLE IF NOT EXISTS withdrawals (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      user_id INTEGER NOT NULL,
+      amount REAL NOT NULL,
+      fee REAL NOT NULL DEFAULT 1.5,
+      net_amount REAL NOT NULL,
+      method TEXT NOT NULL,
+      currency TEXT NOT NULL DEFAULT 'USD',
+      destination TEXT NOT NULL,
+      status TEXT NOT NULL DEFAULT 'pending',
+      created_at TEXT DEFAULT CURRENT_TIMESTAMP
+    )`,
+    `CREATE TABLE IF NOT EXISTS settings (
+      key TEXT PRIMARY KEY,
+      value TEXT NOT NULL
+    )`
+  ];
+  for (const sql of statements) await db.execute(sql);
 
-  CREATE TABLE IF NOT EXISTS verifications (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    user_id INTEGER NOT NULL,
-    binance_id TEXT NOT NULL,
-    proof_note TEXT,
-    proof_image TEXT,
-    status TEXT NOT NULL DEFAULT 'pending',
-    created_at TEXT DEFAULT CURRENT_TIMESTAMP
-  );
-
-  CREATE TABLE IF NOT EXISTS withdrawals (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    user_id INTEGER NOT NULL,
-    amount REAL NOT NULL,
-    fee REAL NOT NULL DEFAULT 1.5,
-    net_amount REAL NOT NULL,
-    method TEXT NOT NULL,
-    currency TEXT NOT NULL DEFAULT 'USD',
-    destination TEXT NOT NULL,
-    status TEXT NOT NULL DEFAULT 'pending',
-    created_at TEXT DEFAULT CURRENT_TIMESTAMP
-  );
-
-  CREATE TABLE IF NOT EXISTS settings (
-    key TEXT PRIMARY KEY,
-    value TEXT NOT NULL
-  );
-`);
-
-function ensureColumn(table, col, defSql) {
-  const cols = db.prepare(`PRAGMA table_info(${table})`).all().map(c => c.name);
-  if (!cols.includes(col)) {
-    db.exec(`ALTER TABLE ${table} ADD COLUMN ${col} ${defSql}`);
+  const defaults = [
+    ['telegram_link', ''],
+    ['binance_id', DEFAULT_BINANCE_ID],
+    ['quiz_reward', '0.25'],
+    ['daily_quiz_cap', '1.00']
+  ];
+  for (const [k, v] of defaults) {
+    await db.execute({
+      sql: `INSERT OR IGNORE INTO settings (key, value) VALUES (?, ?)`,
+      args: [k, v]
+    });
   }
 }
-ensureColumn('users', 'referral_count', 'INTEGER NOT NULL DEFAULT 0');
 
-db.prepare(`INSERT OR IGNORE INTO settings (key, value) VALUES ('telegram_link', '')`).run();
-db.prepare(`INSERT OR IGNORE INTO settings (key, value) VALUES ('binance_id', ?)`).run(DEFAULT_BINANCE_ID);
-db.prepare(`INSERT OR IGNORE INTO settings (key, value) VALUES ('quiz_reward', '0.25')`).run();
-db.prepare(`INSERT OR IGNORE INTO settings (key, value) VALUES ('daily_quiz_cap', '1.00')`).run();
-
-function getSetting(key, fallback = '') {
-  const row = db.prepare(`SELECT value FROM settings WHERE key = ?`).get(key);
-  return row ? row.value : fallback;
+async function getSetting(key, fallback = '') {
+  const res = await db.execute({ sql: `SELECT value FROM settings WHERE key = ?`, args: [key] });
+  return res.rows[0]?.value ?? fallback;
 }
 
 function hashPassword(password) {
@@ -153,17 +161,17 @@ function safeProofImage(img) {
   return img;
 }
 
-app.get('/api/health', (req, res) => {
+app.get('/api/health', async (req, res) => {
   res.json({
     ok: true,
     service: 'EarnPro-Canada API',
-    adminBinanceId: getSetting('binance_id', DEFAULT_BINANCE_ID),
-    quizReward: Number(getSetting('quiz_reward', '0.25')) || 0.25,
-    dailyQuizCap: Number(getSetting('daily_quiz_cap', '1.00')) || 1.00
+    adminBinanceId: await getSetting('binance_id', DEFAULT_BINANCE_ID),
+    quizReward: Number(await getSetting('quiz_reward', '0.25')) || 0.25,
+    dailyQuizCap: Number(await getSetting('daily_quiz_cap', '1.00')) || 1.00
   });
 });
 
-app.post('/api/auth/register', (req, res) => {
+app.post('/api/auth/register', async (req, res) => {
   const { email, name, password, refCode, deviceName, deviceFp, timezone, vpnSuspect } = req.body || {};
   if (!email || !password || String(password).length < 6) {
     return res.status(400).json({ error: 'Valid email and password (min 6 chars) required' });
@@ -175,13 +183,12 @@ app.post('/api/auth/register', (req, res) => {
   const vpnFlag = vpnSuspect ? 1 : 0;
 
   try {
-    const createTx = db.transaction(() => {
-      const info = db.prepare(`
-        INSERT INTO users (
-          email, name, password_hash, ref_code, referred_by,
-          ip_address, device_name, device_fp, timezone, vpn_flag
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-      `).run(
+    const ins = await db.execute({
+      sql: `INSERT INTO users (
+        email, name, password_hash, ref_code, referred_by,
+        ip_address, device_name, device_fp, timezone, vpn_flag
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      args: [
         cleanEmail,
         String(name || cleanEmail.split('@')[0]).trim().slice(0, 80),
         hashPassword(String(password)),
@@ -192,39 +199,43 @@ app.post('/api/auth/register', (req, res) => {
         deviceFp ? String(deviceFp).slice(0, 128) : null,
         String(timezone || 'UTC').slice(0, 64),
         vpnFlag
-      );
-
-      if (cleanRef) {
-        const referrer = db.prepare(`SELECT id, ref_code FROM users WHERE ref_code = ?`).get(cleanRef);
-        if (referrer && referrer.ref_code !== myRefCode) {
-          db.prepare(`
-            UPDATE users
-            SET balance = ROUND(balance + 1.0, 2), referral_count = referral_count + 1
-            WHERE id = ?
-          `).run(referrer.id);
-        }
-      }
-      return info.lastInsertRowid;
+      ]
     });
 
-    const userId = createTx();
-    const user = db.prepare(`SELECT * FROM users WHERE id = ?`).get(userId);
+    if (cleanRef) {
+      const refRes = await db.execute({
+        sql: `SELECT id, ref_code FROM users WHERE ref_code = ?`,
+        args: [cleanRef]
+      });
+      const referrer = refRes.rows[0];
+      if (referrer && referrer.ref_code !== myRefCode) {
+        await db.execute({
+          sql: `UPDATE users SET balance = ROUND(balance + 1.0, 2), referral_count = referral_count + 1 WHERE id = ?`,
+          args: [referrer.id]
+        });
+      }
+    }
+
+    const userId = Number(ins.lastInsertRowid);
+    const uRes = await db.execute({ sql: `SELECT * FROM users WHERE id = ?`, args: [userId] });
+    const user = uRes.rows[0];
     const token = jwt.sign({ userId: user.id }, JWT_SECRET, { expiresIn: '7d' });
     res.json({
       token,
       user: sanitizeUser(user),
       fakeReferralBlocked: false,
-      adminBinanceId: getSetting('binance_id', DEFAULT_BINANCE_ID)
+      adminBinanceId: await getSetting('binance_id', DEFAULT_BINANCE_ID)
     });
   } catch {
     res.status(409).json({ error: 'Account already exists' });
   }
 });
 
-app.post('/api/auth/login', (req, res) => {
+app.post('/api/auth/login', async (req, res) => {
   const { email, password, deviceName, deviceFp, timezone, vpnSuspect } = req.body || {};
   const cleanEmail = String(email || '').trim().toLowerCase();
-  const user = db.prepare(`SELECT * FROM users WHERE email = ?`).get(cleanEmail);
+  const uRes = await db.execute({ sql: `SELECT * FROM users WHERE email = ?`, args: [cleanEmail] });
+  const user = uRes.rows[0];
   if (!user || !verifyPassword(String(password || ''), user.password_hash)) {
     return res.status(401).json({ error: 'Invalid credentials' });
   }
@@ -232,217 +243,257 @@ app.post('/api/auth/login', (req, res) => {
 
   const ip = getClientIp(req);
   const vpnFlag = vpnSuspect ? 1 : user.vpn_flag;
-  db.prepare(`
-    UPDATE users
-    SET ip_address = ?, device_name = COALESCE(?, device_name),
-        device_fp = COALESCE(?, device_fp), timezone = COALESCE(?, timezone), vpn_flag = ?
-    WHERE id = ?
-  `).run(ip, deviceName || null, deviceFp || null, timezone || null, vpnFlag, user.id);
+  await db.execute({
+    sql: `UPDATE users
+      SET ip_address = ?, device_name = COALESCE(?, device_name),
+          device_fp = COALESCE(?, device_fp), timezone = COALESCE(?, timezone), vpn_flag = ?
+      WHERE id = ?`,
+    args: [ip, deviceName || null, deviceFp || null, timezone || null, vpnFlag, user.id]
+  });
 
-  const updated = db.prepare(`SELECT * FROM users WHERE id = ?`).get(user.id);
+  const upRes = await db.execute({ sql: `SELECT * FROM users WHERE id = ?`, args: [user.id] });
+  const updated = upRes.rows[0];
   const token = jwt.sign({ userId: updated.id }, JWT_SECRET, { expiresIn: '7d' });
   res.json({
     token,
     user: sanitizeUser(updated),
-    adminBinanceId: getSetting('binance_id', DEFAULT_BINANCE_ID)
+    adminBinanceId: await getSetting('binance_id', DEFAULT_BINANCE_ID)
   });
 });
 
-app.get('/api/me', authUser, (req, res) => {
-  const user = db.prepare(`SELECT * FROM users WHERE id = ?`).get(req.auth.userId);
+app.get('/api/me', authUser, async (req, res) => {
+  const uRes = await db.execute({ sql: `SELECT * FROM users WHERE id = ?`, args: [req.auth.userId] });
+  const user = uRes.rows[0];
   if (!user) return res.status(404).json({ error: 'User not found' });
   const day = new Date().toISOString().slice(0, 10);
-  const claimedToday = db.prepare(`SELECT quiz_id, reward FROM quiz_claims WHERE user_id = ? AND day = ?`).all(user.id, day);
-  const verifications = db.prepare(`SELECT id, user_id, binance_id, proof_note, status, created_at FROM verifications WHERE user_id = ? ORDER BY id DESC`).all(user.id);
-  const withdrawals = db.prepare(`SELECT * FROM withdrawals WHERE user_id = ? ORDER BY id DESC`).all(user.id);
+  const claimedToday = (await db.execute({
+    sql: `SELECT quiz_id, reward FROM quiz_claims WHERE user_id = ? AND day = ?`,
+    args: [user.id, day]
+  })).rows;
+  const verifications = (await db.execute({
+    sql: `SELECT id, user_id, binance_id, proof_note, status, created_at FROM verifications WHERE user_id = ? ORDER BY id DESC`,
+    args: [user.id]
+  })).rows;
+  const withdrawals = (await db.execute({
+    sql: `SELECT * FROM withdrawals WHERE user_id = ? ORDER BY id DESC`,
+    args: [user.id]
+  })).rows;
   res.json({
     user: sanitizeUser(user),
     claimedToday,
     verifications,
     withdrawals,
-    adminBinanceId: getSetting('binance_id', DEFAULT_BINANCE_ID),
-    quizReward: Number(getSetting('quiz_reward', '0.25')) || 0.25,
-    dailyQuizCap: Number(getSetting('daily_quiz_cap', '1.00')) || 1.00
+    adminBinanceId: await getSetting('binance_id', DEFAULT_BINANCE_ID),
+    quizReward: Number(await getSetting('quiz_reward', '0.25')) || 0.25,
+    dailyQuizCap: Number(await getSetting('daily_quiz_cap', '1.00')) || 1.00
   });
 });
 
-app.post('/api/quiz/claim', authUser, (req, res) => {
-  const user = db.prepare(`SELECT * FROM users WHERE id = ?`).get(req.auth.userId);
+app.post('/api/quiz/claim', authUser, async (req, res) => {
+  const uRes = await db.execute({ sql: `SELECT * FROM users WHERE id = ?`, args: [req.auth.userId] });
+  const user = uRes.rows[0];
   if (!user || user.blocked) return res.status(403).json({ error: 'Account blocked' });
 
   const quizId = String(req.body?.quizId || '').trim().slice(0, 40);
   if (!quizId) return res.status(400).json({ error: 'Invalid quizId' });
 
   const day = new Date().toISOString().slice(0, 10);
-  const cap = Number(getSetting('daily_quiz_cap', '1.00')) || 1.00;
-  const fixedReward = Number(getSetting('quiz_reward', '0.25')) || 0.25;
+  const cap = Number(await getSetting('daily_quiz_cap', '1.00')) || 1.00;
+  const fixedReward = Number(await getSetting('quiz_reward', '0.25')) || 0.25;
 
-  const spentRow = db.prepare(`SELECT COALESCE(SUM(reward), 0) AS total FROM quiz_claims WHERE user_id = ? AND day = ?`).get(user.id, day);
-  const remaining = Number((cap - Number(spentRow.total || 0)).toFixed(2));
+  const spentRow = (await db.execute({
+    sql: `SELECT COALESCE(SUM(reward), 0) AS total FROM quiz_claims WHERE user_id = ? AND day = ?`,
+    args: [user.id, day]
+  })).rows[0];
+  const remaining = Number((cap - Number(spentRow?.total || 0)).toFixed(2));
   if (remaining <= 0) return res.status(429).json({ error: 'Daily quiz limit reached' });
 
   const reward = Number(Math.min(fixedReward, remaining).toFixed(2));
-
   try {
-    const tx = db.transaction(() => {
-      db.prepare(`INSERT INTO quiz_claims (user_id, quiz_id, day, reward) VALUES (?, ?, ?, ?)`).run(user.id, quizId, day, reward);
-      db.prepare(`UPDATE users SET balance = ROUND(balance + ?, 2), quiz_count = quiz_count + 1 WHERE id = ?`).run(reward, user.id);
+    await db.execute({
+      sql: `INSERT INTO quiz_claims (user_id, quiz_id, day, reward) VALUES (?, ?, ?, ?)`,
+      args: [user.id, quizId, day, reward]
     });
-    tx();
-    const updated = db.prepare(`SELECT * FROM users WHERE id = ?`).get(user.id);
-    res.json({ reward, user: sanitizeUser(updated) });
+    await db.execute({
+      sql: `UPDATE users SET balance = ROUND(balance + ?, 2), quiz_count = quiz_count + 1 WHERE id = ?`,
+      args: [reward, user.id]
+    });
+    const upRes = await db.execute({ sql: `SELECT * FROM users WHERE id = ?`, args: [user.id] });
+    res.json({ reward, user: sanitizeUser(upRes.rows[0]) });
   } catch {
     res.status(409).json({ error: 'Already claimed today' });
   }
 });
 
-app.post('/api/verify/submit', authUser, (req, res) => {
-  const user = db.prepare(`SELECT * FROM users WHERE id = ?`).get(req.auth.userId);
+app.post('/api/verify/submit', authUser, async (req, res) => {
+  const uRes = await db.execute({ sql: `SELECT * FROM users WHERE id = ?`, args: [req.auth.userId] });
+  const user = uRes.rows[0];
   if (!user || user.blocked) return res.status(403).json({ error: 'Account blocked' });
   const proofNote = String(req.body?.proofNote || '').trim().slice(0, 300);
   const proofImage = safeProofImage(req.body?.proofImage);
   if (!proofNote && !proofImage) {
     return res.status(400).json({ error: 'Payment proof screenshot or note required' });
   }
-  const binanceId = getSetting('binance_id', DEFAULT_BINANCE_ID);
-  db.prepare(`INSERT INTO verifications (user_id, binance_id, proof_note, proof_image) VALUES (?, ?, ?, ?)`)
-    .run(user.id, binanceId, proofNote, proofImage);
+  const binanceId = await getSetting('binance_id', DEFAULT_BINANCE_ID);
+  await db.execute({
+    sql: `INSERT INTO verifications (user_id, binance_id, proof_note, proof_image) VALUES (?, ?, ?, ?)`,
+    args: [user.id, binanceId, proofNote, proofImage]
+  });
   res.json({ status: 'pending', adminBinanceId: binanceId });
 });
 
-app.post('/api/withdraw', authUser, (req, res) => {
+app.post('/api/withdraw', authUser, async (req, res) => {
   const { amount, method, currency, destination } = req.body || {};
   const amt = Number(amount);
   if (!Number.isFinite(amt) || amt < 20) return res.status(400).json({ error: 'Minimum withdrawal is $20.00' });
   if (!method || !destination) return res.status(400).json({ error: 'Payout method and destination required' });
 
-  const user = db.prepare(`SELECT * FROM users WHERE id = ?`).get(req.auth.userId);
+  const uRes = await db.execute({ sql: `SELECT * FROM users WHERE id = ?`, args: [req.auth.userId] });
+  const user = uRes.rows[0];
   if (!user) return res.status(404).json({ error: 'User not found' });
   if (user.blocked) return res.status(403).json({ error: 'Account blocked' });
   if (!user.verified) {
     return res.status(403).json({
-      error: `Pay $1.50 (~150 BDT) costing fee to Binance Pay ID ${getSetting('binance_id', DEFAULT_BINANCE_ID)} first.`
+      error: `Pay $1.50 (~150 BDT) fee to Binance Pay ID ${await getSetting('binance_id', DEFAULT_BINANCE_ID)} first.`
     });
   }
-  if (user.balance < amt) return res.status(400).json({ error: 'Insufficient balance' });
+  if (Number(user.balance) < amt) return res.status(400).json({ error: 'Insufficient balance' });
 
   const fee = 1.5;
   const netAmount = Number((amt - fee).toFixed(2));
-  const tx = db.transaction(() => {
-    const fresh = db.prepare(`SELECT balance FROM users WHERE id = ?`).get(user.id);
-    if (!fresh || fresh.balance < amt) throw new Error('INSUFFICIENT');
-    db.prepare(`UPDATE users SET balance = ROUND(balance - ?, 2) WHERE id = ?`).run(amt, user.id);
-    return db.prepare(`
-      INSERT INTO withdrawals (user_id, amount, fee, net_amount, method, currency, destination)
-      VALUES (?, ?, ?, ?, ?, ?, ?)
-    `).run(user.id, amt, fee, netAmount, String(method).slice(0, 40), String(currency || 'USD').slice(0, 12), String(destination).slice(0, 140));
+  const upd = await db.execute({
+    sql: `UPDATE users SET balance = ROUND(balance - ?, 2) WHERE id = ? AND balance >= ?`,
+    args: [amt, user.id, amt]
   });
+  if (Number(upd.rowsAffected || 0) === 0) return res.status(400).json({ error: 'Insufficient balance' });
 
-  try {
-    const info = tx();
-    res.json({ id: info.lastInsertRowid, status: 'pending', fee, netAmount });
-  } catch (e) {
-    if (e.message === 'INSUFFICIENT') return res.status(400).json({ error: 'Insufficient balance' });
-    res.status(500).json({ error: 'Withdrawal failed' });
-  }
+  const ins = await db.execute({
+    sql: `INSERT INTO withdrawals (user_id, amount, fee, net_amount, method, currency, destination)
+          VALUES (?, ?, ?, ?, ?, ?, ?)`,
+    args: [user.id, amt, fee, netAmount, String(method).slice(0, 40), String(currency || 'USD').slice(0, 12), String(destination).slice(0, 140)]
+  });
+  res.json({ id: Number(ins.lastInsertRowid), status: 'pending', fee, netAmount });
 });
 
-app.get('/api/telegram', (req, res) => {
-  const link = getSetting('telegram_link', '');
+app.get('/api/telegram', async (req, res) => {
+  const link = await getSetting('telegram_link', '');
   res.json({ active: Boolean(link), link });
 });
 
-app.get('/api/admin/overview', authAdmin, (req, res) => {
-  const users = db.prepare(`
-    SELECT id, email, name, balance, verified, blocked, ref_code, referred_by, referral_count,
-           ip_address, device_name, device_fp, timezone, vpn_flag, quiz_count, created_at
-    FROM users ORDER BY id DESC LIMIT 500
-  `).all();
-  const verifications = db.prepare(`
-    SELECT v.*, u.email, u.name FROM verifications v JOIN users u ON u.id = v.user_id ORDER BY v.id DESC LIMIT 200
-  `).all();
-  const withdrawals = db.prepare(`
-    SELECT w.*, u.email, u.name FROM withdrawals w JOIN users u ON u.id = w.user_id ORDER BY w.id DESC LIMIT 200
-  `).all();
+app.get('/api/admin/overview', authAdmin, async (req, res) => {
+  const users = (await db.execute({
+    sql: `SELECT id, email, name, balance, verified, blocked, ref_code, referred_by, referral_count,
+                 ip_address, device_name, device_fp, timezone, vpn_flag, quiz_count, created_at
+          FROM users ORDER BY id DESC LIMIT 500`
+  })).rows;
+  const verifications = (await db.execute({
+    sql: `SELECT v.*, u.email, u.name FROM verifications v JOIN users u ON u.id = v.user_id ORDER BY v.id DESC LIMIT 200`
+  })).rows;
+  const withdrawals = (await db.execute({
+    sql: `SELECT w.*, u.email, u.name FROM withdrawals w JOIN users u ON u.id = w.user_id ORDER BY w.id DESC LIMIT 200`
+  })).rows;
   res.json({
     users,
     verifications,
     withdrawals,
-    telegramLink: getSetting('telegram_link', ''),
-    adminBinanceId: getSetting('binance_id', DEFAULT_BINANCE_ID),
-    quizReward: Number(getSetting('quiz_reward', '0.25')) || 0.25,
-    dailyQuizCap: Number(getSetting('daily_quiz_cap', '1.00')) || 1.00
+    telegramLink: await getSetting('telegram_link', ''),
+    adminBinanceId: await getSetting('binance_id', DEFAULT_BINANCE_ID),
+    quizReward: Number(await getSetting('quiz_reward', '0.25')) || 0.25,
+    dailyQuizCap: Number(await getSetting('daily_quiz_cap', '1.00')) || 1.00
   });
 });
 
-app.post('/api/admin/users/:id/moderate', authAdmin, (req, res) => {
+app.post('/api/admin/users/:id/moderate', authAdmin, async (req, res) => {
   const { balance, verified, blocked } = req.body || {};
-  const user = db.prepare(`SELECT * FROM users WHERE id = ?`).get(req.params.id);
+  const uRes = await db.execute({ sql: `SELECT * FROM users WHERE id = ?`, args: [req.params.id] });
+  const user = uRes.rows[0];
   if (!user) return res.status(404).json({ error: 'User not found' });
 
   const nextBal = (typeof balance === 'number' && Number.isFinite(balance) && balance >= 0)
     ? Number(balance.toFixed(2))
-    : user.balance;
+    : Number(user.balance);
   const nextVer = (verified === 0 || verified === 1) ? verified : user.verified;
   const nextBlk = (blocked === 0 || blocked === 1) ? blocked : user.blocked;
 
-  db.prepare(`
-    UPDATE users SET balance = ?, verified = ?, blocked = ? WHERE id = ?
-  `).run(nextBal, nextVer, nextBlk, user.id);
+  await db.execute({
+    sql: `UPDATE users SET balance = ?, verified = ?, blocked = ? WHERE id = ?`,
+    args: [nextBal, nextVer, nextBlk, user.id]
+  });
   res.json({ ok: true });
 });
 
-app.post('/api/admin/verifications/:id', authAdmin, (req, res) => {
+app.post('/api/admin/verifications/:id', authAdmin, async (req, res) => {
   const status = req.body?.approve ? 'approved' : 'rejected';
-  const ver = db.prepare(`SELECT * FROM verifications WHERE id = ?`).get(req.params.id);
+  const vRes = await db.execute({ sql: `SELECT * FROM verifications WHERE id = ?`, args: [req.params.id] });
+  const ver = vRes.rows[0];
   if (!ver) return res.status(404).json({ error: 'Not found' });
-  const tx = db.transaction(() => {
-    db.prepare(`UPDATE verifications SET status = ? WHERE id = ?`).run(status, ver.id);
-    if (status === 'approved') db.prepare(`UPDATE users SET verified = 1 WHERE id = ?`).run(ver.user_id);
-  });
-  tx();
+  await db.execute({ sql: `UPDATE verifications SET status = ? WHERE id = ?`, args: [status, ver.id] });
+  if (status === 'approved') {
+    await db.execute({ sql: `UPDATE users SET verified = 1 WHERE id = ?`, args: [ver.user_id] });
+  }
   res.json({ ok: true, status });
 });
 
-app.post('/api/admin/withdrawals/:id', authAdmin, (req, res) => {
+app.post('/api/admin/withdrawals/:id', authAdmin, async (req, res) => {
   const { status, refund } = req.body || {};
-  const wd = db.prepare(`SELECT * FROM withdrawals WHERE id = ?`).get(req.params.id);
+  const wRes = await db.execute({ sql: `SELECT * FROM withdrawals WHERE id = ?`, args: [req.params.id] });
+  const wd = wRes.rows[0];
   if (!wd) return res.status(404).json({ error: 'Not found' });
   const nextStatus = ['approved', 'rejected', 'paid'].includes(status) ? status : 'approved';
-  const tx = db.transaction(() => {
-    db.prepare(`UPDATE withdrawals SET status = ? WHERE id = ?`).run(nextStatus, wd.id);
-    if (nextStatus === 'rejected' && refund && wd.status !== 'rejected') {
-      db.prepare(`UPDATE users SET balance = ROUND(balance + ?, 2) WHERE id = ?`).run(wd.amount, wd.user_id);
-    }
-  });
-  tx();
+  await db.execute({ sql: `UPDATE withdrawals SET status = ? WHERE id = ?`, args: [nextStatus, wd.id] });
+  if (nextStatus === 'rejected' && refund && wd.status !== 'rejected') {
+    await db.execute({
+      sql: `UPDATE users SET balance = ROUND(balance + ?, 2) WHERE id = ?`,
+      args: [wd.amount, wd.user_id]
+    });
+  }
   res.json({ ok: true, status: nextStatus });
 });
 
-app.post('/api/admin/settings', authAdmin, (req, res) => {
+app.post('/api/admin/settings', authAdmin, async (req, res) => {
   const link = String(req.body?.telegramLink ?? req.body?.link ?? '').trim().slice(0, 240);
   const binanceId = String(req.body?.adminBinanceId ?? DEFAULT_BINANCE_ID).trim().slice(0, 40);
   const quizReward = Number(req.body?.quizReward);
   const dailyQuizCap = Number(req.body?.dailyQuizCap);
 
-  const tx = db.transaction(() => {
-    db.prepare(`INSERT OR REPLACE INTO settings (key, value) VALUES ('telegram_link', ?)`).run(link);
-    if (binanceId) db.prepare(`INSERT OR REPLACE INTO settings (key, value) VALUES ('binance_id', ?)`).run(binanceId);
-    if (Number.isFinite(quizReward) && quizReward >= 0 && quizReward <= 20) {
-      db.prepare(`INSERT OR REPLACE INTO settings (key, value) VALUES ('quiz_reward', ?)`).run(String(quizReward));
-    }
-    if (Number.isFinite(dailyQuizCap) && dailyQuizCap >= 0 && dailyQuizCap <= 100) {
-      db.prepare(`INSERT OR REPLACE INTO settings (key, value) VALUES ('daily_quiz_cap', ?)`).run(String(dailyQuizCap));
-    }
-  });
-  tx();
+  await db.execute({ sql: `INSERT OR REPLACE INTO settings (key, value) VALUES ('telegram_link', ?)`, args: [link] });
+  if (binanceId) {
+    await db.execute({ sql: `INSERT OR REPLACE INTO settings (key, value) VALUES ('binance_id', ?)`, args: [binanceId] });
+  }
+  if (Number.isFinite(quizReward) && quizReward >= 0 && quizReward <= 20) {
+    await db.execute({ sql: `INSERT OR REPLACE INTO settings (key, value) VALUES ('quiz_reward', ?)`, args: [String(quizReward)] });
+  }
+  if (Number.isFinite(dailyQuizCap) && dailyQuizCap >= 0 && dailyQuizCap <= 100) {
+    await db.execute({ sql: `INSERT OR REPLACE INTO settings (key, value) VALUES ('daily_quiz_cap', ?)`, args: [String(dailyQuizCap)] });
+  }
   res.json({ ok: true });
 });
 
-app.post('/api/admin/telegram', authAdmin, (req, res) => {
-  const link = String(req.body?.link || '').trim().slice(0, 240);
-  db.prepare(`INSERT OR REPLACE INTO settings (key, value) VALUES ('telegram_link', ?)`).run(link);
-  res.json({ ok: true, link });
+app.get('/', (req, res) => {
+  const indexPath = path.join(__dirname, 'public', 'index.html');
+  let html = fs.readFileSync(indexPath, 'utf8');
+  const rawRef = String(req.query.ref || '').trim().toUpperCase();
+  const refCode = /^[A-Z0-9_-]{3,24}$/.test(rawRef) ? rawRef : '';
+  const proto = req.headers['x-forwarded-proto'] || req.protocol || 'https';
+  const host = req.get('host') || 'earnpro-canada.onrender.com';
+  const baseUrl = `${proto}://${host}`;
+  const shareUrl = refCode ? `${baseUrl}/?ref=${encodeURIComponent(refCode)}` : `${baseUrl}/`;
+  const imageUrl = `${baseUrl}/referral-banner.png`;
+  const title = refCode
+    ? `EarnPro-Canada — Join with Referral ${refCode} & Earn $1 Bonus!`
+    : 'EarnPro-Canada — Get a $1 Bonus for Every Referral!';
+  const desc = refCode
+    ? `Invite friends, complete daily quizzes, and earn $1.00 per referral. Use invite code ${refCode} to get started.`
+    : 'Invite friends, complete daily quizzes, and earn $1.00 per referral on EarnPro-Canada.';
+
+  html = html
+    .replace(/__OG_TITLE__/g, escapeHtml(title))
+    .replace(/__OG_DESC__/g, escapeHtml(desc))
+    .replace(/__OG_URL__/g, escapeHtml(shareUrl))
+    .replace(/__OG_IMAGE__/g, escapeHtml(imageUrl));
+
+  res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  res.send(html);
 });
 
 app.get('*', (req, res) => {
@@ -454,4 +505,9 @@ app.use((err, req, res, next) => {
   res.status(500).json({ error: 'Internal server error' });
 });
 
-app.listen(PORT, () => console.log(`EarnPro-Canada server running on port ${PORT}`));
+initDb()
+  .then(() => app.listen(PORT, () => console.log(`EarnPro-Canada server running on port ${PORT}`)))
+  .catch(err => {
+    console.error('DB init failed:', err);
+    process.exit(1);
+  });
