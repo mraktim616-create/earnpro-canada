@@ -2,13 +2,30 @@ require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 const crypto = require('crypto');
+const fs = require('fs');
 const path = require('path');
 const jwt = require('jsonwebtoken');
 const Database = require('better-sqlite3');
 
 const app = express();
-const dbPath = process.env.DB_PATH || path.join(__dirname, 'earnpro.db');
+
+function resolveDbPath() {
+  const configured = process.env.DB_PATH && process.env.DB_PATH.trim();
+  const target = configured || path.join(__dirname, 'earnpro.db');
+  try {
+    fs.mkdirSync(path.dirname(target), { recursive: true });
+    return target;
+  } catch {
+    const fallback = '/tmp/earnpro.db';
+    fs.mkdirSync(path.dirname(fallback), { recursive: true });
+    return fallback;
+  }
+}
+
+const dbPath = resolveDbPath();
 const db = new Database(dbPath);
+db.pragma('journal_mode = WAL');
+db.pragma('foreign_keys = ON');
 
 const PORT = process.env.PORT || 3000;
 const JWT_SECRET = process.env.JWT_SECRET || 'earnpro_canada_change_me';
@@ -18,6 +35,18 @@ const ADMIN_BINANCE_ID = process.env.ADMIN_BINANCE_ID || '1000095239';
 app.set('trust proxy', true);
 app.use(cors());
 app.use(express.json({ limit: '6mb' }));
+
+// Live request log so Render Logs shows logins/registers immediately
+app.use((req, res, next) => {
+  if (req.path.startsWith('/api/')) {
+    const start = Date.now();
+    res.on('finish', () => {
+      console.log(`[API] ${req.method} ${req.originalUrl} -> ${res.statusCode} (${Date.now() - start}ms)`);
+    });
+  }
+  next();
+});
+
 app.use(express.static(path.join(__dirname, 'public')));
 
 db.exec(`
@@ -111,13 +140,22 @@ function authUser(req, res, next) {
 }
 
 function authAdmin(req, res, next) {
-  const pass = req.headers['x-admin-pass'];
-  if (pass !== ADMIN_PASS) return res.status(403).json({ error: 'Invalid admin password' });
+  const pass = String(req.headers['x-admin-pass'] || '').trim();
+  if (!pass || pass !== ADMIN_PASS) {
+    return res.status(403).json({ error: 'Invalid admin password' });
+  }
   next();
 }
 
 app.get('/api/health', (req, res) => {
-  res.json({ ok: true, service: 'EarnPro-Canada API', adminBinanceId: ADMIN_BINANCE_ID });
+  const userCount = db.prepare(`SELECT COUNT(*) AS cnt FROM users`).get().cnt;
+  res.json({
+    ok: true,
+    service: 'EarnPro-Canada API',
+    adminBinanceId: ADMIN_BINANCE_ID,
+    userCount,
+    dbPath,
+  });
 });
 
 app.post('/api/auth/register', (req, res) => {
@@ -125,10 +163,16 @@ app.post('/api/auth/register', (req, res) => {
   if (!email || !password || String(password).length < 6) {
     return res.status(400).json({ error: 'Valid email and password (min 6 chars) required' });
   }
+
   const ip = getClientIp(req);
   const cleanEmail = String(email).trim().toLowerCase();
   const cleanRef = refCode ? String(refCode).trim().toUpperCase() : null;
   const myRefCode = 'RM' + crypto.randomBytes(3).toString('hex').toUpperCase();
+
+  const existing = db.prepare(`SELECT id FROM users WHERE email = ?`).get(cleanEmail);
+  if (existing) {
+    return res.status(409).json({ error: 'Account already exists' });
+  }
 
   const dupIpRefs = cleanRef
     ? db.prepare(`SELECT COUNT(*) AS cnt FROM users WHERE ip_address = ? AND referred_by IS NOT NULL`).get(ip).cnt
@@ -141,36 +185,46 @@ app.post('/api/auth/register', (req, res) => {
   const fakeReferralBlocked = Boolean(cleanRef && (dupIpRefs >= 1 || dupFpRefs >= 1 || vpnSuspect));
 
   try {
-    const info = db.prepare(`
-      INSERT INTO users (
-        email, name, password_hash, ref_code, referred_by,
-        ip_address, device_name, device_fp, timezone, vpn_flag
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-    `).run(
-      cleanEmail,
-      String(name || cleanEmail.split('@')[0]).trim(),
-      hashPassword(String(password)),
-      myRefCode,
-      cleanRef,
-      ip,
-      String(deviceName || 'Unknown Device').slice(0, 120),
-      deviceFp ? String(deviceFp).slice(0, 128) : null,
-      String(timezone || 'UTC').slice(0, 64),
-      vpnFlag
-    );
+    const createdId = db.transaction(() => {
+      const info = db.prepare(`
+        INSERT INTO users (
+          email, name, password_hash, ref_code, referred_by,
+          ip_address, device_name, device_fp, timezone, vpn_flag
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      `).run(
+        cleanEmail,
+        String(name || cleanEmail.split('@')[0]).trim(),
+        hashPassword(String(password)),
+        myRefCode,
+        cleanRef,
+        ip,
+        String(deviceName || 'Unknown Device').slice(0, 120),
+        deviceFp ? String(deviceFp).slice(0, 128) : null,
+        String(timezone || 'UTC').slice(0, 64),
+        vpnFlag
+      );
 
-    if (cleanRef && !fakeReferralBlocked) {
-      const referrer = db.prepare(`SELECT id FROM users WHERE ref_code = ?`).get(cleanRef);
-      if (referrer) {
-        db.prepare(`UPDATE users SET balance = ROUND(balance + 1.0, 2) WHERE id = ?`).run(referrer.id);
+      if (cleanRef && !fakeReferralBlocked) {
+        const referrer = db.prepare(`SELECT id FROM users WHERE ref_code = ?`).get(cleanRef);
+        if (referrer) {
+          db.prepare(`UPDATE users SET balance = ROUND(balance + 1.0, 2) WHERE id = ?`).run(referrer.id);
+        }
       }
-    }
 
-    const user = db.prepare(`SELECT * FROM users WHERE id = ?`).get(info.lastInsertRowid);
+      return info.lastInsertRowid;
+    })();
+
+    const user = db.prepare(`SELECT * FROM users WHERE id = ?`).get(createdId);
     const token = jwt.sign({ userId: user.id }, JWT_SECRET, { expiresIn: '7d' });
-    res.json({ token, user: sanitizeUser(user), fakeReferralBlocked, adminBinanceId: ADMIN_BINANCE_ID });
-  } catch {
-    res.status(409).json({ error: 'Account already exists' });
+    res.status(201).json({
+      token,
+      user: sanitizeUser(user),
+      fakeReferralBlocked,
+      adminBinanceId: ADMIN_BINANCE_ID,
+    });
+  } catch (err) {
+    console.error('[REGISTER ERROR]', err);
+    res.status(500).json({ error: 'Failed to create account' });
   }
 });
 
@@ -232,7 +286,7 @@ app.post('/api/withdraw', authUser, (req, res) => {
   if (!user) return res.status(404).json({ error: 'User not found' });
   if (user.blocked) return res.status(403).json({ error: 'Account blocked' });
   if (!user.verified) {
-    return res.status(403).json({ error: 'Pay 150 Taka (~$1.25 USDT) to Binance Pay ID 1000095239.' });
+    return res.status(403).json({ error: `Pay 150 Taka (~$1.25 USDT) to Binance Pay ID ${ADMIN_BINANCE_ID}.` });
   }
   if (user.balance < amt) return res.status(400).json({ error: 'Insufficient balance' });
 
@@ -268,7 +322,14 @@ app.get('/api/admin/overview', authAdmin, (req, res) => {
     SELECT w.*, u.email, u.name FROM withdrawals w JOIN users u ON u.id = w.user_id ORDER BY w.id DESC
   `).all();
   const tg = db.prepare(`SELECT value FROM settings WHERE key = 'telegram_link'`).get();
-  res.json({ users, verifications, withdrawals, telegramLink: tg ? tg.value : '', adminBinanceId: ADMIN_BINANCE_ID });
+  res.json({
+    users,
+    verifications,
+    withdrawals,
+    telegramLink: tg ? tg.value : '',
+    adminBinanceId: ADMIN_BINANCE_ID,
+    dbPath,
+  });
 });
 
 app.post('/api/admin/users/:id/moderate', authAdmin, (req, res) => {
@@ -315,4 +376,7 @@ app.post('/api/admin/telegram', authAdmin, (req, res) => {
   res.json({ ok: true, link });
 });
 
-app.listen(PORT, () => console.log(`EarnPro-Canada server running on port ${PORT}`));
+app.listen(PORT, () => {
+  console.log(`EarnPro-Canada server running on port ${PORT} (db: ${dbPath})`);
+});
+
