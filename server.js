@@ -151,6 +151,12 @@ function authUser(req, res, next) {
 function authAdmin(req, res, next) {
   const pass = String(req.headers['x-admin-pass'] || '').trim();
   const expected = String(ADMIN_PASS || '').trim();
+  console.log('ADMIN_AUTH_CHECK', {
+    hasHeader: Boolean(req.headers['x-admin-pass']),
+    passLen: pass.length,
+    expectedLen: expected.length,
+    match: pass === expected
+  });
   if (!pass || pass !== expected) return res.status(403).json({ error: 'Invalid admin password' });
   next();
 }
