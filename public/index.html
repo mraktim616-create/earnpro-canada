@@ -63,10 +63,10 @@
     .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px; margin-bottom: 12px; }
     .notice { background: rgba(59,130,246,.08); border: 1px solid rgba(59,130,246,.28); border-radius: 14px; padding: 12px; margin-bottom: 12px; }
     .audit-box { background: rgba(16,185,129,.08); border: 1px solid rgba(16,185,129,.32); border-radius: 14px; padding: 10px 12px; margin-bottom: 12px; font-size: 12px; }
-    .v-box { background: var(--card-2); border: 1px solid var(--line); border-radius: 14px; padding: 12px; margin-top: 10px; }
+    .v-box { background: var(--card-2); border: 1px solid rgba(245,158,11,.45); border-radius: 14px; padding: 14px; margin-top: 10px; }
     .pay-row { display: flex; gap: 8px; align-items: center; margin-top: 8px; }
     .pay-id { flex: 1; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-weight: 800; color: #34d399; letter-spacing: 1px; }
-    .drop { display: block; border: 1px dashed #3b5370; background: var(--card-2); border-radius: 14px; padding: 16px; text-align: center; cursor: pointer; margin-top: 10px; }
+    .drop { display: block; border: 1px dashed #3b5370; background: var(--card); border-radius: 14px; padding: 16px; text-align: center; cursor: pointer; margin-top: 10px; }
     .drop img { max-width: 100%; max-height: 180px; border-radius: 10px; margin-top: 8px; display: block; margin-inline: auto; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
     .item { background: var(--card-2); border: 1px solid var(--line); border-radius: 14px; padding: 12px; margin-bottom: 10px; overflow-wrap: anywhere; }
@@ -192,7 +192,7 @@
 
         <div id="homeReadyBanner" class="card hidden" style="margin-top:12px;border-color:rgba(16,185,129,.45)">
           <b>$20.00 Threshold Reached</b>
-          <div class="muted" style="margin:6px 0 10px">Complete verification & payout inside the Withdraw tab.</div>
+          <div class="muted" style="margin:6px 0 10px">Open the Withdraw tab to pay the $1.50 Binance verification fee and unlock payouts.</div>
           <button class="green" onclick="switchTab('withdraw')">Go to Withdraw</button>
         </div>
       </section>
@@ -231,6 +231,7 @@
       <section id="tab-withdraw" class="hidden">
         <div class="card">
           <h3 id="lblWdTitle" style="margin-top:0">Withdrawal Request</h3>
+
           <div id="wdLockedBox" class="notice">
             <b>Withdrawal Locked</b>
             <div class="muted" id="wdLockedText" style="margin-top:4px"></div>
@@ -238,26 +239,30 @@
 
           <div id="wdVerifyBox" class="v-box hidden" style="margin-bottom:12px">
             <div class="row" style="justify-content:space-between;align-items:center">
-              <strong>Account Verification ($1.50 Fee)</strong>
-              <span class="badge">Required at $20</span>
+              <strong>Verification Required to Withdraw ($1.50 Fee)</strong>
+              <span class="badge">Unverified</span>
             </div>
             <p class="muted" style="margin:8px 0 0">
-              Send <b>$1.50 USD</b> (~150 BDT equivalent USDT) costing fee to Binance Pay ID below and upload proof.
+              Your balance reached $20.00+. Send <b>$1.50 USD</b> (USDT) via Binance Pay to the ID below, upload proof, and wait for admin approval before submitting a withdrawal.
             </p>
             <div class="pay-row">
               <div class="pay-id" id="payIdText">1000095239</div>
               <button class="green mini" onclick="copyPayId()">Copy</button>
             </div>
             <label class="drop">
-              Upload Payment Proof (JPG, PNG)
+              Upload Payment Proof Screenshot (JPG, PNG)
               <input id="proofInput" type="file" accept="image/*" hidden />
               <img id="proofPreview" class="hidden" alt="Proof" />
             </label>
             <input id="proofNote" placeholder="Your Binance UID / TxID / Note" />
-            <button class="green" onclick="submitVerify(this)">Submit Verification</button>
+            <button class="green" onclick="submitVerify(this)">Submit $1.50 Verification</button>
+            <div id="verifyPendingNote" class="muted hidden" style="margin-top:8px">Verification is pending admin review. Once approved, the withdrawal form unlocks automatically.</div>
           </div>
 
           <div id="wdForm" class="hidden">
+            <div class="notice" style="border-color:rgba(16,185,129,.4);background:rgba(16,185,129,.08)">
+              <b>Account Verified</b> — You can now submit your withdrawal.
+            </div>
             <label class="muted">Payout Method</label>
             <select id="wdMethod" onchange="updateDestPlaceholder()">
               <option value="Binance Pay">Binance Pay (UID)</option>
@@ -355,7 +360,7 @@
     const safeParse = (raw, fb) => { try { return raw ? JSON.parse(raw) : fb; } catch { return fb; } };
     const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
     let lang = localStorage.getItem('ep_lang') || 'en', token = localStorage.getItem('ep_token') || '', user = safeParse(localStorage.getItem('ep_user'), null);
-    let adminPass = sessionStorage.getItem('ep_admin_sess') || '', payId = '1000095239', tgLink = '', proofBase64 = '', busy = false, adminCache = null, serverClaimedToday = [], auditLogs = [];
+    let adminPass = sessionStorage.getItem('ep_admin_sess') || '', payId = '1000095239', tgLink = '', proofBase64 = '', busy = false, adminCache = null, serverClaimedToday = [], userVerifications = [], auditLogs = [];
     const todayKey = () => new Date().toISOString().slice(0, 10);
     const getQuizState = () => safeParse(localStorage.getItem('ep_qstate_' + todayKey()), { claimedIds: [], earned: 0 });
     const setQuizState = st => localStorage.setItem('ep_qstate_' + todayKey(), JSON.stringify(st));
@@ -368,7 +373,7 @@
     function applyLang() { const d = I18N[lang] || I18N.en; document.documentElement.lang = lang; document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr'; document.getElementById('langSelect').value = lang; document.getElementById('authTitle').textContent = d.authTitle; document.getElementById('btnLogin').textContent = d.login; document.getElementById('btnReg').textContent = d.reg; document.getElementById('lblBal').textContent = d.bal; document.getElementById('lblQuiz').textContent = d.quiz; document.getElementById('lblRef').textContent = d.ref; document.getElementById('lblRefs').textContent = d.refs; document.getElementById('lblTg').textContent = d.tg; document.getElementById('quizTitle').textContent = d.quizTitle; document.getElementById('lblWdTitle').textContent = d.wdTitle; document.getElementById('btnWithdraw').textContent = d.wdBtn; document.getElementById('lblWdHist').textContent = d.wdHist; document.getElementById('lblVerHist').textContent = d.verHist; document.querySelectorAll('#bottomNav button').forEach((b, i) => { if (d.nav[i]) b.textContent = d.nav[i]; }); render(); }
     document.getElementById('langSelect').addEventListener('change', e => { lang = e.target.value; localStorage.setItem('ep_lang', lang); applyLang(); });
     function authHeaders() { const h = { 'Content-Type': 'application/json' }; if (token) h.Authorization = 'Bearer ' + token; return h; }
-    function switchTab(name) { document.querySelectorAll('section[id^="tab-"]').forEach(s => s.classList.add('hidden')); document.getElementById('tab-' + name)?.classList.remove('hidden'); document.querySelectorAll('#bottomNav button').forEach(b => b.classList.toggle('active', b.dataset.tab === name)); if (name === 'quiz') renderQuizzes(); if (name === 'admin' && adminPass) loadAdmin(); }
+    function switchTab(name) { document.querySelectorAll('section[id^="tab-"]').forEach(s => s.classList.add('hidden')); document.getElementById('tab-' + name)?.classList.remove('hidden'); document.querySelectorAll('#bottomNav button').forEach(b => b.classList.toggle('active', b.dataset.tab === name)); if (name === 'quiz') renderQuizzes(); if (name === 'withdraw') refreshMe(false); if (name === 'admin' && adminPass) loadAdmin(); }
     function switchAdminSub(sub) { ['users','verifies','withdraws','settings'].forEach(k => document.getElementById('admin-sub-' + k).classList.toggle('hidden', k !== sub)); document.querySelectorAll('#adminSubtabs button').forEach(b => b.classList.toggle('active', b.dataset.sub === sub)); }
     function saveSession(t, u) { token = t || ''; user = u || null; if (token) localStorage.setItem('ep_token', token); else localStorage.removeItem('ep_token'); if (user) localStorage.setItem('ep_user', JSON.stringify(user)); else localStorage.removeItem('ep_user'); }
     function render() {
@@ -388,12 +393,14 @@
       document.getElementById('refInput').value = `${location.origin}/?ref=${encodeURIComponent(user.ref_code || '')}`;
       document.getElementById('payIdText').textContent = payId; document.getElementById('tgLabel').textContent = tgLink ? d.tgActive : d.tgPending;
       const vb = document.getElementById('verBadge');
-      if (user.blocked) { vb.textContent = 'Blocked'; vb.className = 'badge bad'; } else if (user.verified) { vb.textContent = 'Verified'; vb.className = 'badge ok'; } else { vb.textContent = 'Unverified'; vb.className = 'badge'; }
-      const reachedMin = balNum >= 20, isVerified = Boolean(user.verified);
+      if (user.blocked) { vb.textContent = 'Blocked'; vb.className = 'badge bad'; } else if (Number(user.verified) === 1) { vb.textContent = 'Verified'; vb.className = 'badge ok'; } else { vb.textContent = 'Unverified'; vb.className = 'badge'; }
+      const reachedMin = balNum >= 20, isVerified = Number(user.verified) === 1;
+      const hasPendingVerify = userVerifications.some(v => v.status === 'pending');
       document.getElementById('homeReadyBanner').classList.toggle('hidden', !reachedMin);
       document.getElementById('wdLockedBox').classList.toggle('hidden', reachedMin);
       document.getElementById('wdLockedText').textContent = `Need $${(20 - balNum).toFixed(2)} more to unlock withdrawals ($20.00 min).`;
       document.getElementById('wdVerifyBox').classList.toggle('hidden', !(reachedMin && !isVerified));
+      document.getElementById('verifyPendingNote').classList.toggle('hidden', !hasPendingVerify);
       document.getElementById('wdForm').classList.toggle('hidden', !(reachedMin && isVerified));
     }
     function renderQuizzes() {
@@ -418,9 +425,9 @@
     });
     async function runBusy(btn, fn) { if (busy) return; busy = true; if (btn) btn.disabled = true; try { await fn(); } finally { busy = false; if (btn) btn.disabled = false; } }
     async function doAuth(mode, btn) { await runBusy(btn, async () => { const name = document.getElementById('authName').value.trim(), email = document.getElementById('authEmail').value.trim(), password = document.getElementById('authPass').value, refCode = document.getElementById('authRef').value.trim(); const r = await fetch(`${API}/api/auth/${mode}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name, email, password, refCode, deviceName: navigator.userAgent.slice(0, 80), timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || 'America/Toronto' }) }); const d = await readJson(r); if (!r.ok || !d.token) return toast(d.error || 'Authentication failed'); saveSession(d.token, d.user || { email, balance: 0, verified: 0, quiz_count: 0, ref_code: '' }); switchTab('home'); render(); await refreshMe(false); toast(mode === 'register' ? 'Account created' : 'Signed in'); }); }
-    async function refreshMe(showToast = false) { if (!token) return; try { const r = await fetch(`${API}/api/me`, { headers: { Authorization: 'Bearer ' + token } }), d = await readJson(r); if (r.status === 401 || r.status === 403) { logout(); return toast(d.error || 'Session expired'); } if (!r.ok) return; if (d.adminBinanceId) payId = String(d.adminBinanceId); if (Number(d.quizReward) >= 0) FIXED_QUIZ_REWARD = Number(d.quizReward); if (Number(d.dailyQuizCap) > 0) DAILY_QUIZ_CAP = Number(d.dailyQuizCap); serverClaimedToday = Array.isArray(d.claimedToday) ? d.claimedToday : []; if (d.user) saveSession(token, d.user); render(); renderQuizzes(); document.getElementById('verifyHistory').innerHTML = (d.verifications || []).map(v => `<div class="item"><b>#${esc(v.id)}</b> • <span class="badge">${esc(v.status)}</span><div class="muted">${esc(v.proof_note || '')}</div></div>`).join('') || '<div class="muted">No verification requests</div>'; document.getElementById('wdHistory').innerHTML = (d.withdrawals || []).map(w => `<div class="item"><b>$${Number(w.amount || 0).toFixed(2)}</b> (${esc(w.method)}) • <span class="badge">${esc(w.status)}</span><div class="muted">UID/Addr: ${esc(w.destination)}</div></div>`).join('') || '<div class="muted">No withdrawals yet</div>'; if (showToast) toast('Balance synced'); } catch {} }
+    async function refreshMe(showToast = false) { if (!token) return; try { const r = await fetch(`${API}/api/me`, { headers: { Authorization: 'Bearer ' + token } }), d = await readJson(r); if (r.status === 401 || r.status === 403) { logout(); return toast(d.error || 'Session expired'); } if (!r.ok) return; if (d.adminBinanceId) payId = String(d.adminBinanceId); if (Number(d.quizReward) >= 0) FIXED_QUIZ_REWARD = Number(d.quizReward); if (Number(d.dailyQuizCap) > 0) DAILY_QUIZ_CAP = Number(d.dailyQuizCap); serverClaimedToday = Array.isArray(d.claimedToday) ? d.claimedToday : []; userVerifications = Array.isArray(d.verifications) ? d.verifications : []; if (d.user) saveSession(token, d.user); render(); renderQuizzes(); document.getElementById('verifyHistory').innerHTML = userVerifications.map(v => `<div class="item"><b>#${esc(v.id)}</b> • <span class="badge">${esc(v.status.toUpperCase())}</span><div class="muted">${esc(v.proof_note || '')}</div></div>`).join('') || '<div class="muted">No verification requests</div>'; document.getElementById('wdHistory').innerHTML = (d.withdrawals || []).map(w => `<div class="item"><b>$${Number(w.amount || 0).toFixed(2)}</b> (${esc(w.method)}) • <span class="badge">${esc(w.status.toUpperCase())}</span><div class="muted">UID/Addr: ${esc(w.destination)}</div></div>`).join('') || '<div class="muted">No withdrawals yet</div>'; if (showToast) toast('Balance synced'); } catch {} }
     async function claimAnyOption(qid, btn) { await runBusy(btn, async () => { const r = await fetch(`${API}/api/quiz/claim`, { method: 'POST', headers: authHeaders(), body: JSON.stringify({ quizId: qid }) }), d = await readJson(r); if (!r.ok) return toast(d.error || 'Claim failed'); const qs = getQuizState(); if (!qs.claimedIds.includes(qid)) qs.claimedIds.push(qid); qs.earned = Number((Number(qs.earned || 0) + Number(d.reward || 0)).toFixed(2)); setQuizState(qs); if (d.user) saveSession(token, d.user); await refreshMe(false); toast(`+$${Number(d.reward || 0).toFixed(2)} credited`); }); }
-    async function submitVerify(btn) { await runBusy(btn, async () => { const note = document.getElementById('proofNote').value.trim(); const r = await fetch(`${API}/api/verify/submit`, { method: 'POST', headers: authHeaders(), body: JSON.stringify({ proofNote: note, proofImage: proofBase64 || null }) }), d = await readJson(r); if (!r.ok) return toast(d.error || 'Verification failed'); proofBase64 = ''; document.getElementById('proofInput').value = ''; document.getElementById('proofPreview').classList.add('hidden'); document.getElementById('proofNote').value = ''; await refreshMe(false); toast('Verification submitted'); }); }
+    async function submitVerify(btn) { await runBusy(btn, async () => { const note = document.getElementById('proofNote').value.trim(); if (!note && !proofBase64) return toast('Upload a screenshot or enter Binance UID/TxID'); const r = await fetch(`${API}/api/verify/submit`, { method: 'POST', headers: authHeaders(), body: JSON.stringify({ proofNote: note, proofImage: proofBase64 || null }) }), d = await readJson(r); if (!r.ok) return toast(d.error || 'Verification failed'); proofBase64 = ''; document.getElementById('proofInput').value = ''; document.getElementById('proofPreview').classList.add('hidden'); document.getElementById('proofNote').value = ''; await refreshMe(false); toast('Verification submitted for admin approval'); }); }
     async function requestWithdraw(btn) { await runBusy(btn, async () => { const method = document.getElementById('wdMethod').value, amount = Number(document.getElementById('wdAmount').value), destination = document.getElementById('wdDest').value.trim(); if (method === 'Binance Pay' && !/^\d{6,14}$/.test(destination)) return toast('Enter a valid Binance UID (6–14 digits)'); if (!destination || !Number.isFinite(amount) || amount < 20) return toast('Minimum $20.00 and valid UID/address required'); const r = await fetch(`${API}/api/withdraw`, { method: 'POST', headers: authHeaders(), body: JSON.stringify({ method, currency: document.getElementById('wdCurrency').value.trim() || 'USD', destination, amount }) }), d = await readJson(r); if (!r.ok) return toast(d.error || 'Withdrawal failed'); document.getElementById('wdAmount').value = ''; await refreshMe(false); toast('Withdrawal submitted'); }); }
     async function adminLogin(btn) { await runBusy(btn, async () => { const pass = document.getElementById('adminPassInput').value; document.getElementById('adminPassInput').value = ''; const r = await fetch(`${API}/api/admin/overview`, { headers: { 'x-admin-pass': pass } }), d = await readJson(r); if (!r.ok) return toast(d.error || 'Invalid passcode'); adminPass = pass; sessionStorage.setItem('ep_admin_sess', adminPass); document.getElementById('adminLogin').classList.add('hidden'); document.getElementById('adminPanel').classList.remove('hidden'); pushAudit('Admin session unlocked'); renderAdmin(d); }); }
     function adminLogout() { adminPass = ''; sessionStorage.removeItem('ep_admin_sess'); adminCache = null; auditLogs = []; document.getElementById('adminAuditLog').classList.add('hidden'); document.getElementById('adminPanel').classList.add('hidden'); document.getElementById('adminLogin').classList.remove('hidden'); }
@@ -439,7 +446,7 @@
     async function decideVer(id, approve, email) { const r = await fetch(`${API}/api/admin/verifications/${id}`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-admin-pass': adminPass }, body: JSON.stringify({ approve }) }); if (!r.ok) return toast('Action failed'); const msg = `${approve ? 'APPROVED' : 'REJECTED'} verification #${id} (${email})`; pushAudit(msg); await loadAdmin(false); await refreshMe(false); toast(msg); }
     async function decideWd(id, status, refund, email) { const r = await fetch(`${API}/api/admin/withdrawals/${id}`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-admin-pass': adminPass }, body: JSON.stringify({ status, refund }) }); if (!r.ok) return toast('Action failed'); const msg = `${status.toUpperCase()}${refund ? ' + REFUNDED' : ''} WD #${id} (${email})`; pushAudit(msg); await loadAdmin(false); await refreshMe(false); toast(msg); }
     async function saveSettings(btn) { await runBusy(btn, async () => { const telegramLink = document.getElementById('tgInput').value.trim(), adminBinanceId = document.getElementById('payInput').value.trim() || '1000095239', quizReward = Number(document.getElementById('quizRewardInput').value), dailyQuizCap = Number(document.getElementById('quizCapInput').value); const r = await fetch(`${API}/api/admin/settings`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-admin-pass': adminPass }, body: JSON.stringify({ telegramLink, adminBinanceId, quizReward, dailyQuizCap }) }); if (!r.ok) return toast('Save failed'); payId = adminBinanceId; pushAudit('Saved app settings'); await checkHealth(); await loadTg(); await loadAdmin(false); toast('Settings saved'); }); }
-    function logout() { saveSession('', null); serverClaimedToday = []; switchTab('home'); render(); }
+    function logout() { saveSession('', null); serverClaimedToday = []; userVerifications = []; switchTab('home'); render(); }
     updateDestPlaceholder(); applyLang(); checkHealth(); loadTg(); render(); if (token) refreshMe(false);
   </script>
 </body>
