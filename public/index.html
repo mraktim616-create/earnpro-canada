@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="bn" class="dark">
 <head>
@@ -68,7 +67,6 @@
   <!-- =================================================================== -->
   <div id="auth-gate-screen" class="fixed inset-0 z-[100] bg-[#070b14] overflow-y-auto flex items-center justify-center p-4">
     <div class="w-full max-w-md bg-[#111827] border border-slate-800 rounded-3xl p-6 space-y-5 shadow-2xl">
-      <!-- Top Brand + Language Switcher -->
       <div class="flex items-center justify-between gap-2">
         <div class="flex items-center gap-2.5">
           <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-rose-500 via-red-600 to-emerald-500 flex items-center justify-center shadow-lg">
@@ -95,16 +93,14 @@
         </div>
       </div>
 
-      <!-- Timezone & Backend Mode Pill -->
       <div class="flex items-center justify-between bg-slate-900/80 border border-slate-800 rounded-xl px-3 py-2 text-[11px] text-slate-400 gap-2">
         <span class="truncate"><i class="fa-solid fa-clock text-emerald-400 mr-1.5"></i><span id="gate-tz-text" class="num">UTC</span></span>
         <div class="flex items-center gap-1.5 shrink-0">
-          <span id="gate-api-badge" class="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-slate-800 text-slate-300">Local</span>
+          <span id="gate-api-badge" class="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-slate-800 text-slate-300">API</span>
           <span id="gate-lang-mode" class="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300">Auto</span>
         </div>
       </div>
 
-      <!-- Auth Tabs -->
       <div class="grid grid-cols-2 gap-1.5 bg-slate-900 p-1 rounded-2xl border border-slate-800">
         <button type="button" id="gate-tab-login" onclick="setGateMode('login')" class="py-2 rounded-xl text-xs font-bold bg-emerald-500 text-slate-950 transition">
           <span data-i18n="login">Login</span>
@@ -114,7 +110,6 @@
         </button>
       </div>
 
-      <!-- Auth Form -->
       <form id="gate-auth-form" class="space-y-3.5">
         <div id="gate-name-wrap" class="hidden">
           <label data-i18n="full_name" class="block text-xs text-slate-400 mb-1">Full Name</label>
@@ -133,10 +128,9 @@
           <input id="gate-ref-code" type="text" placeholder="USR-XXXXX / RMXXXXX" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white num focus:outline-none focus:border-emerald-500" />
         </div>
 
-        <!-- Optional Backend API URL -->
         <div>
-          <label data-i18n="backend_api_optional" class="block text-xs text-slate-400 mb-1">Backend API URL (Optional — Fallback to Local)</label>
-          <input id="gate-api-url" type="url" placeholder="https://your-server.onrender.com" class="w-full px-3.5 py-2 rounded-xl bg-slate-900/70 border border-slate-800 text-xs text-slate-200 num focus:outline-none focus:border-sky-500" />
+          <label data-i18n="backend_api_optional" class="block text-xs text-slate-400 mb-1">Backend API URL</label>
+          <input id="gate-api-url" type="url" placeholder="https://earnpro-canada.onrender.com" class="w-full px-3.5 py-2 rounded-xl bg-slate-900/70 border border-slate-800 text-xs text-slate-200 num focus:outline-none focus:border-sky-500" />
         </div>
 
         <button type="submit" id="gate-submit-btn" class="w-full py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm shadow-lg shadow-emerald-500/20 transition">
@@ -144,13 +138,11 @@
         </button>
       </form>
 
-      <!-- Account Switcher (if local accounts exist) -->
       <div id="gate-account-switcher" class="hidden pt-2 border-t border-slate-800/80 space-y-1.5">
         <p data-i18n="quick_switch" class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Saved Local Accounts</p>
         <div id="gate-account-list" class="flex flex-wrap gap-1.5"></div>
       </div>
 
-      <!-- Demo Sign-In & Admin Console Entry (NO + Load $25 Demo button) -->
       <div class="pt-3 border-t border-slate-800 space-y-2.5">
         <button type="button" onclick="demoSignIn()" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-emerald-500/30 font-bold text-xs flex items-center justify-center gap-2 transition">
           <i class="fa-solid fa-bolt"></i>
@@ -170,8 +162,6 @@
   <!-- LOGGED-IN USER APP SHELL                                            -->
   <!-- =================================================================== -->
   <div id="user-app-shell" class="hidden w-full max-w-md min-h-screen flex flex-col relative pb-24">
-
-    <!-- Top Header -->
     <header class="sticky top-0 z-30 bg-[#070b14]/92 backdrop-blur-md border-b border-slate-800/80 px-3.5 py-2.5 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2 min-w-0">
         <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-rose-500 to-emerald-500 flex items-center justify-center shrink-0">
@@ -184,7 +174,6 @@
       </div>
 
       <div class="flex items-center gap-1.5 shrink-0">
-        <!-- Currency Switcher -->
         <select id="currency-switcher" aria-label="Currency" class="bg-slate-900 border border-slate-700 rounded-full px-2 py-1 text-[10px] font-bold text-amber-300 num focus:outline-none">
           <option value="USD">USD ($)</option>
           <option value="CAD">CAD (C$)</option>
@@ -195,7 +184,6 @@
           <option value="BRL">BRL (R$)</option>
         </select>
 
-        <!-- Language Switcher -->
         <div class="flex items-center bg-slate-900 border border-slate-700 rounded-full px-1.5 py-1 gap-0.5">
           <select id="lang-switcher" aria-label="Language" class="bg-transparent text-[10px] font-bold text-slate-100 focus:outline-none cursor-pointer">
             <option value="bn" class="bg-slate-900">🇧🇩 BN</option>
@@ -220,7 +208,6 @@
       </div>
     </header>
 
-    <!-- Timezone & Risk Status Bar (NO + Load $25 Demo button) -->
     <div class="px-4 pt-2 flex items-center justify-between gap-2 text-[10px] text-slate-400">
       <div class="flex items-center gap-1.5 truncate">
         <i class="fa-solid fa-clock text-emerald-400"></i>
@@ -228,17 +215,12 @@
         <span id="tz-clock-display" class="num text-slate-300 font-semibold">--:--</span>
       </div>
       <div class="flex items-center gap-1.5 shrink-0">
-        <span id="header-api-pill" class="px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700 font-bold">Local</span>
-        <span id="header-risk-pill" class="px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/25 font-bold">
-          Shield Active
-        </span>
+        <span id="header-api-pill" class="px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700 font-bold">API</span>
+        <span id="header-risk-pill" class="px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/25 font-bold">Shield Active</span>
       </div>
     </div>
 
-    <!-- Main User Content -->
     <main class="flex-1 px-4 py-3 space-y-4">
-
-      <!-- 1. HOME -->
       <section id="view-home" class="space-y-4">
         <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-emerald-600 via-teal-700 to-slate-900 p-5 shadow-xl border border-emerald-500/30">
           <div class="absolute -right-8 -top-8 w-36 h-36 rounded-full bg-white/10 blur-2xl"></div>
@@ -273,13 +255,11 @@
           </div>
         </div>
 
-        <!-- Adsterra Banner Slot 1 -->
         <div class="ad-box rounded-xl p-3 text-center">
           <p class="text-[10px] uppercase tracking-wider text-slate-500 mb-1">Sponsored Advertisement</p>
           <div class="text-xs text-slate-500 py-1.5">Adsterra 320x50 Banner Slot</div>
         </div>
 
-        <!-- Quick Actions -->
         <div class="grid grid-cols-2 gap-3">
           <button type="button" onclick="switchTab('quiz')" class="p-4 rounded-2xl bg-[#111827] border border-slate-800 hover:border-emerald-500/40 text-left transition">
             <div class="w-10 h-10 rounded-xl bg-indigo-500/15 text-indigo-400 flex items-center justify-center mb-2.5">
@@ -297,7 +277,6 @@
           </button>
         </div>
 
-        <!-- Admin Console Entry -->
         <div class="bg-[#111827] border border-slate-800 rounded-2xl p-4 flex items-center justify-between gap-2">
           <div>
             <p data-i18n="admin_console_title" class="text-xs font-bold text-white">EarnPro-Canada Admin Console</p>
@@ -309,13 +288,11 @@
         </div>
       </section>
 
-      <!-- 2. MICRO-JOBS (TELEGRAM ONLY) -->
       <section id="view-tasks" class="space-y-4 hidden">
         <div class="bg-[#111827] border border-slate-800 rounded-2xl p-4">
           <h2 data-i18n="tg_job_title" class="text-base font-bold text-white">Telegram Community Follow</h2>
           <p data-i18n="tg_job_desc" class="text-xs text-slate-400 mt-0.5">Only Telegram Community Follow is enabled.</p>
         </div>
-
         <div class="bg-[#111827] border border-sky-500/30 rounded-2xl p-5 space-y-4">
           <div class="flex items-start justify-between gap-3">
             <div class="flex items-center gap-3">
@@ -329,11 +306,9 @@
             </div>
             <span id="tg-reward-badge" class="num text-sm font-extrabold text-emerald-400">+$0.25</span>
           </div>
-
           <p data-i18n="tg_card_note" class="text-xs text-slate-300 bg-slate-900/80 border border-slate-800 rounded-xl p-3 leading-relaxed">
             Join our Telegram community. When empty, the task is paused.
           </p>
-
           <button type="button" onclick="handleTelegramTaskClick()" class="w-full py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-sm transition flex items-center justify-center gap-2">
             <i class="fa-brands fa-telegram text-base"></i>
             <span data-i18n="tg_open_btn">Open Telegram Link</span>
@@ -341,7 +316,6 @@
         </div>
       </section>
 
-      <!-- 3. MULTI-REWARD QUIZ -->
       <section id="view-quiz" class="space-y-4 hidden">
         <div class="bg-[#111827] border border-slate-800 rounded-2xl p-4 flex items-center justify-between">
           <div>
@@ -350,9 +324,7 @@
           </div>
           <span id="quiz-pack-reward" class="num text-xs font-extrabold px-3 py-1.5 rounded-xl bg-emerald-500/15 text-emerald-400">$0.70</span>
         </div>
-
         <div id="quiz-packs-list" class="grid grid-cols-5 gap-1.5"></div>
-
         <div id="quiz-active-card" class="bg-[#111827] border border-slate-800 rounded-2xl p-5 space-y-4">
           <div class="flex justify-between items-center text-xs text-slate-400">
             <span id="quiz-pack-title" class="font-bold text-white">Quiz #1</span>
@@ -363,30 +335,22 @@
           </div>
           <h3 id="quiz-question" class="text-base font-bold text-white"></h3>
           <div id="quiz-options" class="space-y-2.5"></div>
-          <button type="button" id="quiz-next-btn" disabled class="w-full py-3 rounded-xl bg-emerald-500 disabled:bg-slate-700 disabled:text-slate-400 text-slate-950 font-bold text-sm transition">
-            Next
-          </button>
+          <button type="button" id="quiz-next-btn" disabled class="w-full py-3 rounded-xl bg-emerald-500 disabled:bg-slate-700 disabled:text-slate-400 text-slate-950 font-bold text-sm transition">Next</button>
         </div>
-
         <div id="quiz-summary-card" class="hidden bg-[#111827] border border-emerald-500/30 rounded-2xl p-6 text-center space-y-3">
-          <div class="w-14 h-14 mx-auto rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-2xl">
-            <i class="fa-solid fa-trophy"></i>
-          </div>
+          <div class="w-14 h-14 mx-auto rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-2xl"><i class="fa-solid fa-trophy"></i></div>
           <h3 id="quiz-summary-title" class="text-lg font-bold text-white"></h3>
           <p id="quiz-summary-desc" class="text-xs text-slate-300"></p>
           <button type="button" onclick="selectNextAvailableQuiz()" class="px-4 py-2.5 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs">
             <span data-i18n="next_quiz_pack">Next Quiz</span>
           </button>
         </div>
-
-        <!-- Adsterra Banner Slot 2 -->
         <div class="ad-box rounded-xl p-3 text-center">
           <p class="text-[10px] uppercase tracking-wider text-slate-500 mb-1">Sponsored Advertisement</p>
           <div class="text-xs text-slate-500 py-1.5">Adsterra Quiz Banner Slot</div>
         </div>
       </section>
 
-      <!-- 4. REFER & EARN -->
       <section id="view-refer" class="space-y-4 hidden">
         <div class="bg-[#111827] border border-slate-800 rounded-2xl p-5 space-y-4">
           <div class="flex items-center justify-between">
@@ -397,7 +361,7 @@
             <span class="num text-base font-extrabold text-emerald-400">$1.00</span>
           </div>
           <p data-i18n="refer_rules" class="text-xs text-slate-300 leading-relaxed bg-slate-900/70 p-3 rounded-xl border border-slate-800">
-            Earn $1.00 when your friend joins, finishes at least 1 quiz/task, and passes anti-fraud review. Same-device, same-IP, self-referral, and VPN chains are locked/flagged.
+            Earn $1.00 when your friend joins, finishes at least 1 quiz/task, and passes anti-fraud review.
           </p>
           <div class="flex gap-2">
             <input id="ref-link-input" readonly class="flex-1 px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-slate-200 num" />
@@ -409,7 +373,6 @@
         </div>
       </section>
 
-      <!-- 5. WORLDWIDE WITHDRAW (ANYTIME, NO LOCK) -->
       <section id="view-withdraw" class="space-y-4 hidden">
         <div class="bg-[#111827] border border-slate-800 rounded-2xl p-5 space-y-4">
           <div class="flex items-center justify-between">
@@ -419,24 +382,12 @@
             </div>
             <span id="wd-balance-text" class="num text-sm font-extrabold text-emerald-400">$0.00</span>
           </div>
-
           <div id="wd-status-banner" class="p-3.5 rounded-xl border text-xs flex items-start gap-2.5"></div>
-
           <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-3.5 space-y-2 text-xs">
-            <div class="flex justify-between">
-              <span data-i18n="wd_min_amount" class="text-slate-400">Withdrawal Amount (Min)</span>
-              <span id="wd-min-converted" class="num font-semibold text-white">$20.00</span>
-            </div>
-            <div class="flex justify-between">
-              <span data-i18n="wd_fee" class="text-slate-400">Website Fee ($2.50)</span>
-              <span id="wd-fee-converted" class="num font-semibold text-rose-400">-$2.50</span>
-            </div>
-            <div class="border-t border-slate-800 pt-2 flex justify-between">
-              <span data-i18n="wd_net" class="font-bold text-slate-200">You Receive (Net)</span>
-              <span id="wd-net-converted" class="num font-bold text-emerald-400">$17.50</span>
-            </div>
+            <div class="flex justify-between"><span data-i18n="wd_min_amount" class="text-slate-400">Withdrawal Amount (Min)</span><span id="wd-min-converted" class="num font-semibold text-white">$20.00</span></div>
+            <div class="flex justify-between"><span data-i18n="wd_fee" class="text-slate-400">Website Fee ($2.50)</span><span id="wd-fee-converted" class="num font-semibold text-rose-400">-$2.50</span></div>
+            <div class="border-t border-slate-800 pt-2 flex justify-between"><span data-i18n="wd_net" class="font-bold text-slate-200">You Receive (Net)</span><span id="wd-net-converted" class="num font-bold text-emerald-400">$17.50</span></div>
           </div>
-
           <div class="space-y-3">
             <div>
               <label data-i18n="payment_method" class="block text-xs text-slate-400 mb-1">Worldwide Payout Method</label>
@@ -455,23 +406,16 @@
             </div>
             <div>
               <label data-i18n="wallet_account" class="block text-xs text-slate-400 mb-1">Account / Wallet / Email / ID</label>
-              <input id="wd-account" type="text" placeholder="017xxxxxxxx / user@email.com / Pay ID"
-                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white num focus:outline-none focus:border-emerald-500" />
+              <input id="wd-account" type="text" placeholder="017xxxxxxxx / user@email.com / Pay ID" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white num focus:outline-none focus:border-emerald-500" />
             </div>
             <div>
               <label data-i18n="amount_usd" class="block text-xs text-slate-400 mb-1">Amount (USD) — Min $20.00</label>
-              <input id="wd-amount" type="number" step="0.01" min="20" value="20"
-                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white num focus:outline-none focus:border-emerald-500" />
+              <input id="wd-amount" type="number" step="0.01" min="20" value="20" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white num focus:outline-none focus:border-emerald-500" />
               <p id="wd-net-text" class="text-[11px] text-emerald-400 mt-1 num">Net: $17.50</p>
             </div>
-
-            <button type="button" id="main-withdraw-btn" onclick="handleWithdrawClick()"
-              class="w-full py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm shadow-lg shadow-emerald-500/20 transition">
-              Withdraw Now
-            </button>
+            <button type="button" id="main-withdraw-btn" onclick="handleWithdrawClick()" class="w-full py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm shadow-lg shadow-emerald-500/20 transition">Withdraw Now</button>
           </div>
         </div>
-
         <div class="bg-[#111827] border border-slate-800 rounded-2xl p-4 space-y-3">
           <h3 data-i18n="wd_history" class="text-sm font-bold text-white">Withdrawal History</h3>
           <div id="wd-history-list" class="space-y-2 text-xs text-slate-400"></div>
@@ -479,29 +423,13 @@
       </section>
     </main>
 
-    <!-- Bottom Navigation -->
     <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-[#0b1120]/95 backdrop-blur-md border-t border-slate-800 px-2 py-2 z-40">
       <div class="grid grid-cols-5 gap-1">
-        <button type="button" onclick="switchTab('home')" data-tab="home" class="nav-btn flex flex-col items-center py-1.5 rounded-xl text-emerald-400 bg-emerald-500/10">
-          <i class="fa-solid fa-house text-sm"></i>
-          <span data-i18n="nav_home" class="text-[10px] mt-1 font-semibold">Home</span>
-        </button>
-        <button type="button" onclick="switchTab('tasks')" data-tab="tasks" class="nav-btn flex flex-col items-center py-1.5 rounded-xl text-slate-400">
-          <i class="fa-brands fa-telegram text-sm"></i>
-          <span data-i18n="nav_tasks" class="text-[10px] mt-1 font-semibold">Tasks</span>
-        </button>
-        <button type="button" onclick="switchTab('quiz')" data-tab="quiz" class="nav-btn flex flex-col items-center py-1.5 rounded-xl text-slate-400">
-          <i class="fa-solid fa-brain text-sm"></i>
-          <span data-i18n="nav_quiz" class="text-[10px] mt-1 font-semibold">Quiz</span>
-        </button>
-        <button type="button" onclick="switchTab('refer')" data-tab="refer" class="nav-btn flex flex-col items-center py-1.5 rounded-xl text-slate-400">
-          <i class="fa-solid fa-user-plus text-sm"></i>
-          <span data-i18n="nav_refer" class="text-[10px] mt-1 font-semibold">Refer</span>
-        </button>
-        <button type="button" onclick="switchTab('withdraw')" data-tab="withdraw" class="nav-btn flex flex-col items-center py-1.5 rounded-xl text-slate-400">
-          <i class="fa-solid fa-wallet text-sm"></i>
-          <span data-i18n="nav_withdraw" class="text-[10px] mt-1 font-semibold">Withdraw</span>
-        </button>
+        <button type="button" onclick="switchTab('home')" data-tab="home" class="nav-btn flex flex-col items-center py-1.5 rounded-xl text-emerald-400 bg-emerald-500/10"><i class="fa-solid fa-house text-sm"></i><span data-i18n="nav_home" class="text-[10px] mt-1 font-semibold">Home</span></button>
+        <button type="button" onclick="switchTab('tasks')" data-tab="tasks" class="nav-btn flex flex-col items-center py-1.5 rounded-xl text-slate-400"><i class="fa-brands fa-telegram text-sm"></i><span data-i18n="nav_tasks" class="text-[10px] mt-1 font-semibold">Tasks</span></button>
+        <button type="button" onclick="switchTab('quiz')" data-tab="quiz" class="nav-btn flex flex-col items-center py-1.5 rounded-xl text-slate-400"><i class="fa-solid fa-brain text-sm"></i><span data-i18n="nav_quiz" class="text-[10px] mt-1 font-semibold">Quiz</span></button>
+        <button type="button" onclick="switchTab('refer')" data-tab="refer" class="nav-btn flex flex-col items-center py-1.5 rounded-xl text-slate-400"><i class="fa-solid fa-user-plus text-sm"></i><span data-i18n="nav_refer" class="text-[10px] mt-1 font-semibold">Refer</span></button>
+        <button type="button" onclick="switchTab('withdraw')" data-tab="withdraw" class="nav-btn flex flex-col items-center py-1.5 rounded-xl text-slate-400"><i class="fa-solid fa-wallet text-sm"></i><span data-i18n="nav_withdraw" class="text-[10px] mt-1 font-semibold">Withdraw</span></button>
       </div>
     </nav>
   </div>
@@ -512,17 +440,16 @@
   <div id="admin-portal-shell" class="hidden w-full max-w-2xl min-h-screen flex flex-col p-4 space-y-4 pb-12">
     <header class="bg-[#111827] border border-amber-500/30 rounded-2xl p-4 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center text-lg">
-          <i class="fa-solid fa-user-shield"></i>
-        </div>
+        <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center text-lg"><i class="fa-solid fa-user-shield"></i></div>
         <div>
           <h1 class="text-base font-extrabold text-white">EarnPro-Canada Admin Console</h1>
-          <p class="text-xs text-amber-300">Separate Admin View • Protected Access</p>
+          <p id="admin-source-label" class="text-xs text-amber-300">Live Backend Sync</p>
         </div>
       </div>
-      <button type="button" onclick="exitAdminPortal()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-white flex items-center gap-1.5">
-        <i class="fa-solid fa-arrow-left"></i> Exit Admin
-      </button>
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="syncAdminFromServer(true)" class="px-3 py-2 rounded-xl bg-sky-500/15 text-sky-300 border border-sky-500/30 text-xs font-bold">Sync DB</button>
+        <button type="button" onclick="exitAdminPortal()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-white flex items-center gap-1.5"><i class="fa-solid fa-arrow-left"></i> Exit Admin</button>
+      </div>
     </header>
 
     <div class="flex gap-1.5 overflow-x-auto pb-1">
@@ -532,7 +459,6 @@
       <button type="button" onclick="switchAdminTab('telegram')" data-atab="telegram" class="atab-btn shrink-0 px-3 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300">Telegram & API</button>
       <button type="button" onclick="switchAdminTab('users')" data-atab="users" class="atab-btn shrink-0 px-3 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300">Users</button>
       <button type="button" onclick="switchAdminTab('security')" data-atab="security" class="atab-btn shrink-0 px-3 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300">Security & Anti-Fraud</button>
-      <button type="button" onclick="switchAdminTab('server')" data-atab="server" class="atab-btn shrink-0 px-3 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300">Server Code</button>
     </div>
 
     <div id="atab-overview" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
@@ -541,13 +467,9 @@
 
     <div id="atab-telegram" class="hidden bg-[#111827] border border-slate-800 rounded-2xl p-5 space-y-4">
       <h3 class="text-sm font-bold text-white">Telegram Community Follow Link</h3>
-      <p class="text-xs text-slate-400">Keep empty to show the localized paused message.</p>
       <input id="admin-tg-url" type="url" placeholder="https://t.me/earnpro_canada" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white num" />
       <input id="admin-tg-reward" type="number" step="0.01" min="0.01" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white num" />
-      <label class="flex items-center gap-2 text-xs text-slate-200">
-        <input id="admin-tg-active" type="checkbox" class="rounded bg-slate-900 border-slate-700" />
-        <span>Active (when URL is non-empty)</span>
-      </label>
+      <label class="flex items-center gap-2 text-xs text-slate-200"><input id="admin-tg-active" type="checkbox" class="rounded bg-slate-900 border-slate-700" /><span>Active (when URL is non-empty)</span></label>
       <div class="flex gap-2">
         <button type="button" onclick="saveTelegramConfig()" class="flex-1 py-2.5 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs">Save Link</button>
         <button type="button" onclick="clearTelegramConfig()" class="px-4 py-2.5 rounded-xl bg-rose-500/20 text-rose-300 font-bold text-xs">Clear & Pause</button>
@@ -562,10 +484,9 @@
       </div>
 
       <div class="pt-4 border-t border-slate-800 space-y-2">
-        <h4 class="text-xs font-bold text-sky-300">Live Backend API Endpoint (Node/Express)</h4>
-        <p class="text-[11px] text-slate-400">Optional. Leave blank to run in LocalStorage mode with automatic fallback.</p>
+        <h4 class="text-xs font-bold text-sky-300">Live Backend API Endpoint (Render)</h4>
         <div class="flex gap-2">
-          <input id="admin-api-url-input" type="url" placeholder="https://your-server.onrender.com" class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white num" />
+          <input id="admin-api-url-input" type="url" placeholder="https://earnpro-canada.onrender.com" class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white num" />
           <button type="button" onclick="saveBackendApiUrl()" class="px-4 py-2.5 rounded-xl bg-sky-500 text-slate-950 font-bold text-xs">Save & Test</button>
         </div>
       </div>
@@ -573,43 +494,12 @@
 
     <div id="atab-users" class="space-y-3 hidden"></div>
     <div id="atab-security" class="space-y-4 hidden"></div>
-
-    <!-- Collapsible Backend Server Code Tab -->
-    <div id="atab-server" class="hidden bg-[#111827] border border-slate-800 rounded-2xl p-5 space-y-4">
-      <div class="flex items-center justify-between gap-2">
-        <div>
-          <h3 class="text-sm font-bold text-white">Backend Server Code (Node.js + Express + SQLite)</h3>
-          <p class="text-xs text-slate-400">Deploy on Render/Railway, then paste its URL in Telegram & API tab.</p>
-        </div>
-        <button type="button" onclick="toggleServerCodeDetails()" class="px-3 py-1.5 rounded-xl bg-slate-800 text-xs font-bold text-emerald-300">
-          Toggle Code
-        </button>
-      </div>
-      <div id="server-code-collapsible" class="space-y-3">
-        <div>
-          <div class="flex items-center justify-between mb-1">
-            <span class="text-xs font-bold text-amber-300">package.json</span>
-            <button type="button" onclick="copyRawString(SERVER_PACKAGE_JSON, 'package.json copied!')" class="text-[11px] px-2.5 py-1 rounded bg-emerald-500 text-slate-950 font-bold">Copy</button>
-          </div>
-          <pre id="server-pkg-pre" class="p-3 rounded-xl bg-slate-950 border border-slate-800 text-[11px] text-slate-200 overflow-x-auto num"></pre>
-        </div>
-        <div>
-          <div class="flex items-center justify-between mb-1">
-            <span class="text-xs font-bold text-amber-300">server.js</span>
-            <button type="button" onclick="copyRawString(SERVER_JS_CODE, 'server.js copied!')" class="text-[11px] px-2.5 py-1 rounded bg-emerald-500 text-slate-950 font-bold">Copy</button>
-          </div>
-          <pre id="server-js-pre" class="p-3 rounded-xl bg-slate-950 border border-slate-800 text-[11px] text-slate-200 overflow-x-auto max-h-80 num"></pre>
-        </div>
-      </div>
-    </div>
   </div>
 
   <!-- Admin Password Gate Modal -->
   <div id="admin-gate-modal" class="hidden fixed inset-0 z-[120] bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="w-full max-w-xs bg-[#111827] border border-amber-500/40 rounded-2xl p-5 space-y-4 text-center">
-      <div class="w-12 h-12 mx-auto rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center text-xl">
-        <i class="fa-solid fa-user-shield"></i>
-      </div>
+      <div class="w-12 h-12 mx-auto rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center text-xl"><i class="fa-solid fa-user-shield"></i></div>
       <h3 class="text-base font-bold text-white">Admin Console</h3>
       <p class="text-xs text-slate-400">Enter Admin Password</p>
       <form id="admin-gate-form" class="space-y-3">
@@ -622,58 +512,33 @@
     </div>
   </div>
 
-  <!-- =================================================================== -->
-  <!-- FULL-SCREEN 150 TAKA USDT VERIFICATION VIEW                        -->
-  <!-- =================================================================== -->
+  <!-- 150 TAKA USDT VERIFICATION MODAL -->
   <div id="verify-modal" class="hidden fixed inset-0 z-[90] bg-[#070b14] overflow-y-auto">
     <div class="w-full max-w-md mx-auto min-h-screen flex flex-col p-4 pb-10">
       <div class="flex items-center justify-between py-2 border-b border-slate-800 mb-4">
-        <button type="button" onclick="closeVerifyModal()" class="flex items-center gap-1.5 text-slate-300 hover:text-white text-sm font-semibold">
-          <i class="fa-solid fa-arrow-left"></i> <span data-i18n="back">Back</span>
-        </button>
+        <button type="button" onclick="closeVerifyModal()" class="flex items-center gap-1.5 text-slate-300 hover:text-white text-sm font-semibold"><i class="fa-solid fa-arrow-left"></i> <span data-i18n="back">Back</span></button>
         <span class="px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-400 text-[10px] font-bold">Verification Required</span>
       </div>
-
       <div class="bg-[#111827] border border-amber-500/40 rounded-2xl p-5 space-y-5 shadow-2xl">
-        <!-- Top Explanation Box -->
         <div class="rounded-xl bg-sky-500/10 border border-sky-400/35 p-3.5 text-left space-y-1">
-          <p data-i18n="verify_reason_title" class="text-xs font-bold text-sky-300 flex items-center gap-1.5">
-            <i class="fa-solid fa-circle-info"></i> Why is a 150 Taka equivalent USDT fee collected?
-          </p>
-          <p data-i18n="verify_reason_body" class="text-[11px] text-sky-100/90 leading-relaxed">
-            Covers server & security costing, manual review, anti-fraud checks, and cross-border USDT settlement & conversion charges.
-          </p>
+          <p data-i18n="verify_reason_title" class="text-xs font-bold text-sky-300 flex items-center gap-1.5"><i class="fa-solid fa-circle-info"></i> Why is a 150 Taka equivalent USDT fee collected?</p>
+          <p data-i18n="verify_reason_body" class="text-[11px] text-sky-100/90 leading-relaxed">Covers server & security costing, manual review, anti-fraud checks, and cross-border USDT settlement & conversion charges.</p>
         </div>
-
         <div class="text-center space-y-2">
-          <div class="w-14 h-14 mx-auto rounded-2xl bg-amber-500/15 text-amber-400 flex items-center justify-center text-2xl border border-amber-500/30">
-            <i class="fa-solid fa-shield-halved"></i>
-          </div>
-          <h2 data-i18n="verify_heading" class="text-xl font-extrabold text-amber-300 leading-snug">
-            Verify your account with a 150 Taka fee to withdraw
-          </h2>
-          <p data-i18n="verify_instruction" class="text-xs text-slate-300 leading-relaxed">
-            Send ~150 Taka worth (~$1.25 - $1.30 USDT) to Admin Binance Pay ID below and upload a screenshot.
-          </p>
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-amber-500/15 text-amber-400 flex items-center justify-center text-2xl border border-amber-500/30"><i class="fa-solid fa-shield-halved"></i></div>
+          <h2 data-i18n="verify_heading" class="text-xl font-extrabold text-amber-300 leading-snug">Verify your account with a 150 Taka fee to withdraw</h2>
+          <p data-i18n="verify_instruction" class="text-xs text-slate-300 leading-relaxed">Send ~150 Taka worth (~$1.25 - $1.30 USDT) to Admin Binance Pay ID below and upload a screenshot.</p>
         </div>
-
         <div class="bg-slate-900 border border-emerald-500/40 rounded-2xl p-4 space-y-2">
           <div class="flex items-center justify-between text-xs text-slate-400">
-            <span class="flex items-center gap-1.5 font-semibold text-amber-400">
-              <i class="fa-brands fa-btc"></i> Admin Binance ID (Pay ID)
-            </span>
+            <span class="flex items-center gap-1.5 font-semibold text-amber-400"><i class="fa-brands fa-btc"></i> Admin Binance ID (Pay ID)</span>
             <span class="text-[10px] text-emerald-400 num">150 Taka ≈ $1.25 USDT</span>
           </div>
           <div class="flex items-center gap-2">
-            <input id="verify-binance-id" readonly value="1000095239"
-              class="flex-1 px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-lg font-extrabold text-emerald-400 num tracking-wider focus:outline-none" />
-            <button type="button" onclick="copyText('verify-binance-id', t('binance_copied'))"
-              class="px-4 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs shrink-0 transition">
-              <i class="fa-regular fa-copy mr-1"></i> <span data-i18n="copy">Copy</span>
-            </button>
+            <input id="verify-binance-id" readonly value="1000095239" class="flex-1 px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-lg font-extrabold text-emerald-400 num tracking-wider focus:outline-none" />
+            <button type="button" onclick="copyText('verify-binance-id', t('binance_copied'))" class="px-4 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs shrink-0 transition"><i class="fa-regular fa-copy mr-1"></i> <span data-i18n="copy">Copy</span></button>
           </div>
         </div>
-
         <form id="verify-submit-form" class="space-y-4">
           <div>
             <label data-i18n="upload_proof_label" class="block text-xs font-bold text-slate-200 mb-2">Upload Payment Proof Screenshot *</label>
@@ -687,16 +552,11 @@
             </label>
             <input id="verify-screenshot-input" type="file" accept="image/*" class="hidden" required />
           </div>
-
           <div>
             <label data-i18n="your_binance_note" class="block text-xs text-slate-300 mb-1">Your Binance ID / Note (Optional)</label>
-            <input id="verify-sender-note" type="text" placeholder="Binance ID 123456789"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none focus:border-emerald-500" />
+            <input id="verify-sender-note" type="text" placeholder="Binance ID 123456789" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none focus:border-emerald-500" />
           </div>
-
-          <button type="submit" class="w-full py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm shadow-lg shadow-emerald-500/20 transition">
-            <i class="fa-solid fa-paper-plane mr-1"></i> <span data-i18n="submit_verification">Submit Verification</span>
-          </button>
+          <button type="submit" class="w-full py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm shadow-lg shadow-emerald-500/20 transition"><i class="fa-solid fa-paper-plane mr-1"></i> <span data-i18n="submit_verification">Submit Verification</span></button>
         </form>
       </div>
     </div>
@@ -708,9 +568,6 @@
   </div>
 
   <script>
-    // =========================================================
-    // 0. SAFE STORAGE & GLOBAL ERROR BOUNDARIES
-    // =========================================================
     const memoryStorage = {};
     function safeGetItem(key) {
       try { return window.localStorage.getItem(key); }
@@ -733,25 +590,23 @@
     window.addEventListener('error', (event) => showErrorBoundary(event?.message || 'Runtime error caught.'));
     window.addEventListener('unhandledrejection', (event) => showErrorBoundary(event?.reason?.message || 'Async error caught.'));
 
-    // =========================================================
-    // 1. CONSTANTS & WORLDWIDE I18N / TIMEZONE / FX
-    // =========================================================
     const STORAGE_KEY = 'earnpro_canada_v5_data';
-    const LEGACY_KEYS = ['earnpro_canada_v4_data', 'earnpro_canada_v3_data', 'earnpro_canada_v2_data', 'earnpro_canada_v1_data'];
     const LANG_STORAGE_KEY = 'earnpro_canada_lang_v5';
     const CURRENCY_STORAGE_KEY = 'earnpro_canada_currency_v5';
     const API_URL_KEY = 'earnpro_canada_api_url_v5';
     const AUTH_TOKEN_KEY = 'earnpro_canada_jwt_v5';
+    const ADMIN_PASS_KEY = 'earnpro_canada_admin_pass_v5';
     const PENDING_REF_KEY = 'earnpro_canada_pending_ref_v5';
     const DEVICE_KEY = 'earnpro_canada_device_v5';
+
+    const DEFAULT_BACKEND_API = (window.location.origin && window.location.origin.startsWith('http'))
+      ? window.location.origin
+      : 'https://earnpro-canada.onrender.com';
 
     const MIN_WITHDRAW = 20.00;
     const WITHDRAW_FEE = 2.50;
     const REFERRAL_BONUS_USD = 1.00;
-    const ADMIN_PASSWORD = '#Raktim121';
     const DEFAULT_ADMIN_BINANCE_ID = '1000095239';
-    const REFERRAL_COOLDOWN_MS = 10 * 60 * 1000;
-    const MAX_REFERRALS_PER_WINDOW = 2;
 
     const RTL_LANGS = new Set(['ar']);
     const FX_RATES = {
@@ -764,267 +619,73 @@
       BRL: { symbol: 'R$', rate: 6.1, label: 'BRL' }
     };
 
-    const TIMEZONE_TO_LANG = {
-      'Asia/Dhaka': 'bn',
-      'Asia/Kolkata': 'hi',
-      'America/Sao_Paulo': 'pt',
-      'America/Fortaleza': 'pt',
-      'America/Recife': 'pt',
-      'America/Bahia': 'pt',
-      'America/New_York': 'en',
-      'America/Chicago': 'en',
-      'America/Denver': 'en',
-      'America/Los_Angeles': 'en',
-      'America/Toronto': 'en',
-      'America/Vancouver': 'en',
-      'Europe/London': 'en',
-      'America/Mexico_City': 'es',
-      'Europe/Madrid': 'es',
-      'Europe/Paris': 'fr',
-      'America/Montreal': 'fr',
-      'Europe/Berlin': 'de',
-      'Asia/Tokyo': 'ja',
-      'Asia/Riyadh': 'ar',
-      'Asia/Dubai': 'ar'
-    };
-
-    const TIMEZONE_TO_CURRENCY = {
-      'Asia/Dhaka': 'BDT',
-      'Asia/Kolkata': 'INR',
-      'America/Toronto': 'CAD',
-      'America/Vancouver': 'CAD',
-      'America/Montreal': 'CAD',
-      'America/Sao_Paulo': 'BRL',
-      'Europe/London': 'GBP',
-      'Europe/Paris': 'EUR',
-      'Europe/Berlin': 'EUR'
-    };
+    const TIMEZONE_TO_LANG = { 'Asia/Dhaka': 'bn', 'Asia/Kolkata': 'hi', 'America/Sao_Paulo': 'pt' };
+    const TIMEZONE_TO_CURRENCY = { 'Asia/Dhaka': 'BDT', 'Asia/Kolkata': 'INR', 'America/Toronto': 'CAD', 'America/Vancouver': 'CAD', 'America/Sao_Paulo': 'BRL', 'Europe/London': 'GBP', 'Europe/Paris': 'EUR' };
 
     const I18N = {
       bn: {
-        gate_subtitle: 'ওয়ার্ল্ডওয়াইড মাইক্রো-জব ও পেআউট',
-        login: 'লগইন',
-        signup: 'অ্যাকাউন্ট খুলুন',
-        full_name: 'পুরো নাম',
-        email_label: 'ইমেইল বা ইউজারনেম',
-        password_label: 'পাসওয়ার্ড',
-        referral_code_optional: 'রেফারেল কোড (ঐচ্ছিক)',
-        backend_api_optional: 'ব্যাকএন্ড API URL (ঐচ্ছিক — না থাকলে Local)',
-        quick_switch: 'সেভ করা লোকাল অ্যাকাউন্ট',
-        demo_signin: 'ডেমো সাইন-ইন ($0.00 থেকে শুরু)',
-        new_acc_note: 'নতুন অ্যাকাউন্ট $0.00 থেকে শুরু হয়',
-        admin_console_btn: 'অ্যাডমিন কনসোল',
-        admin_console_title: 'EarnPro-Canada অ্যাডমিন কনসোল',
-        admin_console_sub: 'অ্যাডমিন পাসওয়ার্ড আবশ্যক',
-        admin_btn: 'অ্যাডমিন',
-        total_balance: 'মোট ব্যালেন্স',
-        welcome: 'স্বাগতম',
-        anytime_withdraw_badge: 'যেকোনো সময় উইথড্র চালু',
-        total_refs: 'মোট রেফার',
-        quizzes_done: 'কুইজ সম্পন্ন',
-        device_id: 'ডিভাইস আইডি',
-        multi_quiz_title: 'রিওয়ার্ড কুইজ',
-        multi_quiz_desc: 'প্রথম কুইজ $0.70, এরপর $0.10, $0.12, $0.15, $0.10',
-        tg_job_title: 'টেলিগ্রাম কমিউনিটি ফলো',
-        tg_only_sub: 'শুধুমাত্র টেলিগ্রাম',
-        tg_job_desc: 'শুধুমাত্র টেলিগ্রাম ফলো মাইক্রো-জব সক্রিয় রয়েছে।',
-        tg_card_note: 'আমাদের অফিসিয়াল টেলিগ্রাম কমিউনিটিতে জয়েন করুন। লিংক না থাকলে কাজ বন্ধ থাকবে।',
-        tg_open_btn: 'টেলিগ্রাম লিংক ওপেন করুন',
-        tg_closed_msg: 'কোনো কাজ নেই, কাজ বন্ধ আছে',
-        tg_active_badge: 'Active Link',
-        tg_paused_badge: 'Paused / Empty Link',
-        next_quiz_pack: 'পরবর্তী কুইজ দেখুন',
-        refer_title: 'রেফার করুন & আয় করুন',
-        refer_sub: 'প্রতি সফল রেফারে বোনাস',
-        refer_rules: 'বন্ধু জয়েন করে অন্তত ১টি কুইজ/টাস্ক শেষ করলে এবং অ্যান্টি-ফ্রড চেক পাস করলে $1.00 রেফার বোনাস লক/পেন্ডিং থেকে অ্যাপ্রুভ হবে।',
-        copy: 'কপি',
-        link_copied: 'রেফারেল লিংক কপি হয়েছে!',
-        binance_copied: 'Binance ID কপি হয়েছে!',
-        withdraw_title: 'টাকা উত্তোলন (Withdraw)',
-        withdraw_sub: 'মিনিমাম $20.00 • যেকোনো সময় (লক নেই)',
-        wd_min_amount: 'উইথড্র অ্যামাউন্ট (মিনিমাম)',
-        wd_fee: 'ওয়েবসাইট ফি ($2.50)',
-        wd_net: 'আপনি হাতে পাবেন (Net)',
-        payment_method: 'ওয়ার্ল্ডওয়াইড পেমেন্ট মেথড',
-        wallet_account: 'অ্যাকাউন্ট / ওয়ালেট / ইমেইল / ID',
-        amount_usd: 'পরিমাণ (USD) — মিনিমাম $20.00',
-        wd_history: 'উইথড্র হিস্ট্রি',
-        back: 'ফিরে যান',
+        gate_subtitle: 'ওয়ার্ল্ডওয়াইড মাইক্রো-জব ও পেআউট', login: 'লগইন', signup: 'অ্যাকাউন্ট খুলুন', full_name: 'পুরো নাম',
+        email_label: 'ইমেইল বা ইউজারনেম', password_label: 'পাসওয়ার্ড', referral_code_optional: 'রেফারেল কোড (ঐচ্ছিক)',
+        backend_api_optional: 'ব্যাকএন্ড API URL', quick_switch: 'সেভ করা লোকাল অ্যাকাউন্ট',
+        demo_signin: 'ডেমো সাইন-ইন ($0.00 থেকে শুরু)', new_acc_note: 'নতুন অ্যাকাউন্ট $0.00 থেকে শুরু হয়',
+        admin_console_btn: 'অ্যাডমিন কনসোল', admin_console_title: 'EarnPro-Canada অ্যাডমিন কনসোল',
+        admin_console_sub: 'অ্যাডমিন পাসওয়ার্ড আবশ্যক', admin_btn: 'অ্যাডমিন', total_balance: 'মোট ব্যালেন্স',
+        welcome: 'স্বাগতম', anytime_withdraw_badge: 'যেকোনো সময় উইথড্র চালু', total_refs: 'মোট রেফার',
+        quizzes_done: 'কুইজ সম্পন্ন', device_id: 'ডিভাইস আইডি', multi_quiz_title: 'রিওয়ার্ড কুইজ',
+        multi_quiz_desc: 'প্রথম কুইজ $0.70, এরপর $0.10, $0.12, $0.15, $0.10', tg_job_title: 'টেলিগ্রাম কমিউনিটি ফলো',
+        tg_only_sub: 'শুধুমাত্র টেলিগ্রাম', tg_job_desc: 'শুধুমাত্র টেলিগ্রাম ফলো মাইক্রো-জব সক্রিয় রয়েছে।',
+        tg_card_note: 'আমাদের অফিসিয়াল টেলিগ্রাম কমিউনিটিতে জয়েন করুন।', tg_open_btn: 'টেলিগ্রাম লিংক ওপেন করুন',
+        tg_closed_msg: 'কোনো কাজ নেই, কাজ বন্ধ আছে', tg_active_badge: 'Active Link', tg_paused_badge: 'Paused / Empty Link',
+        next_quiz_pack: 'পরবর্তী কুইজ দেখুন', refer_title: 'রেফার করুন & আয় করুন', refer_sub: 'প্রতি সফল রেফারে বোনাস',
+        refer_rules: 'বন্ধু জয়েন করে কুইজ/টাস্ক শেষ করলে রেফার বোনাস যোগ হয়।', copy: 'কপি',
+        link_copied: 'রেফারেল লিংক কপি হয়েছে!', binance_copied: 'Binance ID কপি হয়েছে!',
+        withdraw_title: 'টাকা উত্তোলন (Withdraw)', withdraw_sub: 'মিনিমাম $20.00 • যেকোনো সময়',
+        wd_min_amount: 'উইথড্র অ্যামাউন্ট (মিনিমাম)', wd_fee: 'ওয়েবসাইট ফি ($2.50)', wd_net: 'আপনি হাতে পাবেন (Net)',
+        payment_method: 'ওয়ার্ল্ডওয়াইড পেমেন্ট মেথড', wallet_account: 'অ্যাকাউন্ট / ওয়ালেট / ইমেইল / ID',
+        amount_usd: 'পরিমাণ (USD) — মিনিমাম $20.00', wd_history: 'উইথড্র হিস্ট্রি', back: 'ফিরে যান',
         verify_reason_title: 'কেন ১৫০ টাকা সমমূল্যের USDT ফি নেওয়া হচ্ছে?',
-        verify_reason_body: 'সার্ভার ও সিকিউরিটি কস্টিং, ম্যানুয়াল প্রুফ রিভিউ, অ্যান্টি-ফ্রড যাচাইকরণ এবং ক্রস-বর্ডার USDT সেটেলমেন্ট ও কনভার্সন চার্জ সামাল দিতে এই ভেরিফিকেশন ফি নেওয়া হয়।',
+        verify_reason_body: 'সার্ভার, রিভিউ ও সেটেলমেন্ট খরচের জন্য এই ভেরিফিকেশন ফি।',
         verify_heading: 'উইথড্র নিতে ১৫০ টাকা ফি দিয়ে একাউন্ট ভেরিফাই করুন',
-        verify_instruction: 'নিচের অ্যাডমিনের Binance Pay ID তে ১৫০ টাকার সমমূল্যের এমাউন্ট (~$1.25 - $1.30 USDT) সেন্ড করে স্ক্রিনশট আপলোড করুন।',
-        upload_proof_label: 'পেমেন্ট প্রুফ স্ক্রিনশট আপলোড করুন *',
-        select_screenshot: 'স্ক্রিনশট সিলেক্ট করতে ক্লিক করুন',
-        your_binance_note: 'আপনার Binance ID / নোট (ঐচ্ছিক)',
-        submit_verification: 'ভেরিফিকেশন সাবমিট করুন',
-        nav_home: 'হোম',
-        nav_tasks: 'টাস্ক',
-        nav_quiz: 'কুইজ',
-        nav_refer: 'রেফার',
-        nav_withdraw: 'উইথড্র'
+        verify_instruction: 'নিচের Binance Pay ID তে ১৫০ টাকার সমমূল্যের USDT সেন্ড করে স্ক্রিনশট দিন।',
+        upload_proof_label: 'পেমেন্ট প্রুফ স্ক্রিনশট আপলোড করুন *', select_screenshot: 'স্ক্রিনশট সিলেক্ট করতে ক্লিক করুন',
+        your_binance_note: 'আপনার Binance ID / নোট (ঐচ্ছিক)', submit_verification: 'ভেরিফিকেশন সাবমিট করুন',
+        nav_home: 'হোম', nav_tasks: 'টাস্ক', nav_quiz: 'কুইজ', nav_refer: 'রেফার', nav_withdraw: 'উইথড্র'
       },
       en: {
-        gate_subtitle: 'Worldwide Micro-Jobs & Payouts',
-        login: 'Login',
-        signup: 'Create Account',
-        full_name: 'Full Name',
-        email_label: 'Email or Username',
-        password_label: 'Password',
-        referral_code_optional: 'Referral Code (Optional)',
-        backend_api_optional: 'Backend API URL (Optional — Local Fallback)',
-        quick_switch: 'Saved Local Accounts',
-        demo_signin: 'Demo Sign-In (Starts at $0.00)',
-        new_acc_note: 'New accounts start at $0.00',
-        admin_console_btn: 'Admin Console',
-        admin_console_title: 'EarnPro-Canada Admin Console',
-        admin_console_sub: 'Protected Admin Password Required',
-        admin_btn: 'Admin',
-        total_balance: 'Total Balance',
-        welcome: 'Welcome',
-        anytime_withdraw_badge: 'Withdraw Anytime (No Lock)',
-        total_refs: 'Total Referrals',
-        quizzes_done: 'Quizzes Done',
-        device_id: 'Device ID',
-        multi_quiz_title: 'Reward Quizzes',
-        multi_quiz_desc: 'First quiz $0.70, then $0.10, $0.12, $0.15, $0.10',
-        tg_job_title: 'Telegram Community Follow',
-        tg_only_sub: 'Telegram Only',
-        tg_job_desc: 'Only Telegram Community Follow is enabled.',
-        tg_card_note: 'Join our Telegram community. When empty, the task is paused.',
-        tg_open_btn: 'Open Telegram Link',
-        tg_closed_msg: 'No tasks available, tasks are currently paused.',
-        tg_active_badge: 'Active Link',
-        tg_paused_badge: 'Paused / Empty Link',
-        next_quiz_pack: 'Next Quiz',
-        refer_title: 'Refer & Earn',
-        refer_sub: 'Bonus per verified referral',
-        refer_rules: 'Earn $1.00 when your friend joins, finishes at least 1 quiz/task, and passes anti-fraud review. Same-device, same-IP, self-referral, and VPN chains are locked/flagged.',
-        copy: 'Copy',
-        link_copied: 'Referral link copied!',
-        binance_copied: 'Binance ID copied!',
-        withdraw_title: 'Withdraw Funds',
-        withdraw_sub: 'Min $20.00 • Anytime (No lock)',
-        wd_min_amount: 'Withdrawal Amount (Min)',
-        wd_fee: 'Website Fee ($2.50)',
-        wd_net: 'You Receive (Net)',
-        payment_method: 'Worldwide Payout Method',
-        wallet_account: 'Account / Wallet / Email / ID',
-        amount_usd: 'Amount (USD) — Min $20.00',
-        wd_history: 'Withdrawal History',
-        back: 'Back',
+        gate_subtitle: 'Worldwide Micro-Jobs & Payouts', login: 'Login', signup: 'Create Account', full_name: 'Full Name',
+        email_label: 'Email or Username', password_label: 'Password', referral_code_optional: 'Referral Code (Optional)',
+        backend_api_optional: 'Backend API URL', quick_switch: 'Saved Local Accounts',
+        demo_signin: 'Demo Sign-In (Starts at $0.00)', new_acc_note: 'New accounts start at $0.00',
+        admin_console_btn: 'Admin Console', admin_console_title: 'EarnPro-Canada Admin Console',
+        admin_console_sub: 'Protected Admin Password Required', admin_btn: 'Admin', total_balance: 'Total Balance',
+        welcome: 'Welcome', anytime_withdraw_badge: 'Withdraw Anytime (No Lock)', total_refs: 'Total Referrals',
+        quizzes_done: 'Quizzes Done', device_id: 'Device ID', multi_quiz_title: 'Reward Quizzes',
+        multi_quiz_desc: 'First quiz $0.70, then $0.10, $0.12, $0.15, $0.10', tg_job_title: 'Telegram Community Follow',
+        tg_only_sub: 'Telegram Only', tg_job_desc: 'Only Telegram Community Follow is enabled.',
+        tg_card_note: 'Join our Telegram community.', tg_open_btn: 'Open Telegram Link',
+        tg_closed_msg: 'No tasks available, tasks are currently paused.', tg_active_badge: 'Active Link', tg_paused_badge: 'Paused / Empty Link',
+        next_quiz_pack: 'Next Quiz', refer_title: 'Refer & Earn', refer_sub: 'Bonus per verified referral',
+        refer_rules: 'Earn $1.00 when your friend joins and passes anti-fraud review.', copy: 'Copy',
+        link_copied: 'Referral link copied!', binance_copied: 'Binance ID copied!',
+        withdraw_title: 'Withdraw Funds', withdraw_sub: 'Min $20.00 • Anytime',
+        wd_min_amount: 'Withdrawal Amount (Min)', wd_fee: 'Website Fee ($2.50)', wd_net: 'You Receive (Net)',
+        payment_method: 'Worldwide Payout Method', wallet_account: 'Account / Wallet / Email / ID',
+        amount_usd: 'Amount (USD) — Min $20.00', wd_history: 'Withdrawal History', back: 'Back',
         verify_reason_title: 'Why is a 150 Taka equivalent USDT fee collected?',
-        verify_reason_body: 'Covers server & security costing, manual review, anti-fraud checks, and cross-border USDT settlement & conversion charges.',
+        verify_reason_body: 'Covers server & security costing, manual review, and settlement.',
         verify_heading: 'Verify your account with a 150 Taka fee to withdraw',
-        verify_instruction: 'Send ~150 Taka worth (~$1.25 - $1.30 USDT) to Admin Binance Pay ID below and upload a screenshot.',
-        upload_proof_label: 'Upload Payment Proof Screenshot *',
-        select_screenshot: 'Tap to select screenshot',
-        your_binance_note: 'Your Binance ID / Note (Optional)',
-        submit_verification: 'Submit Verification',
-        nav_home: 'Home',
-        nav_tasks: 'Tasks',
-        nav_quiz: 'Quiz',
-        nav_refer: 'Refer',
-        nav_withdraw: 'Withdraw'
-      },
-      pt: {
-        gate_subtitle: 'Microtarefas e Saques Globais',
-        login: 'Entrar',
-        signup: 'Criar Conta',
-        tg_closed_msg: 'No tasks available, tasks are currently paused.',
-        tg_open_btn: 'Abrir Link do Telegram',
-        nav_home: 'Início',
-        nav_tasks: 'Tarefas',
-        nav_quiz: 'Quiz',
-        nav_refer: 'Indicar',
-        nav_withdraw: 'Sacar'
-      },
-      es: {
-        gate_subtitle: 'Microtareas y Retiros Globales',
-        login: 'Iniciar sesión',
-        signup: 'Crear cuenta',
-        tg_closed_msg: 'No tasks available, tasks are currently paused.',
-        tg_open_btn: 'Abrir enlace de Telegram',
-        nav_home: 'Inicio',
-        nav_tasks: 'Tareas',
-        nav_quiz: 'Quiz',
-        nav_refer: 'Referir',
-        nav_withdraw: 'Retirar'
-      },
-      fr: {
-        gate_subtitle: 'Micro-tâches et Retraits',
-        login: 'Connexion',
-        signup: 'Créer un compte',
-        tg_closed_msg: 'No tasks available, tasks are currently paused.',
-        tg_open_btn: 'Ouvrir le lien Telegram',
-        nav_home: 'Accueil',
-        nav_tasks: 'Tâches',
-        nav_quiz: 'Quiz',
-        nav_refer: 'Parrainer',
-        nav_withdraw: 'Retirer'
-      },
-      de: {
-        gate_subtitle: 'Mikrojobs & Auszahlungen',
-        login: 'Login',
-        signup: 'Konto erstellen',
-        tg_closed_msg: 'No tasks available, tasks are currently paused.',
-        tg_open_btn: 'Telegram-Link öffnen',
-        nav_home: 'Start',
-        nav_tasks: 'Jobs',
-        nav_quiz: 'Quiz',
-        nav_refer: 'Werben',
-        nav_withdraw: 'Auszahlen'
-      },
-      hi: {
-        gate_subtitle: 'माइक्रो-जॉब और निकासी',
-        login: 'लॉगिन',
-        signup: 'अकाउंट बनाएं',
-        tg_closed_msg: 'No tasks available, tasks are currently paused.',
-        tg_open_btn: 'टेलीग्राम लिंक खोलें',
-        nav_home: 'होम',
-        nav_tasks: 'टास्क',
-        nav_quiz: 'क्विज़',
-        nav_refer: 'रेफ़र',
-        nav_withdraw: 'निकासी'
-      },
-      ar: {
-        gate_subtitle: 'مهام وسحوبات عالمية',
-        login: 'تسجيل الدخول',
-        signup: 'إنشاء حساب',
-        tg_closed_msg: 'No tasks available, tasks are currently paused.',
-        tg_open_btn: 'فتح رابط تيليجرام',
-        nav_home: 'الرئيسية',
-        nav_tasks: 'المهام',
-        nav_quiz: 'مسابقة',
-        nav_refer: 'إحالة',
-        nav_withdraw: 'سحب'
-      },
-      ja: {
-        gate_subtitle: 'タスク＆グローバル出金',
-        login: 'ログイン',
-        signup: 'アカウント作成',
-        tg_closed_msg: 'No tasks available, tasks are currently paused.',
-        tg_open_btn: 'Telegramリンクを開く',
-        nav_home: 'ホーム',
-        nav_tasks: 'タスク',
-        nav_quiz: 'クイズ',
-        nav_refer: '紹介',
-        nav_withdraw: '出金'
+        verify_instruction: 'Send ~150 Taka worth (~$1.25 USDT) to Admin Binance Pay ID below.',
+        upload_proof_label: 'Upload Payment Proof Screenshot *', select_screenshot: 'Tap to select screenshot',
+        your_binance_note: 'Your Binance ID / Note (Optional)', submit_verification: 'Submit Verification',
+        nav_home: 'Home', nav_tasks: 'Tasks', nav_quiz: 'Quiz', nav_refer: 'Refer', nav_withdraw: 'Withdraw'
       }
     };
 
-    function detectTimezone() {
-      try { return Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'; } catch (e) { return 'UTC'; }
-    }
+    function detectTimezone() { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'; } catch { return 'UTC'; } }
     function detectAutoLanguage(tz) {
       if (TIMEZONE_TO_LANG[tz]) return TIMEZONE_TO_LANG[tz];
-      if (tz.startsWith('America/')) return 'en';
-      const locs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en'];
-      for (const l of locs) {
-        const base = String(l).toLowerCase().split('-')[0];
-        if (I18N[base]) return base;
-      }
-      return 'en';
+      const base = String(navigator.language || 'en').toLowerCase().split('-')[0];
+      return I18N[base] ? base : 'en';
     }
 
     const detectedTz = detectTimezone();
@@ -1033,10 +694,9 @@
 
     let langPref = (() => {
       try {
-        const raw = safeGetItem(LANG_STORAGE_KEY);
-        const parsed = raw ? JSON.parse(raw) : null;
+        const parsed = JSON.parse(safeGetItem(LANG_STORAGE_KEY) || 'null');
         if (parsed && (parsed.mode === 'manual' || parsed.mode === 'auto') && parsed.lang) return parsed;
-      } catch (e) {}
+      } catch {}
       return { mode: 'auto', lang: autoLang };
     })();
 
@@ -1045,23 +705,21 @@
       return saved && FX_RATES[saved] ? saved : autoCurrency;
     })();
 
-    let backendApiUrl = (safeGetItem(API_URL_KEY) || '').trim().replace(/\/+$/, '');
+    let backendApiUrl = (safeGetItem(API_URL_KEY) || DEFAULT_BACKEND_API).trim().replace(/\/+$/, '');
     let backendOnline = false;
+    let adminUsersCache = [];
+    let adminVerificationsCache = [];
+    let adminWithdrawalsCache = [];
 
-    function getCurrentLang() {
-      return langPref.mode === 'manual' && I18N[langPref.lang] ? langPref.lang : autoLang;
-    }
+    function getCurrentLang() { return langPref.mode === 'manual' && I18N[langPref.lang] ? langPref.lang : autoLang; }
     function t(key) {
-      const lang = getCurrentLang();
-      const d = I18N[lang] || I18N.en;
-      if (Object.prototype.hasOwnProperty.call(d, key)) return d[key];
-      if (Object.prototype.hasOwnProperty.call(I18N.en, key)) return I18N.en[key];
-      return key;
+      const d = I18N[getCurrentLang()] || I18N.en;
+      return Object.prototype.hasOwnProperty.call(d, key) ? d[key] : (I18N.en[key] || key);
     }
     function formatConverted(usdAmount) {
       const fx = FX_RATES[currentCurrency] || FX_RATES.USD;
       const val = Number(usdAmount || 0) * fx.rate;
-      const decimals = currentCurrency === 'BDT' || currentCurrency === 'INR' ? 0 : 2;
+      const decimals = (currentCurrency === 'BDT' || currentCurrency === 'INR') ? 0 : 2;
       return `≈ ${fx.symbol}${val.toLocaleString(undefined, { minimumFractionDigits: decimals, maximumFractionDigits: decimals })} ${fx.label}`;
     }
 
@@ -1080,16 +738,12 @@
       document.getElementById('reset-auto-lang-btn').classList.toggle('hidden', !isManual);
       document.getElementById('gate-lang-mode').textContent = isManual ? 'Manual' : 'Auto';
 
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        el.textContent = t(el.dataset.i18n);
-      });
+      document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
       document.getElementById('tz-display').textContent = `${detectedTz} (${autoLang.toUpperCase()})`;
       document.getElementById('gate-tz-text').textContent = `${detectedTz} • ${autoCurrency}`;
 
-      const apiText = backendApiUrl ? (backendOnline ? 'API Live' : 'API Fallback') : 'Local';
-      const apiCls = backendApiUrl
-        ? (backendOnline ? 'bg-sky-500/20 text-sky-300 border-sky-500/35' : 'bg-amber-500/20 text-amber-300 border-amber-500/35')
-        : 'bg-slate-800 text-slate-300 border-slate-700';
+      const apiText = backendOnline ? 'API Live' : 'API Syncing';
+      const apiCls = backendOnline ? 'bg-sky-500/20 text-sky-300 border-sky-500/35' : 'bg-amber-500/20 text-amber-300 border-amber-500/35';
       document.getElementById('gate-api-badge').textContent = apiText;
       document.getElementById('gate-api-badge').className = `text-[9px] font-bold uppercase px-1.5 py-0.5 rounded ${apiCls}`;
       document.getElementById('header-api-pill').textContent = apiText;
@@ -1100,15 +754,8 @@
       const el = document.getElementById('tz-clock-display');
       if (!el) return;
       try {
-        el.textContent = new Intl.DateTimeFormat(getCurrentLang(), {
-          timeZone: detectedTz,
-          hour: '2-digit',
-          minute: '2-digit',
-          second: '2-digit'
-        }).format(new Date());
-      } catch (e) {
-        el.textContent = new Date().toLocaleTimeString();
-      }
+        el.textContent = new Intl.DateTimeFormat(getCurrentLang(), { timeZone: detectedTz, hour: '2-digit', minute: '2-digit', second: '2-digit' }).format(new Date());
+      } catch { el.textContent = new Date().toLocaleTimeString(); }
     }
 
     function onLangChange(newLang) {
@@ -1123,22 +770,17 @@
       safeSetItem(LANG_STORAGE_KEY, JSON.stringify(langPref));
       renderAll();
       renderQuizSection();
-      showToast('Auto language restored.', 'info');
     }
 
     document.getElementById('lang-switcher').addEventListener('change', (e) => onLangChange(e.target.value));
     document.getElementById('gate-lang-switcher').addEventListener('change', (e) => onLangChange(e.target.value));
     document.getElementById('currency-switcher').addEventListener('change', (e) => {
-      const next = e.target.value;
-      if (!FX_RATES[next]) return;
-      currentCurrency = next;
+      if (!FX_RATES[e.target.value]) return;
+      currentCurrency = e.target.value;
       safeSetItem(CURRENCY_STORAGE_KEY, currentCurrency);
       renderAll();
     });
 
-    // =========================================================
-    // 2. QUIZ PACKS & TELEMETRY / FINGERPRINT HELPERS
-    // =========================================================
     const QUIZ_PACKS = [
       { id: 'q1', title: 'Quiz #1', topic: 'General', reward: 0.70, questions: [{ q: 'Capital of Canada?', opts: ['Toronto', 'Ottawa', 'Vancouver', 'Montreal'], ans: 1 }, { q: '24 hours equals?', opts: ['1 day', '2 days', '12 hours', '3 days'], ans: 0 }] },
       { id: 'q2', title: 'Quiz #2', topic: 'Tech', reward: 0.10, questions: [{ q: 'HTML stands for?', opts: ['HyperText Markup Language', 'High Tool', 'Home Link', 'None'], ans: 0 }, { q: 'HTTP is a?', opts: ['Protocol', 'Browser', 'Cable', 'GPU'], ans: 0 }] },
@@ -1147,165 +789,37 @@
       { id: 'q5', title: 'Quiz #5', topic: 'Safety', reward: 0.10, questions: [{ q: 'Never share your?', opts: ['Theme', 'PIN / Seed', 'Timezone', 'City'], ans: 1 }, { q: 'Phishing is a?', opts: ['Scam', 'Font', 'Audio', 'File'], ans: 0 }] }
     ];
 
-    function computeFingerprintHash() {
-      const raw = [
-        navigator.userAgent || '',
-        navigator.language || '',
-        screen.width || 0,
-        screen.height || 0,
-        screen.colorDepth || 0,
-        detectedTz,
-        navigator.hardwareConcurrency || 0
-      ].join('|');
-      let h = 2166136261;
-      for (let i = 0; i < raw.length; i++) {
-        h ^= raw.charCodeAt(i);
-        h = Math.imul(h, 16777619);
-      }
-      return 'FP-' + (h >>> 0).toString(16).toUpperCase().padStart(8, '0');
-    }
-
     function getDeviceId() {
       let id = safeGetItem(DEVICE_KEY);
-      if (!id) {
-        id = 'CA-' + Math.random().toString(36).substring(2, 8).toUpperCase();
-        safeSetItem(DEVICE_KEY, id);
-      }
+      if (!id) { id = 'CA-' + Math.random().toString(36).substring(2, 8).toUpperCase(); safeSetItem(DEVICE_KEY, id); }
       return id;
     }
 
     function detectDeviceInfo() {
       const ua = navigator.userAgent || 'Unknown Device';
-      let os = 'Unknown OS';
-      if (/android/i.test(ua)) os = 'Android';
-      else if (/iphone|ipad|ipod/i.test(ua)) os = 'iOS';
-      else if (/windows/i.test(ua)) os = 'Windows';
-      else if (/mac os|macintosh/i.test(ua)) os = 'macOS';
-      else if (/linux/i.test(ua)) os = 'Linux';
-
-      let browser = 'Browser';
-      if (/edg/i.test(ua)) browser = 'Edge';
-      else if (/opr|opera/i.test(ua)) browser = 'Opera';
-      else if (/chrome|crios/i.test(ua)) browser = 'Chrome';
-      else if (/firefox|fxios/i.test(ua)) browser = 'Firefox';
-      else if (/safari/i.test(ua)) browser = 'Safari';
-
-      let model = 'Generic Device';
+      let os = /android/i.test(ua) ? 'Android' : /iphone|ipad/i.test(ua) ? 'iOS' : /windows/i.test(ua) ? 'Windows' : 'Browser';
+      let browser = /edg/i.test(ua) ? 'Edge' : /chrome|crios/i.test(ua) ? 'Chrome' : /safari/i.test(ua) ? 'Safari' : 'Browser';
       const androidMatch = ua.match(/;\s*([^;)]+)\s+Build\//i);
-      if (androidMatch) model = androidMatch[1].trim();
-      else if (/iphone/i.test(ua)) model = 'iPhone';
-      else if (/ipad/i.test(ua)) model = 'iPad';
-      else if (/macintosh/i.test(ua)) model = 'Mac';
-      else if (/windows/i.test(ua)) model = 'PC';
-
-      return { deviceName: `${model} (${os} / ${browser})`, os, browser, model, fingerprint: computeFingerprintHash() };
-    }
-
-    function computeVpnRiskScore(ipCountry, tz) {
-      let score = 0;
-      const reasons = [];
-      const lang = (navigator.language || '').toLowerCase();
-      if (tz === 'Asia/Dhaka' && lang && !lang.startsWith('bn') && !lang.startsWith('en')) {
-        score += 35;
-        reasons.push('Locale/Timezone mismatch');
-      }
-      if (ipCountry && tz) {
-        const isBDTz = tz === 'Asia/Dhaka';
-        if ((ipCountry === 'BD' && !isBDTz) || (ipCountry !== 'BD' && lang.startsWith('bn') && tz.startsWith('America/'))) {
-          score += 50;
-          reasons.push('IP country vs timezone mismatch');
-        }
-      }
-      if (!navigator.cookieEnabled) {
-        score += 20;
-        reasons.push('Cookies disabled');
-      }
-      return { score: Math.min(100, score), flagged: score >= 35, reasons };
+      const model = androidMatch ? androidMatch[1].trim() : (/iphone/i.test(ua) ? 'iPhone' : 'Device');
+      return { deviceName: `${model} (${os} / ${browser})`, fingerprint: `FP-${(screen.width||0)}x${(screen.height||0)}` };
     }
 
     async function fetchTelemetrySnapshot() {
       const dev = detectDeviceInfo();
-      let ip = 'Offline/Fallback';
+      let ip = 'Unknown';
       try {
-        const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), 1400);
-        const res = await fetch('https://api.ipify.org?format=json', { signal: controller.signal });
-        clearTimeout(timer);
-        if (res.ok) {
-          const data = await res.json();
-          if (data && data.ip) ip = data.ip;
-        }
-      } catch (e) {
-        ip = 'Offline/Fallback';
-      }
-      const risk = computeVpnRiskScore('', detectedTz);
-      return {
-        ip,
-        deviceName: dev.deviceName,
-        os: dev.os,
-        browser: dev.browser,
-        fingerprint: dev.fingerprint,
-        timezone: detectedTz,
-        vpnRiskScore: risk.score,
-        vpnRisk: risk.flagged,
-        vpnManualOverride: null,
-        vpnReasons: risk.reasons,
-        updatedAt: new Date().toLocaleString()
-      };
+        const res = await fetch('https://api.ipify.org?format=json');
+        if (res.ok) { const d = await res.json(); if (d?.ip) ip = d.ip; }
+      } catch {}
+      return { ip, deviceName: dev.deviceName, fingerprint: dev.fingerprint, timezone: detectedTz, vpnRiskScore: 0, vpnRisk: false, vpnManualOverride: null };
     }
 
-    function getPendingRefCode() {
-      try {
-        const params = new URLSearchParams(window.location.search);
-        const fromUrl = params.get('ref');
-        if (fromUrl) {
-          safeSetItem(PENDING_REF_KEY, fromUrl.trim());
-          return fromUrl.trim();
-        }
-        return (safeGetItem(PENDING_REF_KEY) || '').trim();
-      } catch (e) {
-        return '';
-      }
-    }
-
-    // =========================================================
-    // 3. DATABASE, BACKWARD MIGRATION & API CLIENT
-    // =========================================================
     function getDefaultDB() {
       return {
         adminBinanceId: DEFAULT_ADMIN_BINANCE_ID,
         telegramTask: { url: '', reward: 0.25, active: false },
         sessionUserId: null,
-        users: [
-          {
-            id: 'USR-DEMO',
-            name: 'Demo Member',
-            email: 'demo@earnpro.ca',
-            password: 'demo',
-            balance: 0.00,
-            verificationStatus: 'unverified',
-            blocked: false,
-            referralCount: 0,
-            referredBy: null,
-            referralBonusStatus: 'none',
-            referralFlagReason: '',
-            completedQuizzes: [],
-            deviceId: getDeviceId(),
-            telemetry: {
-              ip: 'Offline/Fallback',
-              deviceName: detectDeviceInfo().deviceName,
-              os: detectDeviceInfo().os,
-              browser: detectDeviceInfo().browser,
-              fingerprint: computeFingerprintHash(),
-              timezone: detectedTz,
-              vpnRiskScore: 0,
-              vpnRisk: false,
-              vpnManualOverride: null,
-              vpnReasons: [],
-              updatedAt: new Date().toLocaleString()
-            }
-          }
-        ],
+        users: [],
         verifications: [],
         withdrawals: [],
         fraudLogs: [],
@@ -1313,113 +827,80 @@
       };
     }
 
-    function migrateLegacyUsersInto(baseDB) {
-      const existingEmails = new Set(baseDB.users.map(u => (u.email || '').toLowerCase()));
-      for (const key of LEGACY_KEYS) {
-        try {
-          const raw = safeGetItem(key);
-          if (!raw) continue;
-          const legacy = JSON.parse(raw);
-          if (!legacy || !Array.isArray(legacy.users)) continue;
-          for (const lu of legacy.users) {
-            const em = (lu.email || '').toLowerCase();
-            if (!em || existingEmails.has(em)) continue;
-            existingEmails.add(em);
-            baseDB.users.push({
-              ...getDefaultDB().users[0],
-              ...lu,
-              id: lu.id || ('USR-MIG-' + Math.random().toString(36).slice(2, 6).toUpperCase()),
-              email: em,
-              balance: Number(lu.balance || 0),
-              completedQuizzes: Array.isArray(lu.completedQuizzes) ? lu.completedQuizzes : []
-            });
-          }
-          if (!baseDB.adminBinanceId && legacy.adminBinanceId) baseDB.adminBinanceId = legacy.adminBinanceId;
-          if (legacy.telegramTask?.url && !baseDB.telegramTask?.url) baseDB.telegramTask = legacy.telegramTask;
-        } catch (e) {}
-      }
-      return baseDB;
-    }
-
     function loadDB() {
       const def = getDefaultDB();
       try {
-        const raw = safeGetItem(STORAGE_KEY);
-        const parsed = raw ? JSON.parse(raw) : null;
-        if (!parsed || !Array.isArray(parsed.users)) {
-          const migrated = migrateLegacyUsersInto(def);
-          safeSetItem(STORAGE_KEY, JSON.stringify(migrated));
-          return migrated;
-        }
-        return migrateLegacyUsersInto({
-          ...def,
-          ...parsed,
-          sessionUserId: parsed.sessionUserId ?? null,
-          telegramTask: { ...def.telegramTask, ...(parsed.telegramTask || {}) },
-          verifications: Array.isArray(parsed.verifications) ? parsed.verifications : [],
-          withdrawals: Array.isArray(parsed.withdrawals) ? parsed.withdrawals : [],
-          fraudLogs: Array.isArray(parsed.fraudLogs) ? parsed.fraudLogs : [],
-          auditLogs: Array.isArray(parsed.auditLogs) ? parsed.auditLogs : []
-        });
-      } catch (e) {
-        return migrateLegacyUsersInto(def);
-      }
+        const parsed = JSON.parse(safeGetItem(STORAGE_KEY) || 'null');
+        if (!parsed || !Array.isArray(parsed.users)) return def;
+        return { ...def, ...parsed, telegramTask: { ...def.telegramTask, ...(parsed.telegramTask || {}) } };
+      } catch { return def; }
     }
 
     let db = loadDB();
     function saveDB() { safeSetItem(STORAGE_KEY, JSON.stringify(db)); }
 
-    async function apiRequest(path, options = {}) {
-      if (!backendApiUrl) return null;
+    async function apiRequest(path, options = {}, throwOnError = false) {
+      const base = (backendApiUrl || DEFAULT_BACKEND_API).replace(/\/+$/, '');
       const token = safeGetItem(AUTH_TOKEN_KEY) || '';
       const headers = { 'Content-Type': 'application/json', ...(options.headers || {}) };
       if (token && !headers.Authorization) headers.Authorization = `Bearer ${token}`;
       try {
-        const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), 3500);
-        const res = await fetch(`${backendApiUrl}${path}`, { ...options, headers, signal: controller.signal });
-        clearTimeout(timer);
+        const res = await fetch(`${base}${path}`, { ...options, headers });
         backendOnline = true;
         const data = await res.json().catch(() => ({}));
-        if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+        if (!res.ok) {
+          const err = new Error(data.error || `HTTP ${res.status}`);
+          err.status = res.status;
+          if (throwOnError) throw err;
+          return null;
+        }
         return data;
       } catch (e) {
+        if (e?.status) { if (throwOnError) throw e; return null; }
         backendOnline = false;
+        if (throwOnError) throw e;
         return null;
       }
     }
 
-    function recordFraud(type, referrerId, candidateEmail, reason) {
-      db.fraudLogs.unshift({
-        id: 'FRD-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
-        type, referrerId: referrerId || 'N/A', candidateEmail, reason, at: new Date().toLocaleString()
-      });
-      if (db.fraudLogs.length > 120) db.fraudLogs.length = 120;
-    }
-
-    function recordAudit(action, details) {
-      db.auditLogs.unshift({
-        id: 'AUD-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
-        action, details, at: new Date().toLocaleString()
-      });
-      if (db.auditLogs.length > 120) db.auditLogs.length = 120;
+    function mapServerUser(su, fallbackPass = '') {
+      return {
+        id: String(su.id),
+        name: su.name || (su.email || '').split('@')[0],
+        email: su.email,
+        password: fallbackPass,
+        balance: Number(su.balance || 0),
+        verificationStatus: su.verified ? 'verified' : 'unverified',
+        blocked: Boolean(su.blocked),
+        referralCount: 0,
+        referredBy: su.referred_by || null,
+        referralBonusStatus: 'none',
+        completedQuizzes: Array.from({ length: Number(su.quiz_count || 0) }, (_, i) => `q${i + 1}`),
+        deviceId: su.device_fp || getDeviceId(),
+        telemetry: {
+          ip: su.ip_address || 'Unknown',
+          deviceName: su.device_name || 'Unknown',
+          fingerprint: su.device_fp || '',
+          timezone: su.timezone || detectedTz,
+          vpnRiskScore: su.vpn_flag ? 85 : 0,
+          vpnRisk: Boolean(su.vpn_flag),
+          vpnManualOverride: null
+        }
+      };
     }
 
     function getUser() {
       if (!db.sessionUserId) return null;
-      return db.users.find(u => u.id === db.sessionUserId) || null;
+      return db.users.find(u => String(u.id) === String(db.sessionUserId)) || null;
     }
 
     function isUserVpnFlagged(u) {
-      if (!u || !u.telemetry) return false;
+      if (!u?.telemetry) return false;
       if (u.telemetry.vpnManualOverride === true) return true;
       if (u.telemetry.vpnManualOverride === false) return false;
       return Boolean(u.telemetry.vpnRisk) || Number(u.telemetry.vpnRiskScore || 0) >= 35;
     }
 
-    // =========================================================
-    // 4. TOAST & CLIPBOARD UTILITIES
-    // =========================================================
     function showToast(message, type = 'info') {
       const container = document.getElementById('toast-container');
       if (!container) return;
@@ -1433,31 +914,16 @@
       el.className = `px-4 py-2.5 rounded-xl border text-xs font-bold shadow-xl ${palette[type] || palette.info}`;
       el.textContent = message;
       container.appendChild(el);
-      setTimeout(() => { el.remove(); }, 2800);
-    }
-
-    function copyRawString(str, successMsg) {
-      try { navigator.clipboard?.writeText(str).catch(() => {}); } catch (e) {}
-      try {
-        const ta = document.createElement('textarea');
-        ta.value = str;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        ta.remove();
-      } catch (e) {}
-      showToast(successMsg || 'Copied!', 'success');
+      setTimeout(() => el.remove(), 2800);
     }
 
     function copyText(inputId, successMsg) {
-      const input = document.getElementById(inputId);
-      if (!input) return;
-      copyRawString(input.value || '', successMsg);
+      const el = document.getElementById(inputId);
+      if (!el) return;
+      navigator.clipboard?.writeText(el.value || '').catch(() => {});
+      showToast(successMsg || 'Copied!', 'success');
     }
 
-    // =========================================================
-    // 5. AUTH GATE & ANTI-FAKE-REFERRAL VALIDATION
-    // =========================================================
     let gateMode = 'login';
     function setGateMode(mode) {
       gateMode = mode;
@@ -1467,33 +933,6 @@
       document.getElementById('gate-name-wrap').classList.toggle('hidden', !isSignup);
       document.getElementById('gate-ref-wrap').classList.toggle('hidden', !isSignup);
       document.getElementById('gate-submit-btn').textContent = isSignup ? t('signup') : t('login');
-    }
-
-    function renderAccountSwitcher() {
-      const wrap = document.getElementById('gate-account-switcher');
-      const list = document.getElementById('gate-account-list');
-      const saved = db.users.filter(u => u.id !== 'USR-DEMO');
-      if (!saved.length) { wrap.classList.add('hidden'); return; }
-      wrap.classList.remove('hidden');
-      list.innerHTML = saved.slice(0, 4).map(u => `
-        <button type="button" onclick="quickSwitchUser('${u.id}')" class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 hover:border-emerald-500 text-[10px] font-semibold text-slate-200 num truncate max-w-[190px]">
-          ${u.email}
-        </button>
-      `).join('');
-    }
-
-    async function quickSwitchUser(userId) {
-      const found = db.users.find(u => u.id === userId);
-      if (!found) return;
-      if (found.blocked) { showToast('Account blocked by Admin.', 'error'); return; }
-      const snap = await fetchTelemetrySnapshot();
-      found.telemetry = { ...snap, vpnManualOverride: found.telemetry?.vpnManualOverride ?? null };
-      db.sessionUserId = found.id;
-      saveDB();
-      syncShellVisibility();
-      renderAll();
-      renderQuizSection();
-      showToast(`${t('welcome')}, ${found.name}!`, 'success');
     }
 
     function syncShellVisibility() {
@@ -1507,27 +946,25 @@
       if (!u) {
         document.getElementById('auth-gate-screen').classList.remove('hidden');
         document.getElementById('user-app-shell').classList.add('hidden');
-        renderAccountSwitcher();
       } else {
         document.getElementById('auth-gate-screen').classList.add('hidden');
         document.getElementById('user-app-shell').classList.remove('hidden');
       }
     }
 
-    async function demoSignIn() {
-      const demo = db.users.find(u => u.id === 'USR-DEMO') || db.users[0];
-      if (!demo) return;
-      if (demo.blocked) { showToast('Account blocked by Admin.', 'error'); return; }
-      const snap = await fetchTelemetrySnapshot();
-      demo.telemetry = { ...snap, vpnManualOverride: demo.telemetry?.vpnManualOverride ?? null };
-      demo.deviceId = getDeviceId();
-      db.sessionUserId = demo.id;
-      recordAudit('DEMO_LOGIN', `${demo.email} from ${demo.telemetry.ip}`);
+    function demoSignIn() {
+      const demo = {
+        id: 'USR-DEMO', name: 'Demo Member', email: 'demo@earnpro.ca', password: '',
+        balance: 0, verificationStatus: 'unverified', blocked: false, referralCount: 0,
+        completedQuizzes: [], deviceId: getDeviceId(),
+        telemetry: { ip: 'Demo', deviceName: detectDeviceInfo().deviceName, timezone: detectedTz, vpnRiskScore: 0, vpnRisk: false }
+      };
+      if (!db.users.some(u => u.id === 'USR-DEMO')) db.users.push(demo);
+      db.sessionUserId = 'USR-DEMO';
       saveDB();
       syncShellVisibility();
       renderAll();
       renderQuizSection();
-      showToast('Signed in to Demo ($0.00).', 'success');
     }
 
     function logoutUser() {
@@ -1535,145 +972,45 @@
       safeSetItem(AUTH_TOKEN_KEY, '');
       saveDB();
       syncShellVisibility();
-      showToast('Logged out.', 'info');
-    }
-
-    function evaluateReferralSecurity(referrer, candidateEmail, devId, fingerprint, ip, vpnFlagged) {
-      if (!referrer) return { status: 'none', reason: '' };
-      if (referrer.id === 'USR-DEMO') {
-        recordFraud('DEMO_REF_BLOCKED', referrer.id, candidateEmail, 'Demo accounts cannot refer');
-        return { status: 'flagged', reason: 'Demo account referral blocked' };
-      }
-      if (referrer.email.toLowerCase() === candidateEmail.toLowerCase()) {
-        recordFraud('SELF_REFERRAL', referrer.id, candidateEmail, 'Self-referral attempt');
-        return { status: 'flagged', reason: 'Self-referral blocked' };
-      }
-      if (referrer.blocked) {
-        recordFraud('BLOCKED_REFERRER', referrer.id, candidateEmail, 'Referrer account is blocked');
-        return { status: 'flagged', reason: 'Referrer blocked' };
-      }
-
-      const reasons = [];
-      if (referrer.deviceId && referrer.deviceId === devId) reasons.push('Same Device ID');
-      if (referrer.telemetry?.fingerprint && referrer.telemetry.fingerprint === fingerprint) reasons.push('Same Fingerprint');
-      if (referrer.telemetry?.ip && ip && !ip.startsWith('Offline') && referrer.telemetry.ip === ip) reasons.push('Same IP');
-      if (vpnFlagged) reasons.push('VPN/Proxy Risk');
-
-      const now = Date.now();
-      const recentRefs = db.users.filter(u =>
-        u.referredBy === referrer.id && u.createdAt && (now - Number(u.createdAt)) < REFERRAL_COOLDOWN_MS
-      );
-      if (recentRefs.length >= MAX_REFERRALS_PER_WINDOW) reasons.push('Velocity limit');
-
-      const clusterCount = db.users.filter(u => u.deviceId === devId || u.telemetry?.fingerprint === fingerprint).length;
-      if (clusterCount >= 2) reasons.push('Multi-account cluster');
-
-      if (reasons.length > 0) {
-        const reasonStr = reasons.join(', ');
-        recordFraud('FLAGGED_REFERRAL', referrer.id, candidateEmail, reasonStr);
-        return { status: 'flagged', reason: reasonStr };
-      }
-      return { status: 'locked_pending_quiz', reason: '' };
     }
 
     document.getElementById('gate-auth-form').addEventListener('submit', async (e) => {
       e.preventDefault();
+      const apiInput = (document.getElementById('gate-api-url').value || '').trim().replace(/\/+$/, '');
+      if (apiInput) { backendApiUrl = apiInput; safeSetItem(API_URL_KEY, backendApiUrl); }
+
+      const email = document.getElementById('gate-email').value.trim().toLowerCase();
+      const password = document.getElementById('gate-password').value;
+      const name = document.getElementById('gate-name').value.trim() || email.split('@')[0];
+      const refCode = (document.getElementById('gate-ref-code').value || '').trim();
+      const telemetry = await fetchTelemetrySnapshot();
+
       try {
-        const apiInput = (document.getElementById('gate-api-url').value || '').trim().replace(/\/+$/, '');
-        if (apiInput) {
-          backendApiUrl = apiInput;
-          safeSetItem(API_URL_KEY, backendApiUrl);
-        }
+        const endpoint = gateMode === 'signup' ? '/api/auth/register' : '/api/auth/login';
+        const payload = gateMode === 'signup'
+          ? { email, name, password, refCode, deviceName: telemetry.deviceName, deviceFp: telemetry.fingerprint, timezone: detectedTz, vpnSuspect: false }
+          : { email, password, deviceName: telemetry.deviceName, deviceFp: telemetry.fingerprint, timezone: detectedTz, vpnSuspect: false };
 
-        const email = document.getElementById('gate-email').value.trim().toLowerCase();
-        const pass = document.getElementById('gate-password').value;
-        const name = document.getElementById('gate-name').value.trim() || email.split('@')[0];
-        if (!email) return;
+        const data = await apiRequest(endpoint, { method: 'POST', body: JSON.stringify(payload) }, true);
+        if (data?.token) safeSetItem(AUTH_TOKEN_KEY, data.token);
+        if (data?.adminBinanceId) db.adminBinanceId = data.adminBinanceId;
 
-        const telemetry = await fetchTelemetrySnapshot();
-        const devId = getDeviceId();
-
-        if (gateMode === 'signup') {
-          const manualRef = (document.getElementById('gate-ref-code').value || '').trim();
-          const refCode = manualRef || getPendingRefCode();
-
-          if (backendApiUrl) {
-            const apiRes = await apiRequest('/api/auth/register', {
-              method: 'POST',
-              body: JSON.stringify({
-                email, name, password: pass, refCode,
-                deviceName: telemetry.deviceName,
-                timezone: detectedTz,
-                vpnSuspect: isUserVpnFlagged({ telemetry })
-              })
-            });
-            if (apiRes && apiRes.token) safeSetItem(AUTH_TOKEN_KEY, apiRes.token);
-          }
-
-          if (db.users.some(u => u.email.toLowerCase() === email)) {
-            showToast('Account already exists. Switch to Login.', 'error');
-            return;
-          }
-
-          const referrer = refCode ? db.users.find(u => u.id === refCode || u.email.toLowerCase() === refCode.toLowerCase()) : null;
-          const sec = evaluateReferralSecurity(referrer, email, devId, telemetry.fingerprint, telemetry.ip, isUserVpnFlagged({ telemetry }));
-
-          const newUser = {
-            id: 'USR-' + Date.now().toString().slice(-5),
-            createdAt: Date.now(),
-            name, email, password: pass,
-            balance: 0.00,
-            verificationStatus: 'unverified',
-            blocked: false,
-            referralCount: 0,
-            referredBy: referrer ? referrer.id : null,
-            referralBonusStatus: sec.status,
-            referralFlagReason: sec.reason,
-            completedQuizzes: [],
-            deviceId: devId,
-            telemetry
-          };
-          db.users.push(newUser);
-          db.sessionUserId = newUser.id;
-          recordAudit('SIGNUP', `${email} from ${telemetry.ip}`);
-          saveDB();
-          syncShellVisibility();
-          renderAll();
-          renderQuizSection();
-          showToast('Account created ($0.00).', 'success');
-        } else {
-          if (backendApiUrl) {
-            const apiRes = await apiRequest('/api/auth/login', {
-              method: 'POST',
-              body: JSON.stringify({ email, password: pass, deviceName: telemetry.deviceName, timezone: detectedTz })
-            });
-            if (apiRes && apiRes.token) safeSetItem(AUTH_TOKEN_KEY, apiRes.token);
-          }
-
-          const found = db.users.find(u => u.email.toLowerCase() === email);
-          if (!found) {
-            showToast('User not found. Use Create Account or Demo Sign-In.', 'error');
-            return;
-          }
-          if (found.blocked) { showToast('Account blocked by Admin.', 'error'); return; }
-          found.telemetry = { ...telemetry, vpnManualOverride: found.telemetry?.vpnManualOverride ?? null };
-          found.deviceId = devId;
-          db.sessionUserId = found.id;
-          recordAudit('LOGIN', `${email} from ${telemetry.ip}`);
-          saveDB();
-          syncShellVisibility();
-          renderAll();
-          renderQuizSection();
-          showToast(`${t('welcome')}, ${found.name}!`, 'success');
-        }
+        const mapped = mapServerUser(data.user || { id: Date.now(), email, name }, password);
+        const idx = db.users.findIndex(u => u.email.toLowerCase() === email);
+        if (idx >= 0) db.users[idx] = mapped;
+        else db.users.push(mapped);
+        db.sessionUserId = mapped.id;
+        saveDB();
+        applyLanguageUI();
+        syncShellVisibility();
+        renderAll();
+        renderQuizSection();
+        showToast(`${t('welcome')}, ${mapped.name}!`, 'success');
       } catch (err) {
-        showErrorBoundary(err?.message || 'Authentication failed.');
+        showToast(err?.message || 'Auth failed. Check server.', 'error');
       }
     });
 
-    // =========================================================
-    // 6. USER TABS & RENDER
-    // =========================================================
     function switchTab(tab) {
       ['home', 'tasks', 'quiz', 'refer', 'withdraw'].forEach(tName => {
         document.getElementById(`view-${tName}`).classList.toggle('hidden', tName !== tab);
@@ -1691,7 +1028,7 @@
       applyLanguageUI();
       setGateMode(gateMode);
       const u = getUser();
-      if (!u) { renderAccountSwitcher(); return; }
+      if (!u) return;
 
       document.getElementById('header-user-email').textContent = u.email;
       document.getElementById('dash-balance').textContent = `$${Number(u.balance || 0).toFixed(2)}`;
@@ -1703,39 +1040,21 @@
       document.getElementById('ref-link-input').value = `${window.location.origin}${window.location.pathname}?ref=${u.id}`;
       document.getElementById('verify-binance-id').value = db.adminBinanceId || DEFAULT_ADMIN_BINANCE_ID;
 
-      const vpnFlag = isUserVpnFlagged(u);
-      const riskPill = document.getElementById('header-risk-pill');
-      riskPill.textContent = vpnFlag ? `Risk ${u.telemetry?.vpnRiskScore || 50}` : 'Shield Active';
-      riskPill.className = `px-2 py-0.5 rounded-full border font-bold ${vpnFlag ? 'bg-amber-500/15 text-amber-300 border-amber-500/35' : 'bg-emerald-500/10 text-emerald-300 border-emerald-500/25'}`;
-
       const vBadge = document.getElementById('dash-verify-badge');
       if (u.verificationStatus === 'verified') {
         vBadge.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 text-[10px] font-bold';
         vBadge.innerHTML = '<i class="fa-solid fa-circle-check"></i> Verified';
-      } else if (u.verificationStatus === 'pending') {
-        vBadge.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-200 border border-amber-400/30 text-[10px] font-bold';
-        vBadge.innerHTML = '<i class="fa-solid fa-clock"></i> Pending';
       } else {
         vBadge.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-rose-500/20 text-rose-200 border border-rose-400/30 text-[10px] font-bold';
         vBadge.innerHTML = '<i class="fa-solid fa-circle-exclamation"></i> Unverified';
       }
-
-      const refStatusEl = document.getElementById('ref-status-card');
-      if (refStatusEl) {
-        const st = u.referralBonusStatus || 'none';
-        refStatusEl.innerHTML = `Referral Status: <strong class="text-white">${st}</strong>${u.referralFlagReason ? ` • <span class="text-rose-300">${u.referralFlagReason}</span>` : ''}`;
-      }
-
       renderTelegramTask();
       renderWithdraw();
     }
 
-    // =========================================================
-    // 7. TELEGRAM-ONLY MICRO-JOB (STRICT I18N)
-    // =========================================================
     function renderTelegramTask() {
       const tg = db.telegramTask || { url: '', reward: 0.25, active: false };
-      const isLive = Boolean(tg.active && tg.url && tg.url.trim().length > 0);
+      const isLive = Boolean(tg.active && tg.url && tg.url.trim());
       document.getElementById('tg-reward-badge').textContent = `+$${Number(tg.reward || 0.25).toFixed(2)}`;
       const badge = document.getElementById('tg-status-badge');
       badge.textContent = isLive ? t('tg_active_badge') : t('tg_paused_badge');
@@ -1744,85 +1063,48 @@
 
     function handleTelegramTaskClick() {
       const tg = db.telegramTask || { url: '', reward: 0.25, active: false };
-      if (!tg.active || !tg.url || !tg.url.trim()) {
-        showToast(t('tg_closed_msg'), 'warning');
-        return;
-      }
-      try { window.open(tg.url.trim(), '_blank', 'noopener,noreferrer'); } catch (e) {}
-      const u = getUser();
-      if (!u) return;
-      u.balance = +(Number(u.balance || 0) + Number(tg.reward || 0.25)).toFixed(2);
-      recordAudit('TELEGRAM_TASK_CLAIM', `${u.email} +$${Number(tg.reward || 0.25).toFixed(2)}`);
-      saveDB();
-      renderAll();
-      showToast(`+$${Number(tg.reward || 0.25).toFixed(2)}`, 'success');
+      if (!tg.active || !tg.url || !tg.url.trim()) { showToast(t('tg_closed_msg'), 'warning'); return; }
+      window.open(tg.url.trim(), '_blank', 'noopener,noreferrer');
     }
 
-    // =========================================================
-    // 8. MULTI-REWARD QUIZ & LOCKED REFERRAL UNLOCK
-    // =========================================================
-    let currentPackId = QUIZ_PACKS[0].id;
-    let qIdx = 0;
-    let qSelected = null;
-
+    let currentPackId = QUIZ_PACKS[0].id, qIdx = 0, qSelected = null;
     function selectNextAvailableQuiz() {
-      const u = getUser();
-      const done = u?.completedQuizzes || [];
-      const next = QUIZ_PACKS.find(p => !done.includes(p.id)) || QUIZ_PACKS[0];
-      currentPackId = next.id;
-      qIdx = 0;
-      qSelected = null;
-      renderQuizSection();
+      const done = getUser()?.completedQuizzes || [];
+      currentPackId = (QUIZ_PACKS.find(p => !done.includes(p.id)) || QUIZ_PACKS[0]).id;
+      qIdx = 0; qSelected = null; renderQuizSection();
     }
 
     function renderQuizSection() {
       const u = getUser();
       const done = u?.completedQuizzes || [];
-      const packsEl = document.getElementById('quiz-packs-list');
-      if (!packsEl) return;
-
-      packsEl.innerHTML = QUIZ_PACKS.map((p, idx) => {
-        const isDone = done.includes(p.id);
-        const isActive = p.id === currentPackId;
-        return `
-          <button type="button" onclick="currentPackId='${p.id}';qIdx=0;qSelected=null;renderQuizSection();"
-            class="py-2 px-1 rounded-xl border text-center transition ${isActive ? 'bg-emerald-500/20 border-emerald-400 text-emerald-300' : 'bg-slate-900 border-slate-800 text-slate-400'}">
-            <div class="text-[10px] font-bold num">#${idx + 1}</div>
-            <div class="text-[9px] font-extrabold num ${isDone ? 'text-emerald-400' : 'text-amber-300'}">${isDone ? '✓' : '$' + p.reward.toFixed(2)}</div>
-          </button>
-        `;
-      }).join('');
+      document.getElementById('quiz-packs-list').innerHTML = QUIZ_PACKS.map((p, idx) => `
+        <button type="button" onclick="currentPackId='${p.id}';qIdx=0;qSelected=null;renderQuizSection();"
+          class="py-2 px-1 rounded-xl border text-center transition ${p.id === currentPackId ? 'bg-emerald-500/20 border-emerald-400 text-emerald-300' : 'bg-slate-900 border-slate-800 text-slate-400'}">
+          <div class="text-[10px] font-bold num">#${idx + 1}</div>
+          <div class="text-[9px] font-extrabold num ${done.includes(p.id) ? 'text-emerald-400' : 'text-amber-300'}">${done.includes(p.id) ? '✓' : '$' + p.reward.toFixed(2)}</div>
+        </button>
+      `).join('');
 
       const pack = QUIZ_PACKS.find(p => p.id === currentPackId) || QUIZ_PACKS[0];
       document.getElementById('quiz-pack-reward').textContent = `$${pack.reward.toFixed(2)}`;
-
-      const summaryCard = document.getElementById('quiz-summary-card');
-      const activeCard = document.getElementById('quiz-active-card');
       if (done.includes(pack.id)) {
-        activeCard.classList.add('hidden');
-        summaryCard.classList.remove('hidden');
+        document.getElementById('quiz-active-card').classList.add('hidden');
+        document.getElementById('quiz-summary-card').classList.remove('hidden');
         document.getElementById('quiz-summary-title').textContent = `${pack.title} Completed`;
         document.getElementById('quiz-summary-desc').textContent = `Reward claimed: $${pack.reward.toFixed(2)}`;
         return;
       }
-
-      activeCard.classList.remove('hidden');
-      summaryCard.classList.add('hidden');
-
+      document.getElementById('quiz-active-card').classList.remove('hidden');
+      document.getElementById('quiz-summary-card').classList.add('hidden');
       const item = pack.questions[qIdx] || pack.questions[0];
       qSelected = null;
       document.getElementById('quiz-pack-title').textContent = `${pack.title} • ${pack.topic}`;
       document.getElementById('quiz-progress-text').textContent = `${qIdx + 1} / ${pack.questions.length}`;
       document.getElementById('quiz-progress-bar').style.width = `${Math.round(((qIdx + 1) / pack.questions.length) * 100)}%`;
       document.getElementById('quiz-question').textContent = item.q;
-
       document.getElementById('quiz-options').innerHTML = item.opts.map((opt, i) => `
-        <button type="button" onclick="pickQuizOption(${i})" id="qopt-${i}"
-          class="w-full text-left px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 hover:border-emerald-500 text-xs font-semibold text-slate-200 transition">
-          ${opt}
-        </button>
+        <button type="button" onclick="pickQuizOption(${i})" id="qopt-${i}" class="w-full text-left px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 hover:border-emerald-500 text-xs font-semibold text-slate-200 transition">${opt}</button>
       `).join('');
-
       const nextBtn = document.getElementById('quiz-next-btn');
       nextBtn.disabled = true;
       nextBtn.textContent = qIdx < pack.questions.length - 1 ? 'Next' : `Claim $${pack.reward.toFixed(2)}`;
@@ -1831,13 +1113,9 @@
     function pickQuizOption(i) {
       qSelected = i;
       const pack = QUIZ_PACKS.find(p => p.id === currentPackId) || QUIZ_PACKS[0];
-      const item = pack.questions[qIdx] || pack.questions[0];
-      item.opts.forEach((_, idx) => {
+      pack.questions[qIdx].opts.forEach((_, idx) => {
         const btn = document.getElementById(`qopt-${idx}`);
-        if (!btn) return;
-        btn.className = idx === i
-          ? 'w-full text-left px-4 py-3 rounded-xl bg-emerald-500/20 border border-emerald-400 text-xs font-bold text-emerald-200 transition'
-          : 'w-full text-left px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-xs font-semibold text-slate-200 transition';
+        if (btn) btn.className = idx === i ? 'w-full text-left px-4 py-3 rounded-xl bg-emerald-500/20 border border-emerald-400 text-xs font-bold text-emerald-200 transition' : 'w-full text-left px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-xs font-semibold text-slate-200 transition';
       });
       document.getElementById('quiz-next-btn').disabled = false;
     }
@@ -1846,37 +1124,22 @@
       if (qSelected === null) return;
       const pack = QUIZ_PACKS.find(p => p.id === currentPackId) || QUIZ_PACKS[0];
       if (qIdx < pack.questions.length - 1) { qIdx++; renderQuizSection(); return; }
-
       const u = getUser();
       if (!u) return;
-      if (!u.completedQuizzes.includes(pack.id)) {
-        if (backendApiUrl) {
-          await apiRequest('/api/quiz/claim', { method: 'POST', body: JSON.stringify({ quizId: pack.id }) });
-        }
+      const res = await apiRequest('/api/quiz/claim', { method: 'POST', body: JSON.stringify({ quizId: pack.id }) });
+      if (res?.user) {
+        const updated = mapServerUser(res.user, u.password);
+        updated.completedQuizzes = Array.from(new Set([...(u.completedQuizzes || []), pack.id]));
+        const idx = db.users.findIndex(x => String(x.id) === String(u.id));
+        if (idx >= 0) db.users[idx] = updated;
+      } else {
         u.completedQuizzes.push(pack.id);
         u.balance = +(Number(u.balance || 0) + pack.reward).toFixed(2);
-
-        if (u.referredBy && u.referralBonusStatus === 'locked_pending_quiz') {
-          const refUser = db.users.find(x => x.id === u.referredBy);
-          if (!refUser || refUser.blocked || isUserVpnFlagged(u) || isUserVpnFlagged(refUser)) {
-            u.referralBonusStatus = 'flagged';
-            u.referralFlagReason = u.referralFlagReason || 'VPN/Blocked risk';
-            recordFraud('REF_LOCKED_AT_QUIZ', u.referredBy, u.email, u.referralFlagReason);
-          } else {
-            u.referralBonusStatus = 'pending_admin_review';
-          }
-        }
-        saveDB();
-        renderAll();
       }
-      qIdx = 0;
-      renderQuizSection();
+      saveDB(); qIdx = 0; renderAll(); renderQuizSection();
       showToast(`+$${pack.reward.toFixed(2)}`, 'success');
     });
 
-    // =========================================================
-    // 9. WITHDRAWAL & 150 TAKA USDT VERIFICATION GATE
-    // =========================================================
     document.getElementById('wd-amount').addEventListener('input', (e) => {
       const val = parseFloat(e.target.value) || 0;
       const net = Math.max(0, val - WITHDRAW_FEE);
@@ -1891,296 +1154,78 @@
       document.getElementById('wd-min-converted').textContent = `$20.00 (${formatConverted(20)})`;
       document.getElementById('wd-fee-converted').textContent = `-$2.50 (${formatConverted(2.5)})`;
       document.getElementById('wd-net-converted').textContent = `$17.50 (${formatConverted(17.5)})`;
-
-      const amount = parseFloat(document.getElementById('wd-amount').value) || 20;
-      const net = Math.max(0, amount - WITHDRAW_FEE);
-      document.getElementById('wd-net-text').textContent = `Net: $${net.toFixed(2)} (${formatConverted(net)})`;
-
       const banner = document.getElementById('wd-status-banner');
       const btn = document.getElementById('main-withdraw-btn');
-
       if (bal < MIN_WITHDRAW) {
-        const rem = (MIN_WITHDRAW - bal).toFixed(2);
-        const pct = Math.min(100, Math.round((bal / MIN_WITHDRAW) * 100));
-        banner.className = 'p-3.5 rounded-xl bg-slate-900/90 border border-slate-700/80 text-slate-300 text-xs space-y-2';
-        banner.innerHTML = `
-          <div class="flex items-start gap-2.5">
-            <i class="fa-solid fa-circle-info mt-0.5 text-sm text-sky-400"></i>
-            <div><p class="font-bold text-slate-200">Minimum $20.00 Required</p><p class="text-slate-400 mt-0.5">Need <span class="num font-bold text-emerald-400">$${rem}</span> more to unlock withdrawal & verification.</p></div>
-          </div>
-          <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden"><div class="h-full bg-emerald-500" style="width:${pct}%"></div></div>
-        `;
-        btn.className = 'w-full py-3.5 rounded-xl bg-slate-800 text-slate-400 font-extrabold text-sm border border-slate-700 cursor-not-allowed';
-        btn.textContent = 'Withdraw Locked (Min $20.00)';
-      } else if (u.verificationStatus === 'verified') {
-        banner.className = 'p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs flex items-start gap-2.5';
-        banner.innerHTML = '<i class="fa-solid fa-circle-check mt-0.5 text-sm"></i><div><p class="font-bold">Account Verified!</p><p class="mt-0.5">Withdraw anytime via any global method.</p></div>';
-        btn.className = 'w-full py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm';
-        btn.textContent = 'Withdraw Now';
-      } else if (u.verificationStatus === 'pending') {
-        banner.className = 'p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs flex items-start gap-2.5';
-        banner.innerHTML = '<i class="fa-solid fa-clock mt-0.5 text-sm"></i><div><p class="font-bold">Verification Pending</p><p class="mt-0.5">Admin is reviewing your 150 Taka USDT proof.</p></div>';
-        btn.className = 'w-full py-3.5 rounded-xl bg-amber-500/20 text-amber-300 border border-amber-500/30 font-extrabold text-sm';
-        btn.textContent = 'Verification Pending...';
+        banner.className = 'p-3.5 rounded-xl bg-slate-900/90 border border-slate-700/80 text-slate-300 text-xs';
+        banner.innerHTML = `<p class="font-bold">Minimum $20.00 Required</p>`;
+        btn.disabled = true;
       } else {
-        banner.className = 'p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs flex items-start gap-2.5';
-        banner.innerHTML = '<i class="fa-solid fa-triangle-exclamation mt-0.5 text-sm"></i><div><p class="font-bold">Account Not Verified</p><p class="mt-0.5">Tap Withdraw Now to verify with 150 Taka USDT fee.</p></div>';
-        btn.className = 'w-full py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm';
-        btn.textContent = 'Withdraw Now';
+        banner.className = 'p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs';
+        banner.innerHTML = `<p class="font-bold">${u.verificationStatus === 'verified' ? 'Verified' : '150 Taka Verification Required'}</p>`;
+        btn.disabled = false;
       }
-
-      const mine = db.withdrawals.filter(w => w.userId === u.id);
-      document.getElementById('wd-history-list').innerHTML = mine.length ? mine.map(w => `
-        <div class="p-3 rounded-xl bg-slate-900 border border-slate-800 flex justify-between items-center">
-          <div>
-            <p class="font-bold text-white num">$${Number(w.amount).toFixed(2)} (Net $${Number(w.net).toFixed(2)})</p>
-            <p class="text-[10px] text-slate-400">${w.method} • ${w.account}</p>
-          </div>
-          <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${w.status === 'paid' ? 'bg-emerald-500/15 text-emerald-400' : w.status === 'rejected' ? 'bg-rose-500/15 text-rose-400' : 'bg-amber-500/15 text-amber-400'}">${w.status}</span>
-        </div>
-      `).join('') : '<p class="text-slate-500">No withdrawals yet.</p>';
+      document.getElementById('wd-history-list').innerHTML = '<p class="text-slate-500">Synced with server.</p>';
     }
 
     async function handleWithdrawClick() {
       const u = getUser();
       if (!u) return;
       if (Number(u.balance || 0) < MIN_WITHDRAW) { showToast('Minimum $20.00 required.', 'warning'); return; }
-      if (u.verificationStatus === 'unverified') {
-        document.getElementById('verify-binance-id').value = db.adminBinanceId || DEFAULT_ADMIN_BINANCE_ID;
+      if (u.verificationStatus !== 'verified') {
         document.getElementById('verify-modal').classList.remove('hidden');
         return;
       }
-      if (u.verificationStatus === 'pending') { showToast('Verification pending admin approval.', 'warning'); return; }
-
       const amount = parseFloat(document.getElementById('wd-amount').value) || 0;
-      const account = document.getElementById('wd-account').value.trim();
+      const destination = document.getElementById('wd-account').value.trim();
       const method = document.getElementById('wd-method').value;
-      if (amount < MIN_WITHDRAW) { showToast('Minimum $20.00.', 'error'); return; }
-      if (Number(u.balance || 0) < amount) { showToast('Insufficient balance.', 'error'); return; }
-      if (!account) { showToast('Enter payout account/wallet.', 'error'); return; }
-
-      if (backendApiUrl) {
-        await apiRequest('/api/withdraw', { method: 'POST', body: JSON.stringify({ amount, method, destination: account }) });
-      }
-
-      db.withdrawals.unshift({
-        id: 'WD-' + Date.now(),
-        userId: u.id, userName: u.name, method, currency: currentCurrency,
-        account, amount, fee: WITHDRAW_FEE, net: +(amount - WITHDRAW_FEE).toFixed(2), status: 'pending'
-      });
-      u.balance = +(Number(u.balance || 0) - amount).toFixed(2);
-      recordAudit('WITHDRAW_REQUEST', `${u.email} $${amount.toFixed(2)} via ${method}`);
-      saveDB();
-      renderAll();
-      showToast('Withdrawal request submitted!', 'success');
+      try {
+        await apiRequest('/api/withdraw', { method: 'POST', body: JSON.stringify({ amount, method, destination }) }, true);
+        u.balance = Math.max(0, +(Number(u.balance || 0) - amount).toFixed(2));
+        saveDB(); renderAll();
+        showToast('Withdrawal submitted!', 'success');
+      } catch (err) { showToast(err?.message || 'Withdraw failed.', 'error'); }
     }
 
     let pendingScreenshotBase64 = '';
     function closeVerifyModal() { document.getElementById('verify-modal').classList.add('hidden'); }
-
     document.getElementById('verify-screenshot-input').addEventListener('change', (e) => {
-      const file = e.target.files && e.target.files[0];
+      const file = e.target.files?.[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = (ev) => {
-        pendingScreenshotBase64 = ev.target.result;
-        const img = document.getElementById('verify-preview-img');
-        img.src = pendingScreenshotBase64;
-        img.classList.remove('hidden');
-        document.getElementById('upload-placeholder').classList.add('hidden');
-      };
+      reader.onload = (ev) => { pendingScreenshotBase64 = ev.target.result; const img = document.getElementById('verify-preview-img'); img.src = pendingScreenshotBase64; img.classList.remove('hidden'); document.getElementById('upload-placeholder').classList.add('hidden'); };
       reader.readAsDataURL(file);
     });
-
     document.getElementById('verify-submit-form').addEventListener('submit', async (e) => {
       e.preventDefault();
-      if (!pendingScreenshotBase64) { showToast('Upload screenshot first.', 'error'); return; }
-      const u = getUser();
-      if (!u) return;
       const note = document.getElementById('verify-sender-note').value.trim() || 'No note';
-
-      if (backendApiUrl) {
-        await apiRequest('/api/verify/submit', { method: 'POST', body: JSON.stringify({ proofNote: note }) });
-      }
-
-      db.verifications.unshift({
-        id: 'VER-' + Date.now(),
-        userId: u.id, userName: u.name, binanceNote: note,
-        screenshot: pendingScreenshotBase64, status: 'pending', date: new Date().toLocaleString()
-      });
-      u.verificationStatus = 'pending';
-      recordAudit('VERIFICATION_SUBMITTED', `${u.email} submitted 150 Taka USDT proof`);
-      saveDB();
-      pendingScreenshotBase64 = '';
-      document.getElementById('verify-submit-form').reset();
-      document.getElementById('verify-preview-img').classList.add('hidden');
-      document.getElementById('upload-placeholder').classList.remove('hidden');
-      closeVerifyModal();
-      renderAll();
-      showToast('Verification submitted for review!', 'success');
+      try {
+        await apiRequest('/api/verify/submit', { method: 'POST', body: JSON.stringify({ proofNote: note, proofImage: pendingScreenshotBase64 }) }, true);
+        closeVerifyModal();
+        showToast('Verification submitted to server!', 'success');
+      } catch (err) { showToast(err?.message || 'Submit failed.', 'error'); }
     });
 
-    // =========================================================
-    // 10. SEPARATE ADMIN CONSOLE (#Raktim121) & SERVER CODE
-    // =========================================================
-    const SERVER_PACKAGE_JSON = `{
-  "name": "earnpro-canada-server",
-  "version": "1.0.0",
-  "main": "server.js",
-  "scripts": { "start": "node server.js" },
-  "dependencies": {
-    "better-sqlite3": "^11.0.0",
-    "cors": "^2.8.5",
-    "express": "^4.19.2",
-    "jsonwebtoken": "^9.0.2"
-  }
-}`;
-
-    const SERVER_JS_CODE = `const express = require('express');
-const cors = require('cors');
-const crypto = require('crypto');
-const jwt = require('jsonwebtoken');
-const Database = require('better-sqlite3');
-
-const app = express();
-const db = new Database('earnpro.db');
-const PORT = process.env.PORT || 3000;
-const JWT_SECRET = process.env.JWT_SECRET || 'change_this_secret_in_prod';
-const ADMIN_PASS = process.env.ADMIN_PASS || '#Raktim121';
-const ADMIN_BINANCE_ID = '1000095239';
-
-app.use(cors());
-app.use(express.json({ limit: '5mb' }));
-
-db.exec(\`
-  CREATE TABLE IF NOT EXISTS users (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    email TEXT UNIQUE NOT NULL, name TEXT NOT NULL, password_hash TEXT NOT NULL,
-    balance REAL DEFAULT 0, verified INTEGER DEFAULT 0, blocked INTEGER DEFAULT 0,
-    ref_code TEXT UNIQUE NOT NULL, referred_by TEXT, ip_address TEXT,
-    device_name TEXT, timezone TEXT, vpn_flag INTEGER DEFAULT 0, quiz_count INTEGER DEFAULT 0
-  );
-  CREATE TABLE IF NOT EXISTS verifications (
-    id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL,
-    binance_id TEXT DEFAULT '1000095239', proof_note TEXT, status TEXT DEFAULT 'pending'
-  );
-  CREATE TABLE IF NOT EXISTS withdrawals (
-    id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL,
-    amount REAL NOT NULL, fee REAL DEFAULT 2.5, net_amount REAL NOT NULL,
-    method TEXT NOT NULL, destination TEXT NOT NULL, status TEXT DEFAULT 'pending'
-  );
-  CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT NOT NULL);
-\`);
-
-function hashPassword(pw) {
-  const salt = crypto.randomBytes(16).toString('hex');
-  return salt + ':' + crypto.scryptSync(pw, salt, 64).toString('hex');
-}
-function verifyPassword(pw, stored) {
-  const [salt, key] = stored.split(':');
-  return crypto.timingSafeEqual(Buffer.from(key, 'hex'), crypto.scryptSync(pw, salt, 64));
-}
-function authAdmin(req, res, next) {
-  if (req.headers['x-admin-pass'] !== ADMIN_PASS) return res.status(403).json({ error: 'Forbidden' });
-  next();
-}
-function authUser(req, res, next) {
-  try {
-    const token = (req.headers.authorization || '').replace('Bearer ', '');
-    req.auth = jwt.verify(token, JWT_SECRET);
-    next();
-  } catch { res.status(401).json({ error: 'Unauthorized' }); }
-}
-
-app.post('/api/auth/register', (req, res) => {
-  const { email, name, password, refCode, deviceName, timezone, vpnSuspect } = req.body;
-  const ip = (req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim();
-  const refCount = db.prepare('SELECT COUNT(*) AS c FROM users WHERE ip_address = ? AND referred_by IS NOT NULL').get(ip).c;
-  const blockedRef = Boolean(refCode && (refCount >= 1 || vpnSuspect));
-  try {
-    const info = db.prepare('INSERT INTO users (email,name,password_hash,ref_code,referred_by,ip_address,device_name,timezone,vpn_flag) VALUES (?,?,?,?,?,?,?,?,?)')
-      .run(email.toLowerCase(), name || 'User', hashPassword(password), 'RM' + crypto.randomBytes(3).toString('hex').toUpperCase(), refCode || null, ip, deviceName || '', timezone || 'UTC', vpnSuspect ? 1 : 0);
-    if (refCode && !blockedRef) {
-      const r = db.prepare('SELECT id FROM users WHERE ref_code = ?').get(refCode);
-      if (r) db.prepare('UPDATE users SET balance = balance + 1.0 WHERE id = ?').run(r.id);
-    }
-    res.json({ token: jwt.sign({ userId: info.lastInsertRowid }, JWT_SECRET, { expiresIn: '7d' }), adminBinanceId: ADMIN_BINANCE_ID });
-  } catch { res.status(409).json({ error: 'Exists' }); }
-});
-
-app.post('/api/auth/login', (req, res) => {
-  const u = db.prepare('SELECT * FROM users WHERE email = ?').get((req.body.email || '').toLowerCase());
-  if (!u || !verifyPassword(req.body.password || '', u.password_hash)) return res.status(401).json({ error: 'Invalid' });
-  if (u.blocked) return res.status(403).json({ error: 'Blocked' });
-  res.json({ token: jwt.sign({ userId: u.id }, JWT_SECRET, { expiresIn: '7d' }), user: u });
-});
-
-app.post('/api/quiz/claim', authUser, (req, res) => {
-  const u = db.prepare('SELECT * FROM users WHERE id = ?').get(req.auth.userId);
-  const rewards = [0.70, 0.10, 0.12, 0.15, 0.10];
-  const reward = rewards[Math.min(u.quiz_count, rewards.length - 1)];
-  db.prepare('UPDATE users SET balance = ROUND(balance + ?, 2), quiz_count = quiz_count + 1 WHERE id = ?').run(reward, u.id);
-  res.json({ reward });
-});
-
-app.post('/api/verify/submit', authUser, (req, res) => {
-  db.prepare('INSERT INTO verifications (user_id, binance_id, proof_note) VALUES (?,?,?)').run(req.auth.userId, ADMIN_BINANCE_ID, req.body.proofNote || '');
-  res.json({ status: 'pending' });
-});
-
-app.post('/api/withdraw', authUser, (req, res) => {
-  const u = db.prepare('SELECT * FROM users WHERE id = ?').get(req.auth.userId);
-  if (!u.verified) return res.status(403).json({ error: 'Unverified' });
-  const amt = Number(req.body.amount || 0);
-  if (amt < 20 || u.balance < amt) return res.status(400).json({ error: 'Invalid amount' });
-  db.prepare('UPDATE users SET balance = ROUND(balance - ?, 2) WHERE id = ?').run(amt, u.id);
-  db.prepare('INSERT INTO withdrawals (user_id,amount,fee,net_amount,method,destination) VALUES (?,?,2.5,?,?,?)').run(u.id, amt, amt - 2.5, req.body.method, req.body.destination);
-  res.json({ status: 'pending' });
-});
-
-app.get('/api/telegram', (req, res) => {
-  const row = db.prepare("SELECT value FROM settings WHERE key='telegram_link'").get();
-  res.json({ active: Boolean(row && row.value), link: row ? row.value : '' });
-});
-
-app.get('/api/admin/users', authAdmin, (req, res) => res.json(db.prepare('SELECT id,email,name,balance,verified,blocked,ref_code,referred_by,ip_address,device_name,timezone,vpn_flag FROM users').all()));
-app.post('/api/admin/verify/:id', authAdmin, (req, res) => {
-  const v = db.prepare('SELECT * FROM verifications WHERE id = ?').get(req.params.id);
-  db.prepare('UPDATE verifications SET status = ? WHERE id = ?').run(req.body.approve ? 'approved' : 'rejected', v.id);
-  if (req.body.approve) db.prepare('UPDATE users SET verified = 1 WHERE id = ?').run(v.user_id);
-  res.json({ ok: true });
-});
-app.post('/api/admin/telegram', authAdmin, (req, res) => {
-  db.prepare("INSERT OR REPLACE INTO settings (key,value) VALUES ('telegram_link',?)").run(req.body.link || '');
-  res.json({ ok: true });
-});
-
-app.listen(PORT, () => console.log('Server on ' + PORT));`;
-
-    document.getElementById('server-pkg-pre').textContent = SERVER_PACKAGE_JSON;
-    document.getElementById('server-js-pre').textContent = SERVER_JS_CODE;
-
-    function toggleServerCodeDetails() {
-      document.getElementById('server-code-collapsible').classList.toggle('hidden');
-    }
-
     function openAdminPortalGate() {
-      document.getElementById('admin-gate-pin').value = '';
+      document.getElementById('admin-gate-pin').value = safeGetItem(ADMIN_PASS_KEY) || '';
       document.getElementById('admin-gate-modal').classList.remove('hidden');
     }
 
-    document.getElementById('admin-gate-form').addEventListener('submit', (e) => {
+    document.getElementById('admin-gate-form').addEventListener('submit', async (e) => {
       e.preventDefault();
-      if (document.getElementById('admin-gate-pin').value === ADMIN_PASSWORD) {
+      const pass = document.getElementById('admin-gate-pin').value.trim();
+      try {
+        await apiRequest('/api/admin/overview', { headers: { 'x-admin-pass': pass } }, true);
+        safeSetItem(ADMIN_PASS_KEY, pass);
         document.getElementById('admin-gate-modal').classList.add('hidden');
         document.getElementById('auth-gate-screen').classList.add('hidden');
         document.getElementById('user-app-shell').classList.add('hidden');
         document.getElementById('admin-portal-shell').classList.remove('hidden');
-        switchAdminTab('overview');
-        renderAdminPortal();
-        showToast('Admin Console opened.', 'success');
-      } else {
-        showToast('Invalid Admin Password.', 'error');
+        switchAdminTab('users');
+        await syncAdminFromServer(true);
+        showToast('Admin Console synced with SQLite!', 'success');
+      } catch (err) {
+        showToast(err?.message || 'Invalid Admin Password.', 'error');
       }
     });
 
@@ -2188,62 +1233,87 @@ app.listen(PORT, () => console.log('Server on ' + PORT));`;
       document.getElementById('admin-portal-shell').classList.add('hidden');
       syncShellVisibility();
       renderAll();
-      renderQuizSection();
     }
 
     function switchAdminTab(tab) {
-      ['overview', 'verifications', 'withdrawals', 'telegram', 'users', 'security', 'server'].forEach(tName => {
+      ['overview', 'verifications', 'withdrawals', 'telegram', 'users', 'security'].forEach(tName => {
         document.getElementById(`atab-${tName}`).classList.toggle('hidden', tName !== tab);
       });
       document.querySelectorAll('.atab-btn').forEach(b => {
-        const active = b.dataset.atab === tab;
-        b.className = `atab-btn shrink-0 px-3 py-2 rounded-xl text-xs font-bold ${active ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-slate-300'}`;
+        b.className = `atab-btn shrink-0 px-3 py-2 rounded-xl text-xs font-bold ${b.dataset.atab === tab ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-slate-300'}`;
       });
+      if (tab === 'users' || tab === 'overview' || tab === 'verifications' || tab === 'withdrawals') {
+        syncAdminFromServer(false);
+      }
     }
 
-    function enlargeImage(src) {
-      document.getElementById('lightbox-img').src = src;
-      document.getElementById('img-lightbox').classList.remove('hidden');
+    async function syncAdminFromServer(showNotice) {
+      const pass = safeGetItem(ADMIN_PASS_KEY) || '';
+      if (!pass) return;
+      try {
+        const data = await apiRequest('/api/admin/overview', { headers: { 'x-admin-pass': pass } }, true);
+        adminUsersCache = Array.isArray(data.users) ? data.users : [];
+        adminVerificationsCache = Array.isArray(data.verifications) ? data.verifications : [];
+        adminWithdrawalsCache = Array.isArray(data.withdrawals) ? data.withdrawals : [];
+        if (data.adminBinanceId) db.adminBinanceId = data.adminBinanceId;
+        if (typeof data.telegramLink === 'string') {
+          db.telegramTask.url = data.telegramLink;
+          db.telegramTask.active = Boolean(data.telegramLink);
+        }
+        saveDB();
+        document.getElementById('admin-source-label').textContent = `SQLite DB (${data.dbPath || 'earnpro.db'}) • ${adminUsersCache.length} users`;
+        renderAdminPortal();
+        if (showNotice) showToast(`Synced ${adminUsersCache.length} users from DB.`, 'success');
+      } catch (err) {
+        document.getElementById('admin-source-label').textContent = `Sync Error: ${err?.message || 'Unauthorized'}`;
+      }
     }
 
     function renderAdminPortal() {
-      const pendingV = db.verifications.filter(v => v.status === 'pending').length;
-      const pendingW = db.withdrawals.filter(w => w.status === 'pending').length;
-      const flaggedUsers = db.users.filter(u => isUserVpnFlagged(u) || u.referralBonusStatus === 'flagged').length;
-
       document.getElementById('atab-overview').innerHTML = `
-        <div class="bg-[#111827] border border-slate-800 rounded-2xl p-4"><p class="text-[11px] text-slate-400">Users</p><p class="num text-xl font-extrabold text-white mt-1">${db.users.length}</p></div>
-        <div class="bg-[#111827] border border-slate-800 rounded-2xl p-4"><p class="text-[11px] text-slate-400">Risk Alerts</p><p class="num text-xl font-extrabold text-rose-400 mt-1">${flaggedUsers}</p></div>
-        <div class="bg-[#111827] border border-slate-800 rounded-2xl p-4"><p class="text-[11px] text-slate-400">Pending WD</p><p class="num text-xl font-extrabold text-sky-400 mt-1">${pendingW + pendingV}</p></div>
+        <div class="bg-[#111827] border border-slate-800 rounded-2xl p-4"><p class="text-[11px] text-slate-400">DB Users</p><p class="num text-xl font-extrabold text-white mt-1">${adminUsersCache.length}</p></div>
+        <div class="bg-[#111827] border border-slate-800 rounded-2xl p-4"><p class="text-[11px] text-slate-400">Verifications</p><p class="num text-xl font-extrabold text-amber-300 mt-1">${adminVerificationsCache.length}</p></div>
+        <div class="bg-[#111827] border border-slate-800 rounded-2xl p-4"><p class="text-[11px] text-slate-400">Withdrawals</p><p class="num text-xl font-extrabold text-sky-400 mt-1">${adminWithdrawalsCache.length}</p></div>
         <div class="bg-[#111827] border border-slate-800 rounded-2xl p-4"><p class="text-[11px] text-slate-400">Binance ID</p><p class="num text-sm font-extrabold text-emerald-400 mt-1">${db.adminBinanceId}</p></div>
       `;
 
-      document.getElementById('atab-verifications').innerHTML = db.verifications.length ? db.verifications.map(v => `
-        <div class="bg-[#111827] border border-slate-800 rounded-2xl p-4 space-y-3">
-          <div class="flex justify-between items-start">
-            <div><p class="text-sm font-bold text-white">${v.userName}</p><p class="text-xs text-slate-400">Note: ${v.binanceNote} • ${v.date}</p></div>
-            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/15 text-amber-300">${v.status}</span>
+      document.getElementById('atab-users').innerHTML = adminUsersCache.length ? adminUsersCache.map(u => `
+        <div class="bg-[#111827] border ${u.blocked ? 'border-rose-500/50' : 'border-slate-800'} rounded-2xl p-4 space-y-2">
+          <div class="flex justify-between items-start gap-2">
+            <div>
+              <p class="text-sm font-bold text-white">${u.name} <span class="text-xs text-slate-400 num">(${u.email})</span></p>
+              <p class="text-xs text-slate-300 num">ID #${u.id} • Balance: $${Number(u.balance || 0).toFixed(2)} • ${u.verified ? 'Verified' : 'Unverified'}</p>
+            </div>
+            ${u.blocked ? '<span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 text-[10px] font-bold">Blocked</span>' : ''}
           </div>
-          <img src="${v.screenshot}" onclick="enlargeImage('${v.screenshot}')" class="w-full h-44 object-contain bg-slate-950 rounded-xl border border-slate-700 cursor-zoom-in" alt="Proof" />
+          <div class="text-[11px] text-slate-400 bg-slate-900/80 rounded-xl p-2.5 num">
+            IP: <span class="text-slate-200">${u.ip_address || 'N/A'}</span> • Device: <span class="text-slate-200">${u.device_name || 'N/A'}</span> • TZ: <span class="text-slate-200">${u.timezone || 'UTC'}</span> • Created: <span class="text-slate-200">${u.created_at || ''}</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="adminModerateUser(${u.id}, { blocked: ${u.blocked ? 0 : 1} })" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold ${u.blocked ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500/20 text-rose-300'}">${u.blocked ? 'Unblock' : 'Block'}</button>
+            <button type="button" onclick="adminModerateUser(${u.id}, { balance: ${+(Number(u.balance || 0) + 1).toFixed(2)} })" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-emerald-500/20 text-emerald-300">+$1</button>
+            <button type="button" onclick="adminModerateUser(${u.id}, { balance: ${Math.max(0, +(Number(u.balance || 0) - 1).toFixed(2))} })" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-slate-800 text-rose-300">-$1</button>
+          </div>
+        </div>
+      `).join('') : '<p class="text-xs text-slate-400 text-center py-6">No users in SQLite yet.</p>';
+
+      document.getElementById('atab-verifications').innerHTML = adminVerificationsCache.length ? adminVerificationsCache.map(v => `
+        <div class="bg-[#111827] border border-slate-800 rounded-2xl p-4 space-y-2">
+          <p class="text-sm font-bold text-white">${v.name || v.user_id} (${v.email || ''}) • ${v.status}</p>
+          <p class="text-xs text-slate-400">Note: ${v.proof_note || '-'}</p>
           ${v.status === 'pending' ? `
             <div class="flex gap-2">
-              <button type="button" onclick="adminVerifyAction('${v.id}','approved')" class="flex-1 py-2 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs">Approve</button>
-              <button type="button" onclick="adminVerifyAction('${v.id}','rejected')" class="flex-1 py-2 rounded-xl bg-rose-500/20 text-rose-300 font-bold text-xs">Reject</button>
+              <button type="button" onclick="adminVerifyServer(${v.id}, true)" class="flex-1 py-2 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs">Approve</button>
+              <button type="button" onclick="adminVerifyServer(${v.id}, false)" class="flex-1 py-2 rounded-xl bg-rose-500/20 text-rose-300 font-bold text-xs">Reject</button>
             </div>
           ` : ''}
         </div>
       `).join('') : '<p class="text-xs text-slate-400 text-center py-6">No verifications.</p>';
 
-      document.getElementById('atab-withdrawals').innerHTML = db.withdrawals.length ? db.withdrawals.map(w => `
-        <div class="bg-[#111827] border border-slate-800 rounded-2xl p-4 space-y-2">
-          <div class="flex justify-between"><p class="text-sm font-bold text-white">${w.userName} • ${w.method}</p><p class="num text-xs font-bold text-emerald-400">Net $${Number(w.net).toFixed(2)}</p></div>
-          <p class="text-xs text-slate-400 num">${w.account} • ${w.status}</p>
-          ${w.status === 'pending' ? `
-            <div class="flex gap-2">
-              <button type="button" onclick="adminWdAction('${w.id}','paid')" class="flex-1 py-2 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs">Mark Paid</button>
-              <button type="button" onclick="adminWdAction('${w.id}','rejected')" class="flex-1 py-2 rounded-xl bg-rose-500/20 text-rose-300 font-bold text-xs">Reject</button>
-            </div>
-          ` : ''}
+      document.getElementById('atab-withdrawals').innerHTML = adminWithdrawalsCache.length ? adminWithdrawalsCache.map(w => `
+        <div class="bg-[#111827] border border-slate-800 rounded-2xl p-4">
+          <p class="text-sm font-bold text-white">${w.name || w.user_id} • ${w.method} • $${Number(w.amount).toFixed(2)} (${w.status})</p>
+          <p class="text-xs text-slate-400 num">${w.destination}</p>
         </div>
       `).join('') : '<p class="text-xs text-slate-400 text-center py-6">No withdrawals.</p>';
 
@@ -2252,206 +1322,57 @@ app.listen(PORT, () => console.log('Server on ' + PORT));`;
       document.getElementById('admin-tg-active').checked = Boolean(db.telegramTask?.active);
       document.getElementById('admin-binance-id-input').value = db.adminBinanceId || DEFAULT_ADMIN_BINANCE_ID;
       document.getElementById('admin-api-url-input').value = backendApiUrl;
-
-      document.getElementById('atab-users').innerHTML = db.users.map(u => {
-        const vpn = isUserVpnFlagged(u);
-        const tel = u.telemetry || {};
-        return `
-          <div class="bg-[#111827] border ${u.blocked ? 'border-rose-500/50' : 'border-slate-800'} rounded-2xl p-4 space-y-2.5">
-            <div class="flex justify-between items-start gap-2">
-              <div>
-                <p class="text-sm font-bold text-white">${u.name} <span class="text-xs text-slate-400 num">(${u.email})</span></p>
-                <p class="text-xs text-slate-300 num">Balance: $${Number(u.balance || 0).toFixed(2)} • ${u.verificationStatus} • Ref: ${u.referralBonusStatus || 'none'}${u.referredBy ? ` (by ${u.referredBy})` : ''}</p>
-              </div>
-              <div class="flex gap-1">
-                ${u.blocked ? '<span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 text-[10px] font-bold">Blocked</span>' : ''}
-                ${vpn ? `<span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[10px] font-bold">VPN ${tel.vpnRiskScore || 50}</span>` : ''}
-              </div>
-            </div>
-            <div class="text-[11px] text-slate-400 bg-slate-900/80 rounded-xl p-2.5 num space-y-0.5">
-              <p>IP: <span class="text-slate-200">${tel.ip || 'Offline/Fallback'}</span> • Device ID: <span class="text-slate-200">${u.deviceId || 'N/A'}</span> • FP: <span class="text-slate-200">${tel.fingerprint || 'N/A'}</span></p>
-              <p>Device: <span class="text-slate-200">${tel.deviceName || 'N/A'}</span> • Timezone: <span class="text-slate-200">${tel.timezone || 'UTC'}</span></p>
-            </div>
-            <div class="flex flex-wrap gap-1.5">
-              <button type="button" onclick="adminToggleBlock('${u.id}')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold ${u.blocked ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500/20 text-rose-300'}">${u.blocked ? 'Unblock' : 'Block'}</button>
-              <button type="button" onclick="adminToggleVpn('${u.id}', true)" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-amber-500/20 text-amber-300">Flag VPN</button>
-              <button type="button" onclick="adminToggleVpn('${u.id}', false)" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-slate-800 text-slate-200">Clear VPN</button>
-              <button type="button" onclick="adminAdjustBalance('${u.id}', 1)" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-emerald-500/20 text-emerald-300">+$1</button>
-              <button type="button" onclick="adminAdjustBalance('${u.id}', -1)" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-slate-800 text-rose-300">-$1</button>
-              ${u.referredBy ? `
-                <button type="button" onclick="adminRefBonusAction('${u.id}', 'approve')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-emerald-500 text-slate-950">Approve Ref $1</button>
-                <button type="button" onclick="adminRefBonusAction('${u.id}', 'revoke')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-rose-500 text-white">Revoke Ref</button>
-              ` : ''}
-            </div>
-          </div>
-        `;
-      }).join('');
-
-      const ipMap = {}, devMap = {}, fpMap = {};
-      db.users.forEach(u => {
-        const ip = u.telemetry?.ip || 'N/A';
-        if (ip && !ip.startsWith('Offline')) { ipMap[ip] = ipMap[ip] || []; ipMap[ip].push(u.email); }
-        if (u.deviceId) { devMap[u.deviceId] = devMap[u.deviceId] || []; devMap[u.deviceId].push(u.email); }
-        const fp = u.telemetry?.fingerprint;
-        if (fp) { fpMap[fp] = fpMap[fp] || []; fpMap[fp].push(u.email); }
-      });
-      const dupIps = Object.entries(ipMap).filter(([, list]) => list.length > 1);
-      const dupDevs = Object.entries(devMap).filter(([, list]) => list.length > 1);
-      const dupFps = Object.entries(fpMap).filter(([, list]) => list.length > 1);
-      const pendingRefs = db.users.filter(u => u.referredBy && u.referralBonusStatus !== 'approved');
-
-      document.getElementById('atab-security').innerHTML = `
-        <div class="bg-amber-500/10 border border-amber-500/30 rounded-2xl p-3.5 text-xs text-amber-200 leading-relaxed">
-          <strong>Anti-Fraud Engine:</strong> Blocks self-referral & demo referrals, flags same-device/fingerprint/IP/VPN chains, enforces 10-min rate limits, and holds $1.00 bonuses until quiz completion + admin review.
-        </div>
-        <div class="bg-[#111827] border border-slate-800 rounded-2xl p-4 space-y-2">
-          <h4 class="text-xs font-bold text-amber-300">Pending / Flagged Referral Bonuses (${pendingRefs.length})</h4>
-          ${pendingRefs.length ? pendingRefs.map(u => `
-            <div class="flex items-center justify-between gap-2 text-[11px] bg-slate-900 p-2.5 rounded-xl">
-              <div><p class="text-white font-bold">${u.email} ← ${u.referredBy}</p><p class="text-slate-400">Status: ${u.referralBonusStatus} ${u.referralFlagReason ? `(${u.referralFlagReason})` : ''}</p></div>
-              <div class="flex gap-1.5 shrink-0">
-                <button type="button" onclick="adminRefBonusAction('${u.id}', 'approve')" class="px-2.5 py-1 rounded-lg bg-emerald-500 text-slate-950 font-bold">Approve $1</button>
-                <button type="button" onclick="adminRefBonusAction('${u.id}', 'revoke')" class="px-2.5 py-1 rounded-lg bg-rose-500/20 text-rose-300 font-bold">Revoke</button>
-              </div>
-            </div>
-          `).join('') : '<p class="text-[11px] text-slate-500">No pending or flagged referrals.</p>'}
-        </div>
-        <div class="bg-[#111827] border border-slate-800 rounded-2xl p-4 space-y-2">
-          <h4 class="text-xs font-bold text-sky-300">Duplicate IP, Device & Fingerprint Clusters</h4>
-          <p class="text-[11px] text-slate-300">Dup IPs: ${dupIps.length ? dupIps.map(([k, v]) => `${k} [${v.join(', ')}]`).join(' | ') : 'None'}</p>
-          <p class="text-[11px] text-slate-300">Dup Devices: ${dupDevs.length ? dupDevs.map(([k, v]) => `${k} [${v.join(', ')}]`).join(' | ') : 'None'}</p>
-          <p class="text-[11px] text-slate-300">Dup Fingerprints: ${dupFps.length ? dupFps.map(([k, v]) => `${k} [${v.join(', ')}]`).join(' | ') : 'None'}</p>
-        </div>
-        <div class="bg-[#111827] border border-slate-800 rounded-2xl p-4 space-y-2">
-          <h4 class="text-xs font-bold text-rose-400">Referral Fraud & Abuse Logs</h4>
-          ${(db.fraudLogs || []).slice(0, 15).map(f => `<div class="text-[11px] text-slate-300 border-b border-slate-800/70 pb-1"><span class="text-rose-400 font-bold">${f.type}</span> • ${f.candidateEmail} ← ${f.referrerId} — ${f.reason} <span class="num text-[10px] text-slate-500">(${f.at})</span></div>`).join('') || '<p class="text-[11px] text-slate-500">No fraud logs.</p>'}
-        </div>
-      `;
     }
 
-    async function saveBackendApiUrl() {
-      backendApiUrl = (document.getElementById('admin-api-url-input').value || '').trim().replace(/\/+$/, '');
-      safeSetItem(API_URL_KEY, backendApiUrl);
-      document.getElementById('gate-api-url').value = backendApiUrl;
-      if (!backendApiUrl) {
-        backendOnline = false;
-        applyLanguageUI();
-        showToast('Switched to LocalStorage mode.', 'info');
-        return;
-      }
-      const res = await apiRequest('/api/telegram');
-      if (res) {
-        if (res.link) db.telegramTask.url = res.link;
-        saveDB();
-        showToast('Backend API connected!', 'success');
-      } else {
-        showToast('API unreachable; Local fallback active.', 'warning');
-      }
-      applyLanguageUI();
+    async function adminModerateUser(userId, body) {
+      const pass = safeGetItem(ADMIN_PASS_KEY) || '';
+      try {
+        await apiRequest(`/api/admin/users/${userId}/moderate`, { method: 'POST', headers: { 'x-admin-pass': pass }, body: JSON.stringify(body) }, true);
+        await syncAdminFromServer(true);
+      } catch (err) { showToast(err?.message || 'Action failed.', 'error'); }
     }
 
-    function adminToggleBlock(userId) {
-      const u = db.users.find(x => x.id === userId);
-      if (!u) return;
-      u.blocked = !u.blocked;
-      recordAudit(u.blocked ? 'BLOCK_USER' : 'UNBLOCK_USER', u.email);
-      saveDB(); renderAdminPortal();
+    async function adminVerifyServer(verId, approve) {
+      const pass = safeGetItem(ADMIN_PASS_KEY) || '';
+      try {
+        await apiRequest(`/api/admin/verifications/${verId}`, { method: 'POST', headers: { 'x-admin-pass': pass }, body: JSON.stringify({ approve }) }, true);
+        await syncAdminFromServer(true);
+      } catch (err) { showToast(err?.message || 'Action failed.', 'error'); }
     }
-    function adminToggleVpn(userId, flag) {
-      const u = db.users.find(x => x.id === userId);
-      if (!u) return;
-      u.telemetry = u.telemetry || {};
-      u.telemetry.vpnManualOverride = flag;
-      u.telemetry.vpnRiskScore = flag ? 85 : 0;
-      recordAudit(flag ? 'FLAG_VPN' : 'CLEAR_VPN', u.email);
-      saveDB(); renderAdminPortal();
-    }
-    function adminAdjustBalance(userId, delta) {
-      const u = db.users.find(x => x.id === userId);
-      if (!u) return;
-      u.balance = Math.max(0, +(Number(u.balance || 0) + delta).toFixed(2));
-      recordAudit('ADMIN_ADJUST_BALANCE', `${u.email} ${delta >= 0 ? '+' : ''}$${delta}`);
-      saveDB(); renderAdminPortal(); renderAll();
-    }
-    function adminRefBonusAction(userId, mode) {
-      const u = db.users.find(x => x.id === userId);
-      if (!u || !u.referredBy) return;
-      const refUser = db.users.find(x => x.id === u.referredBy);
-      if (!refUser) return;
-      if (mode === 'approve' && u.referralBonusStatus !== 'approved') {
-        refUser.balance = +(Number(refUser.balance || 0) + REFERRAL_BONUS_USD).toFixed(2);
-        refUser.referralCount = Number(refUser.referralCount || 0) + 1;
-        u.referralBonusStatus = 'approved';
-        recordAudit('ADMIN_APPROVE_REF', `+$1.00 to ${refUser.id} for ${u.id}`);
-      } else if (mode === 'revoke') {
-        if (u.referralBonusStatus === 'approved') {
-          refUser.balance = Math.max(0, +(Number(refUser.balance || 0) - REFERRAL_BONUS_USD).toFixed(2));
-          refUser.referralCount = Math.max(0, Number(refUser.referralCount || 0) - 1);
-        }
-        u.referralBonusStatus = 'revoked';
-        recordAudit('ADMIN_REVOKE_REF', `Revoked ref bonus for ${u.id}`);
-      }
-      saveDB(); renderAdminPortal(); renderAll();
-    }
-    async function adminVerifyAction(id, status) {
-      const v = db.verifications.find(x => x.id === id);
-      if (!v) return;
-      if (backendApiUrl) {
-        await apiRequest(`/api/admin/verify/${encodeURIComponent(id)}`, {
-          method: 'POST', headers: { 'x-admin-pass': ADMIN_PASSWORD }, body: JSON.stringify({ approve: status === 'approved' })
-        });
-      }
-      v.status = status;
-      const u = db.users.find(x => x.id === v.userId);
-      if (u) u.verificationStatus = status === 'approved' ? 'verified' : 'unverified';
-      recordAudit('VERIFY_ACTION', `${id} -> ${status}`);
-      saveDB(); renderAdminPortal(); renderAll();
-      showToast(`Verification ${status}.`, 'success');
-    }
-    function adminWdAction(id, status) {
-      const w = db.withdrawals.find(x => x.id === id);
-      if (!w) return;
-      w.status = status;
-      if (status === 'rejected') {
-        const u = db.users.find(x => x.id === w.userId);
-        if (u) u.balance = +(Number(u.balance || 0) + Number(w.amount || 0)).toFixed(2);
-      }
-      recordAudit('WD_ACTION', `${id} -> ${status}`);
-      saveDB(); renderAdminPortal(); renderAll();
-      showToast(`Withdrawal ${status}.`, 'success');
-    }
+
     async function saveTelegramConfig() {
       const url = document.getElementById('admin-tg-url').value.trim();
       const reward = parseFloat(document.getElementById('admin-tg-reward').value) || 0.25;
       const active = document.getElementById('admin-tg-active').checked && url.length > 0;
-      if (backendApiUrl) {
-        await apiRequest('/api/admin/telegram', {
-          method: 'POST', headers: { 'x-admin-pass': ADMIN_PASSWORD }, body: JSON.stringify({ link: active ? url : '' })
-        });
-      }
+      const pass = safeGetItem(ADMIN_PASS_KEY) || '';
+      await apiRequest('/api/admin/telegram', { method: 'POST', headers: { 'x-admin-pass': pass }, body: JSON.stringify({ link: active ? url : '' }) });
       db.telegramTask = { url, reward, active };
-      recordAudit('TG_CONFIG_SAVED', url ? `${url} ($${reward})` : 'Cleared');
-      saveDB(); renderAdminPortal(); renderTelegramTask();
+      saveDB(); renderTelegramTask();
       showToast('Telegram link saved.', 'success');
     }
+
     function clearTelegramConfig() {
       db.telegramTask = { url: '', reward: 0.25, active: false };
-      recordAudit('TG_CONFIG_CLEARED', 'Paused');
-      saveDB(); renderAdminPortal(); renderTelegramTask();
-      showToast('Telegram link cleared.', 'info');
+      saveDB(); renderTelegramTask();
     }
+
     function saveAdminBinanceId() {
       const val = document.getElementById('admin-binance-id-input').value.trim();
       if (!val) return;
       db.adminBinanceId = val;
-      recordAudit('BINANCE_ID_UPDATED', val);
       saveDB(); renderAll();
       showToast('Admin Binance ID updated.', 'success');
     }
 
-    // =========================================================
-    // 11. SAFE BOOT
-    // =========================================================
+    async function saveBackendApiUrl() {
+      backendApiUrl = (document.getElementById('admin-api-url-input').value || DEFAULT_BACKEND_API).trim().replace(/\/+$/, '');
+      safeSetItem(API_URL_KEY, backendApiUrl);
+      document.getElementById('gate-api-url').value = backendApiUrl;
+      await apiRequest('/api/health');
+      applyLanguageUI();
+      showToast(backendOnline ? 'Backend API live!' : 'Backend unreachable.', backendOnline ? 'success' : 'warning');
+    }
+
     try {
       document.getElementById('gate-api-url').value = backendApiUrl;
       applyLanguageUI();
@@ -2461,21 +1382,10 @@ app.listen(PORT, () => console.log('Server on ' + PORT));`;
       syncShellVisibility();
       renderAll();
       renderQuizSection();
-      if (backendApiUrl) {
-        apiRequest('/api/telegram').then(res => {
-          if (res && typeof res.link === 'string') {
-            db.telegramTask.url = res.link;
-            db.telegramTask.active = Boolean(res.active && res.link);
-            saveDB();
-            renderTelegramTask();
-          }
-          applyLanguageUI();
-        }).catch(() => {});
-      }
+      apiRequest('/api/health').then(() => applyLanguageUI()).catch(() => {});
     } catch (bootErr) {
       showErrorBoundary(bootErr?.message || 'Failed to initialize app.');
     }
   </script>
 </body>
 </html>
-```
