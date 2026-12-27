@@ -19,7 +19,6 @@ const db = new sqlite3.Database(DB_PATH, (err) => {
   else console.log(`EarnPro-Canada server running on port ${PORT} (db: ${DB_PATH})`);
 });
 
-// SQLite helpers
 const dbRun = (sql, params = []) =>
   new Promise((resolve, reject) => {
     db.run(sql, params, function (err) {
@@ -63,7 +62,6 @@ function sanitizeUser(u) {
   return safe;
 }
 
-// Initialize & migrate schema safely
 async function initDb() {
   await dbRun(`
     CREATE TABLE IF NOT EXISTS users (
@@ -87,7 +85,6 @@ async function initDb() {
     )
   `);
 
-  // Ensure missing columns exist on older earnpro.db
   const cols = await dbAll(`PRAGMA table_info(users)`);
   const colNames = new Set(cols.map((c) => c.name));
   const migrations = [
@@ -112,7 +109,6 @@ async function initDb() {
     }
   }
 
-  // Backfill referral_code for any existing users without one
   const noCodeUsers = await dbAll(`SELECT id FROM users WHERE referral_code IS NULL OR referral_code = ''`);
   for (const row of noCodeUsers) {
     await dbRun(`UPDATE users SET referral_code = ? WHERE id = ?`, [`USR-${1000 + row.id}`, row.id]);
@@ -154,7 +150,6 @@ function requireAdmin(req, res, next) {
   next();
 }
 
-// Health check
 app.get('/api/health', async (req, res) => {
   try {
     const bonusRow = await dbGet(`SELECT value FROM settings WHERE key = 'referral_bonus'`);
@@ -168,7 +163,6 @@ app.get('/api/health', async (req, res) => {
   }
 });
 
-// Public settings
 app.get('/api/settings', async (req, res) => {
   try {
     const rows = await dbAll(`SELECT key, value FROM settings`);
@@ -180,7 +174,6 @@ app.get('/api/settings', async (req, res) => {
   }
 });
 
-// Register with automatic referral count + bonus credit
 app.post('/api/auth/register', async (req, res) => {
   try {
     const email = String(req.body.email || '').trim().toLowerCase();
@@ -189,10 +182,9 @@ app.post('/api/auth/register', async (req, res) => {
     const rawRef = String(req.body.referralCode || req.body.ref || '').trim().toUpperCase();
     const device = String(req.body.device || req.headers['user-agent'] || '').slice(0, 120);
     const timezone = String(req.body.timezone || 'UTC');
-    const ip =
-      String(req.headers['x-forwarded-for'] || req.socket.remoteAddress || '')
-        .split(',')[0]
-        .trim();
+    const ip = String(req.headers['x-forwarded-for'] || req.socket.remoteAddress || '')
+      .split(',')[0]
+      .trim();
 
     if (!email || !email.includes('@')) {
       return res.status(400).json({ ok: false, error: 'Valid email is required' });
@@ -206,7 +198,6 @@ app.post('/api/auth/register', async (req, res) => {
       return res.status(409).json({ ok: false, error: 'Email already registered' });
     }
 
-    // Check valid referrer before creating user
     let referrer = null;
     if (rawRef) {
       referrer = await dbGet(
@@ -214,7 +205,7 @@ app.post('/api/auth/register', async (req, res) => {
         [rawRef]
       );
       if (referrer && referrer.email === email) {
-        referrer = null; // block self-referral
+        referrer = null;
       }
     }
 
@@ -228,9 +219,8 @@ app.post('/api/auth/register', async (req, res) => {
     );
 
     const newUserId = insert.lastID;
-
-    // Immediately increment referrer's referral_count and credit referral bonus
     let bonusAwarded = 0;
+
     if (referrer) {
       const bonusRow = await dbGet(`SELECT value FROM settings WHERE key = 'referral_bonus'`);
       bonusAwarded = Number(bonusRow?.value ?? DEFAULT_REF_BONUS);
@@ -259,7 +249,6 @@ app.post('/api/auth/register', async (req, res) => {
   }
 });
 
-// Login (enforces blocked status)
 app.post('/api/auth/login', async (req, res) => {
   try {
     const email = String(req.body.email || '').trim().toLowerCase();
@@ -279,7 +268,6 @@ app.post('/api/auth/login', async (req, res) => {
   }
 });
 
-// Fetch latest user profile (also enforces blocked status)
 app.get('/api/users/:id', async (req, res) => {
   try {
     const user = await dbGet(`SELECT * FROM users WHERE id = ?`, [req.params.id]);
@@ -293,7 +281,6 @@ app.get('/api/users/:id', async (req, res) => {
   }
 });
 
-// User earns task/quiz reward
 app.post('/api/users/:id/earn', async (req, res) => {
   try {
     const amount = Number(req.body.amount || 0);
@@ -317,7 +304,6 @@ app.post('/api/users/:id/earn', async (req, res) => {
   }
 });
 
-// Submit verification
 app.post('/api/users/:id/verify', async (req, res) => {
   try {
     const note = String(req.body.note || 'Submitted').trim();
@@ -338,7 +324,6 @@ app.post('/api/users/:id/verify', async (req, res) => {
   }
 });
 
-// Create withdrawal
 app.post('/api/withdrawals', async (req, res) => {
   try {
     const userId = Number(req.body.userId);
@@ -398,7 +383,6 @@ app.get('/api/admin/overview', requireAdmin, async (req, res) => {
   }
 });
 
-// Instant Block / Unblock user
 app.post('/api/admin/users/:id/block', requireAdmin, async (req, res) => {
   try {
     const userId = Number(req.params.id);
@@ -418,7 +402,6 @@ app.post('/api/admin/users/:id/block', requireAdmin, async (req, res) => {
   }
 });
 
-// Instant Balance Adjust (+$1, -$1, or custom delta/set)
 app.post('/api/admin/users/:id/balance', requireAdmin, async (req, res) => {
   try {
     const userId = Number(req.params.id);
@@ -442,7 +425,6 @@ app.post('/api/admin/users/:id/balance', requireAdmin, async (req, res) => {
   }
 });
 
-// Approve / Reject Verification
 app.post('/api/admin/users/:id/verification', requireAdmin, async (req, res) => {
   try {
     const userId = Number(req.params.id);
@@ -461,7 +443,6 @@ app.post('/api/admin/users/:id/verification', requireAdmin, async (req, res) => 
   }
 });
 
-// Approve / Reject Withdrawal
 app.post('/api/admin/withdrawals/:id', requireAdmin, async (req, res) => {
   try {
     const wId = Number(req.params.id);
@@ -482,7 +463,6 @@ app.post('/api/admin/withdrawals/:id', requireAdmin, async (req, res) => {
   }
 });
 
-// Update Admin Settings (Referral Bonus, Binance ID, Telegram)
 app.post('/api/admin/settings', requireAdmin, async (req, res) => {
   try {
     const allowed = ['referral_bonus', 'binance_id', 'telegram_url', 'telegram_reward'];
@@ -501,7 +481,6 @@ app.post('/api/admin/settings', requireAdmin, async (req, res) => {
   }
 });
 
-// Fallback to index.html
 app.get('*', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
