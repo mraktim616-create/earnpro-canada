@@ -88,7 +88,7 @@ async function initDb() {
       value TEXT NOT NULL
     )`
   ];
-  for (const sql of statements) await db.execute(sql);
+  for (const sql of statements) await db.execute({ sql, args: [] });
 
   const defaults = [
     ['telegram_link', ''],
@@ -106,7 +106,7 @@ async function initDb() {
 
 async function getSetting(key, fallback = '') {
   const res = await db.execute({ sql: `SELECT value FROM settings WHERE key = ?`, args: [key] });
-  return res.rows[0]?.value ?? fallback;
+  return res.rows?.[0]?.value ?? fallback;
 }
 
 function hashPassword(password) {
@@ -215,7 +215,7 @@ app.post('/api/auth/register', async (req, res) => {
         sql: `SELECT id, ref_code FROM users WHERE ref_code = ?`,
         args: [cleanRef]
       });
-      const referrer = refRes.rows[0];
+      const referrer = refRes.rows?.[0];
       if (referrer && referrer.ref_code !== myRefCode) {
         await db.execute({
           sql: `UPDATE users SET balance = ROUND(balance + 1.0, 2), referral_count = referral_count + 1 WHERE id = ?`,
@@ -226,7 +226,7 @@ app.post('/api/auth/register', async (req, res) => {
 
     const userId = Number(ins.lastInsertRowid);
     const uRes = await db.execute({ sql: `SELECT * FROM users WHERE id = ?`, args: [userId] });
-    const user = uRes.rows[0];
+    const user = uRes.rows?.[0];
     const token = jwt.sign({ userId: user.id }, JWT_SECRET, { expiresIn: '7d' });
     res.json({
       token,
@@ -248,7 +248,7 @@ app.post('/api/auth/login', async (req, res) => {
     const { email, password, deviceName, deviceFp, timezone, vpnSuspect } = req.body || {};
     const cleanEmail = String(email || '').trim().toLowerCase();
     const uRes = await db.execute({ sql: `SELECT * FROM users WHERE email = ?`, args: [cleanEmail] });
-    const user = uRes.rows[0];
+    const user = uRes.rows?.[0];
     if (!user || !verifyPassword(String(password || ''), user.password_hash)) {
       return res.status(401).json({ error: 'Invalid credentials' });
     }
@@ -265,7 +265,7 @@ app.post('/api/auth/login', async (req, res) => {
     });
 
     const upRes = await db.execute({ sql: `SELECT * FROM users WHERE id = ?`, args: [user.id] });
-    const updated = upRes.rows[0];
+    const updated = upRes.rows?.[0];
     const token = jwt.sign({ userId: updated.id }, JWT_SECRET, { expiresIn: '7d' });
     res.json({
       token,
@@ -281,21 +281,21 @@ app.post('/api/auth/login', async (req, res) => {
 app.get('/api/me', authUser, async (req, res) => {
   try {
     const uRes = await db.execute({ sql: `SELECT * FROM users WHERE id = ?`, args: [req.auth.userId] });
-    const user = uRes.rows[0];
+    const user = uRes.rows?.[0];
     if (!user) return res.status(404).json({ error: 'User not found' });
     const day = new Date().toISOString().slice(0, 10);
     const claimedToday = (await db.execute({
       sql: `SELECT quiz_id, reward FROM quiz_claims WHERE user_id = ? AND day = ?`,
       args: [user.id, day]
-    })).rows;
+    })).rows || [];
     const verifications = (await db.execute({
       sql: `SELECT id, user_id, binance_id, proof_note, status, created_at FROM verifications WHERE user_id = ? ORDER BY id DESC`,
       args: [user.id]
-    })).rows;
+    })).rows || [];
     const withdrawals = (await db.execute({
       sql: `SELECT * FROM withdrawals WHERE user_id = ? ORDER BY id DESC`,
       args: [user.id]
-    })).rows;
+    })).rows || [];
     res.json({
       user: sanitizeUser(user),
       claimedToday,
@@ -314,7 +314,7 @@ app.get('/api/me', authUser, async (req, res) => {
 app.post('/api/quiz/claim', authUser, async (req, res) => {
   try {
     const uRes = await db.execute({ sql: `SELECT * FROM users WHERE id = ?`, args: [req.auth.userId] });
-    const user = uRes.rows[0];
+    const user = uRes.rows?.[0];
     if (!user || user.blocked) return res.status(403).json({ error: 'Account blocked' });
 
     const quizId = String(req.body?.quizId || '').trim().slice(0, 40);
@@ -327,7 +327,7 @@ app.post('/api/quiz/claim', authUser, async (req, res) => {
     const spentRow = (await db.execute({
       sql: `SELECT COALESCE(SUM(reward), 0) AS total FROM quiz_claims WHERE user_id = ? AND day = ?`,
       args: [user.id, day]
-    })).rows[0];
+    })).rows?.[0];
     const remaining = Number((cap - Number(spentRow?.total || 0)).toFixed(2));
     if (remaining <= 0) return res.status(429).json({ error: 'Daily quiz limit reached' });
 
@@ -342,7 +342,7 @@ app.post('/api/quiz/claim', authUser, async (req, res) => {
         args: [reward, user.id]
       });
       const upRes = await db.execute({ sql: `SELECT * FROM users WHERE id = ?`, args: [user.id] });
-      res.json({ reward, user: sanitizeUser(upRes.rows[0]) });
+      res.json({ reward, user: sanitizeUser(upRes.rows?.[0]) });
     } catch {
       res.status(409).json({ error: 'Already claimed today' });
     }
@@ -355,7 +355,7 @@ app.post('/api/quiz/claim', authUser, async (req, res) => {
 app.post('/api/verify/submit', authUser, async (req, res) => {
   try {
     const uRes = await db.execute({ sql: `SELECT * FROM users WHERE id = ?`, args: [req.auth.userId] });
-    const user = uRes.rows[0];
+    const user = uRes.rows?.[0];
     if (!user || user.blocked) return res.status(403).json({ error: 'Account blocked' });
     const proofNote = String(req.body?.proofNote || '').trim().slice(0, 300);
     const proofImage = safeProofImage(req.body?.proofImage);
@@ -382,7 +382,7 @@ app.post('/api/withdraw', authUser, async (req, res) => {
     if (!method || !destination) return res.status(400).json({ error: 'Payout method and destination required' });
 
     const uRes = await db.execute({ sql: `SELECT * FROM users WHERE id = ?`, args: [req.auth.userId] });
-    const user = uRes.rows[0];
+    const user = uRes.rows?.[0];
     if (!user) return res.status(404).json({ error: 'User not found' });
     if (user.blocked) return res.status(403).json({ error: 'Account blocked' });
     if (!user.verified) {
@@ -432,24 +432,27 @@ app.get('/api/admin/overview', authAdmin, async (req, res) => {
     users = (await db.execute({
       sql: `SELECT id, email, name, balance, verified, blocked, ref_code, referred_by, referral_count,
                    ip_address, device_name, device_fp, timezone, vpn_flag, quiz_count, created_at
-            FROM users ORDER BY id DESC LIMIT 500`
-    })).rows;
+            FROM users ORDER BY id DESC LIMIT 500`,
+      args: []
+    })).rows || [];
   } catch (e) {
     errors.users = e?.message || String(e);
   }
 
   try {
     verifications = (await db.execute({
-      sql: `SELECT v.*, u.email, u.name FROM verifications v LEFT JOIN users u ON u.id = v.user_id ORDER BY v.id DESC LIMIT 200`
-    })).rows;
+      sql: `SELECT v.*, u.email, u.name FROM verifications v LEFT JOIN users u ON u.id = v.user_id ORDER BY v.id DESC LIMIT 200`,
+      args: []
+    })).rows || [];
   } catch (e) {
     errors.verifications = e?.message || String(e);
   }
 
   try {
     withdrawals = (await db.execute({
-      sql: `SELECT w.*, u.email, u.name FROM withdrawals w LEFT JOIN users u ON u.id = w.user_id ORDER BY w.id DESC LIMIT 200`
-    })).rows;
+      sql: `SELECT w.*, u.email, u.name FROM withdrawals w LEFT JOIN users u ON u.id = w.user_id ORDER BY w.id DESC LIMIT 200`,
+      args: []
+    })).rows || [];
   } catch (e) {
     errors.withdrawals = e?.message || String(e);
   }
@@ -479,7 +482,7 @@ app.post('/api/admin/users/:id/moderate', authAdmin, async (req, res) => {
   try {
     const { balance, verified, blocked } = req.body || {};
     const uRes = await db.execute({ sql: `SELECT * FROM users WHERE id = ?`, args: [req.params.id] });
-    const user = uRes.rows[0];
+    const user = uRes.rows?.[0];
     if (!user) return res.status(404).json({ error: 'User not found' });
 
     const nextBal = (typeof balance === 'number' && Number.isFinite(balance) && balance >= 0)
@@ -503,7 +506,7 @@ app.post('/api/admin/verifications/:id', authAdmin, async (req, res) => {
   try {
     const status = req.body?.approve ? 'approved' : 'rejected';
     const vRes = await db.execute({ sql: `SELECT * FROM verifications WHERE id = ?`, args: [req.params.id] });
-    const ver = vRes.rows[0];
+    const ver = vRes.rows?.[0];
     if (!ver) return res.status(404).json({ error: 'Not found' });
     await db.execute({ sql: `UPDATE verifications SET status = ? WHERE id = ?`, args: [status, ver.id] });
     if (status === 'approved') {
@@ -520,7 +523,7 @@ app.post('/api/admin/withdrawals/:id', authAdmin, async (req, res) => {
   try {
     const { status, refund } = req.body || {};
     const wRes = await db.execute({ sql: `SELECT * FROM withdrawals WHERE id = ?`, args: [req.params.id] });
-    const wd = wRes.rows[0];
+    const wd = wRes.rows?.[0];
     if (!wd) return res.status(404).json({ error: 'Not found' });
     const nextStatus = ['approved', 'rejected', 'paid'].includes(status) ? status : 'approved';
     await db.execute({ sql: `UPDATE withdrawals SET status = ? WHERE id = ?`, args: [nextStatus, wd.id] });
