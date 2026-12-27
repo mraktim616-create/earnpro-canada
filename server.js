@@ -10,7 +10,7 @@ const { createClient } = require('@libsql/client');
 const app = express();
 const PORT = process.env.PORT || 3000;
 const JWT_SECRET = process.env.JWT_SECRET || 'earnpro_canada_change_me';
-const ADMIN_PASS = process.env.ADMIN_PASS || '#Raktim121';
+const ADMIN_PASS = process.env.ADMIN_PASS || '#raktim121';
 const DEFAULT_BINANCE_ID = process.env.ADMIN_BINANCE_ID || '1000095239';
 
 const tursoUrl = process.env.TURSO_DATABASE_URL;
@@ -149,8 +149,9 @@ function authUser(req, res, next) {
 }
 
 function authAdmin(req, res, next) {
-  const pass = req.headers['x-admin-pass'];
-  if (!pass || pass !== ADMIN_PASS) return res.status(403).json({ error: 'Invalid admin password' });
+  const pass = String(req.headers['x-admin-pass'] || '').trim();
+  const expected = String(ADMIN_PASS || '').trim();
+  if (!pass || pass !== expected) return res.status(403).json({ error: 'Invalid admin password' });
   next();
 }
 
