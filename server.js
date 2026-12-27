@@ -423,22 +423,47 @@ app.get('/api/telegram', async (req, res) => {
 });
 
 app.get('/api/admin/overview', authAdmin, async (req, res) => {
+  let users = [];
+  let verifications = [];
+  let withdrawals = [];
+  const errors = {};
+
   try {
-    const users = (await db.execute({
+    users = (await db.execute({
       sql: `SELECT id, email, name, balance, verified, blocked, ref_code, referred_by, referral_count,
                    ip_address, device_name, device_fp, timezone, vpn_flag, quiz_count, created_at
             FROM users ORDER BY id DESC LIMIT 500`
     })).rows;
-    const verifications = (await db.execute({
-      sql: `SELECT v.*, u.email, u.name FROM verifications v JOIN users u ON u.id = v.user_id ORDER BY v.id DESC LIMIT 200`
+  } catch (e) {
+    errors.users = e?.message || String(e);
+  }
+
+  try {
+    verifications = (await db.execute({
+      sql: `SELECT v.*, u.email, u.name FROM verifications v LEFT JOIN users u ON u.id = v.user_id ORDER BY v.id DESC LIMIT 200`
     })).rows;
-    const withdrawals = (await db.execute({
-      sql: `SELECT w.*, u.email, u.name FROM withdrawals w JOIN users u ON u.id = w.user_id ORDER BY w.id DESC LIMIT 200`
+  } catch (e) {
+    errors.verifications = e?.message || String(e);
+  }
+
+  try {
+    withdrawals = (await db.execute({
+      sql: `SELECT w.*, u.email, u.name FROM withdrawals w LEFT JOIN users u ON u.id = w.user_id ORDER BY w.id DESC LIMIT 200`
     })).rows;
+  } catch (e) {
+    errors.withdrawals = e?.message || String(e);
+  }
+
+  if (Object.keys(errors).length) {
+    console.error('ADMIN_OVERVIEW_PARTIAL_ERR:', errors);
+  }
+
+  try {
     res.json({
       users,
       verifications,
       withdrawals,
+      errors,
       telegramLink: await getSetting('telegram_link', ''),
       adminBinanceId: await getSetting('binance_id', DEFAULT_BINANCE_ID),
       quizReward: Number(await getSetting('quiz_reward', '0.25')) || 0.25,
