@@ -24,11 +24,11 @@
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding-bottom: 84px;
+      padding-bottom: 88px;
     }
-    .wrap { max-width: 520px; margin: 0 auto; padding: 14px; }
+    .wrap { max-width: 540px; margin: 0 auto; padding: 14px; }
     .topbar {
-      display: flex; align-items: center; justify-content: space-between;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
       background: var(--card); border: 1px solid var(--line);
       border-radius: 16px; padding: 12px 14px; margin-bottom: 12px;
     }
@@ -38,10 +38,11 @@
       background: linear-gradient(135deg, #10b981, #047857);
       display: grid; place-items: center; font-weight: 800; font-size: 18px;
     }
+    .top-right { display: flex; align-items: center; gap: 8px; }
     .pill {
       background: rgba(16,185,129,.14); color: #34d399;
       border: 1px solid rgba(16,185,129,.35);
-      padding: 6px 12px; border-radius: 999px; font-weight: 700; font-size: 14px;
+      padding: 6px 12px; border-radius: 999px; font-weight: 700; font-size: 13px; white-space: nowrap;
     }
     .hero {
       background: linear-gradient(135deg, #0b3b36 0%, #0f1c2e 75%);
@@ -61,6 +62,8 @@
     }
     .stat small { display: block; color: var(--muted); font-size: 11px; }
     .stat strong { display: block; margin-top: 4px; font-size: 14px; }
+    .bar { height: 10px; background: rgba(255,255,255,.1); border-radius: 999px; overflow: hidden; margin-top: 10px; }
+    .bar > i { display: block; height: 100%; background: var(--green); }
     .card {
       background: var(--card); border: 1px solid var(--line);
       border-radius: 18px; padding: 14px; margin-bottom: 12px;
@@ -79,28 +82,27 @@
       border-radius: 14px; padding: 16px; text-align: center; cursor: pointer; margin-top: 10px;
     }
     .drop img { max-width: 100%; max-height: 180px; border-radius: 10px; margin-top: 8px; display: block; margin-inline: auto; }
-    .ad {
-      border: 1px dashed #334863; background: #0c1420; border-radius: 16px;
-      padding: 14px; text-align: center; color: var(--muted); margin-bottom: 12px;
-    }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
-    .item { background: var(--card-2); border: 1px solid var(--line); border-radius: 14px; padding: 12px; margin-bottom: 10px; }
+    .item { background: var(--card-2); border: 1px solid var(--line); border-radius: 14px; padding: 12px; margin-bottom: 10px; overflow-wrap: anywhere; }
     .row { display: flex; gap: 8px; flex-wrap: wrap; }
     input, select, button {
       width: 100%; border-radius: 12px; border: 1px solid var(--line);
       background: var(--bg); color: var(--text); padding: 11px 12px; font: inherit; margin-bottom: 10px;
     }
+    .topbar select { width: auto; margin: 0; padding: 7px 10px; font-size: 12px; }
     button { border: 0; font-weight: 700; cursor: pointer; background: var(--accent); color: #fff; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
     button.green { background: var(--green); color: #052e16; }
     button.red { background: var(--red); color: #fff; }
     button.ghost { background: var(--card-2); border: 1px solid var(--line); color: var(--text); }
-    button.mini { width: auto; margin: 0; padding: 10px 14px; }
+    button.mini { width: auto; margin: 0; padding: 9px 12px; font-size: 12px; }
+    .opt-btn { text-align: left; background: var(--card-2); border: 1px solid var(--line); }
     .muted { color: var(--muted); font-size: 13px; }
     .hidden { display: none !important; }
     .nav {
       position: fixed; left: 0; right: 0; bottom: 0;
       background: #0a111b; border-top: 1px solid var(--line);
-      display: grid; grid-template-columns: repeat(6, 1fr); padding: 6px 4px;
+      display: grid; grid-template-columns: repeat(6, 1fr); padding: 6px 4px; z-index: 50;
     }
     .nav button { margin: 0; padding: 8px 2px; font-size: 11px; background: transparent; color: var(--muted); border-radius: 10px; }
     .nav button.active { background: rgba(16,185,129,.16); color: #34d399; }
@@ -108,6 +110,7 @@
       position: fixed; top: 14px; left: 50%; transform: translateX(-50%);
       background: var(--green-dark); color: #ecfdf5; border: 1px solid #10b981;
       padding: 10px 16px; border-radius: 999px; font-weight: 700; z-index: 99; display: none;
+      max-width: 92vw; text-align: center;
     }
   </style>
 </head>
@@ -122,18 +125,28 @@
           <div class="muted" id="apiStatus">কানেক্টিং...</div>
         </div>
       </div>
-      <div class="pill" id="topBal">$0.00</div>
+      <div class="top-right">
+        <select id="langSelect" aria-label="Language">
+          <option value="bn">বাংলা</option>
+          <option value="en">English</option>
+          <option value="hi">हिन्दी</option>
+          <option value="ar">العربية</option>
+          <option value="fr">Français</option>
+          <option value="es">Español</option>
+        </select>
+        <div class="pill" id="topBal">$0.00</div>
+      </div>
     </div>
 
     <div id="authBox" class="card">
-      <h3 style="margin-top:0">লগইন / রেজিস্টার</h3>
-      <input id="authName" placeholder="নাম (রেজিস্টারের জন্য)" />
-      <input id="authEmail" type="email" placeholder="ইমেইল" />
-      <input id="authPass" type="password" placeholder="পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)" />
+      <h3 id="authTitle" style="margin-top:0">লগইন / রেজিস্টার</h3>
+      <input id="authName" placeholder="নাম (রেজিস্টারের জন্য)" autocomplete="name" />
+      <input id="authEmail" type="email" placeholder="ইমেইল" autocomplete="email" />
+      <input id="authPass" type="password" placeholder="পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)" autocomplete="current-password" />
       <input id="authRef" placeholder="রেফারেল কোড (ঐচ্ছিক)" />
       <div class="row">
-        <button class="green" style="flex:1" onclick="doAuth('login')">লগইন</button>
-        <button style="flex:1" onclick="doAuth('register')">রেজিস্টার</button>
+        <button id="btnLogin" class="green" style="flex:1" onclick="doAuth('login', this)">লগইন</button>
+        <button id="btnReg" style="flex:1" onclick="doAuth('register', this)">রেজিস্টার</button>
       </div>
     </div>
 
@@ -142,7 +155,7 @@
         <div class="hero">
           <div class="hero-top">
             <div>
-              <div class="muted">মোট ব্যালেন্স (USD)</div>
+              <div class="muted" id="lblBal">মোট ব্যালেন্স (USD)</div>
               <div class="big-bal" id="heroBal">$0.00</div>
               <div class="muted" id="userEmail">-</div>
             </div>
@@ -151,38 +164,35 @@
               <div class="muted" style="margin-top:6px" id="userId">ID #0</div>
             </div>
           </div>
+          <div class="bar"><i id="goalBar" style="width:0%"></i></div>
+          <div class="muted" style="margin-top:6px" id="goalText">$0.00 / $20.00</div>
           <div class="stats">
-            <div class="stat"><small>কুইজ</small><strong id="statQuiz">0</strong></div>
-            <div class="stat"><small>রেফার কোড</small><strong id="statRef">-</strong></div>
-            <div class="stat"><small>উইথড্র সীমা</small><strong>$20.00</strong></div>
+            <div class="stat"><small id="lblQuiz">কুইজ</small><strong id="statQuiz">0</strong></div>
+            <div class="stat"><small id="lblRef">রেফার কোড</small><strong id="statRef">-</strong></div>
+            <div class="stat"><small id="lblMin">উইথড্র সীমা</small><strong>$20.00</strong></div>
           </div>
-        </div>
-
-        <div class="ad">
-          <div style="font-size:11px;letter-spacing:1px">SPONSORED ADVERTISEMENT</div>
-          <div style="margin-top:4px">Banner Slot (320x50)</div>
         </div>
 
         <div class="grid-2">
           <div class="card" style="margin:0">
             <div style="font-weight:700">ডেইলি কুইজ</div>
-            <div class="muted" style="margin:6px 0 10px">রিওয়ার্ড ক্লেইম করুন</div>
-            <button onclick="claimQuiz()">ক্লেইম</button>
+            <div class="muted" style="margin:6px 0 10px">বিভিন্ন ক্যাটাগরির প্রশ্ন</div>
+            <button onclick="switchTab('quiz')">কুইজ খুলুন</button>
           </div>
           <div class="card" style="margin:0">
-            <div style="font-weight:700">টেলিগ্রাম</div>
+            <div style="font-weight:700" id="lblTg">টেলিগ্রাম কমিউনিটি</div>
             <div class="muted" style="margin:6px 0 10px" id="tgLabel">অপেক্ষমাণ</div>
-            <button class="green" onclick="openTg()">খুলুন</button>
+            <button class="green" onclick="openTg()">ফলো করুন</button>
           </div>
         </div>
 
         <div id="verifyCard" class="card" style="margin-top:12px">
           <div class="row" style="justify-content:space-between;align-items:center">
             <strong>উইথড্র নিতে অ্যাকাউন্ট ভেরিফাই করুন</strong>
-            <button class="ghost mini" onclick="refreshMe()">রিফ্রেশ</button>
+            <button class="ghost mini" onclick="refreshMe(true)">রিফ্রেশ</button>
           </div>
           <p class="muted" style="margin:8px 0 0">
-            ২০$ হলে কস্টিং খরচ বাবদ <b>$1.50</b> (১৫০ টাকা সমমূল্যের USDT) নিচের Binance Pay ID-তে সেন্ড করে স্ক্রিনশট আপলোড করুন।
+            একাউন্টে $20 হলে উইথড্র অপশন চালু হবে। কস্টিং খরচ বাবদ <b>$1.50</b> (১৫০ টাকা সমমূল্যের USDT) Binance Pay ID-তে সেন্ড করে স্ক্রিনশট আপলোড করুন।
           </p>
           <div class="v-box">
             <div class="muted">Admin Binance Pay ID (Costing Fee: $1.50 / ~150 BDT)</div>
@@ -197,28 +207,37 @@
             <img id="proofPreview" class="hidden" alt="Proof" />
           </label>
           <input id="proofNote" placeholder="আপনার Binance ID / TxID / নোট" />
-          <button class="green" onclick="submitVerify()">ভেরিফিকেশন পাঠান</button>
+          <button class="green" onclick="submitVerify(this)">ভেরিফিকেশন পাঠান</button>
         </div>
       </section>
 
       <section id="tab-tasks" class="hidden">
         <div class="card">
-          <h3 style="margin-top:0">ভেরিফিকেশন স্ট্যাটাস ও হিস্ট্রি</h3>
+          <h3 style="margin-top:0">ভেরিফিকেশন হিস্ট্রি</h3>
           <div id="verifyHistory"></div>
         </div>
       </section>
 
       <section id="tab-quiz" class="hidden">
         <div class="card">
-          <h3 style="margin-top:0">ডেইলি কুইজ</h3>
-          <p class="muted">কানাডার রাজধানী কী?</p>
-          <button class="green" onclick="claimQuiz()">Ottawa (রিওয়ার্ড ক্লেইম)</button>
+          <div class="row" style="justify-content:space-between;align-items:center">
+            <h3 style="margin:0">কুইজ জোন</h3>
+            <select id="quizCat" style="width:auto;margin:0" onchange="renderQuizzes()">
+              <option value="all">সব ক্যাটাগরি</option>
+              <option value="world">বিশ্ব ও কানাডা</option>
+              <option value="math">গণিত</option>
+              <option value="tech">টেকনোলজি</option>
+              <option value="sports">স্পোর্টস</option>
+            </select>
+          </div>
+          <div class="muted" style="margin:8px 0 12px">প্রতিটি প্রশ্ন দিনে একবার ক্লেইম করা যাবে।</div>
+          <div id="quizList"></div>
         </div>
       </section>
 
       <section id="tab-ref" class="hidden">
         <div class="card">
-          <h3 style="margin-top:0">রেফারেল লিংক</h3>
+          <h3 style="margin-top:0">রেফারেল ও আয় ($1 / রেফার)</h3>
           <input id="refInput" readonly />
           <button class="green" onclick="copyRef()">লিংক কপি করুন</button>
         </div>
@@ -227,15 +246,17 @@
       <section id="tab-withdraw" class="hidden">
         <div class="card">
           <h3 style="margin-top:0">উইথড্র রিকোয়েস্ট</h3>
-          <p class="muted">সর্বনিম্ন $20.00, ভেরিফাইড অ্যাকাউন্ট আবশ্যক (কস্টিং/ফি প্রযোজ্য)।</p>
-          <select id="wdMethod">
-            <option value="Binance Pay">Binance Pay</option>
-            <option value="USDT (TRC20)">USDT (TRC20)</option>
-          </select>
-          <input id="wdCurrency" value="USD" placeholder="Currency" />
-          <input id="wdDest" placeholder="Binance ID / Wallet / Email" />
-          <input id="wdAmount" type="number" step="0.01" placeholder="Amount ($20+)" />
-          <button class="green" onclick="requestWithdraw()">উইথড্র পাঠান</button>
+          <div id="wdGateMsg" class="muted" style="margin-bottom:10px"></div>
+          <div id="wdForm">
+            <select id="wdMethod">
+              <option value="Binance Pay">Binance Pay</option>
+              <option value="USDT (TRC20)">USDT (TRC20)</option>
+            </select>
+            <input id="wdCurrency" value="USD" placeholder="Currency" />
+            <input id="wdDest" placeholder="Binance ID / Wallet / Email" />
+            <input id="wdAmount" type="number" step="0.01" min="20" placeholder="Amount ($20+)" />
+            <button id="btnWithdraw" class="green" onclick="requestWithdraw(this)">উইথড্র পাঠান</button>
+          </div>
         </div>
         <div class="card">
           <h4 style="margin-top:0">উইথড্র হিস্ট্রি</h4>
@@ -248,15 +269,18 @@
           <h3 style="margin-top:0">অ্যাডমিন প্যানেল</h3>
           <div id="adminLogin">
             <input id="adminPassInput" type="password" placeholder="Admin Password" />
-            <button onclick="adminLogin()">লগইন</button>
+            <button onclick="adminLogin(this)">লগইন</button>
           </div>
           <div id="adminPanel" class="hidden">
             <div class="row">
-              <button class="green mini" onclick="loadAdmin()">Sync DB</button>
+              <button class="green mini" onclick="loadAdmin(true)">Sync DB</button>
               <button class="red mini" onclick="logout()">Logout</button>
             </div>
-            <input id="tgInput" placeholder="Telegram Channel Link" />
-            <button class="ghost" onclick="saveTg()">Save Telegram Link</button>
+            <input id="tgInput" placeholder="Telegram Channel Link (https://t.me/...)" />
+            <input id="payInput" placeholder="Admin Binance Pay ID (1000095239)" />
+            <button class="ghost" onclick="saveSettings(this)">Save Settings</button>
+            <div id="adminStats" class="stats" style="margin-bottom:12px"></div>
+            <input id="adminSearch" placeholder="Search user email or IP" oninput="filterAdminUsers()" />
             <div id="adminUsers"></div>
             <div id="adminVerifies"></div>
             <div id="adminWithdraws"></div>
@@ -266,126 +290,208 @@
     </div>
   </div>
 
-  <nav class="nav">
-    <button class="active" onclick="switchTab('home', this)">হোম</button>
-    <button onclick="switchTab('tasks', this)">টাস্ক</button>
-    <button onclick="switchTab('quiz', this)">কুইজ</button>
-    <button onclick="switchTab('ref', this)">রেফার</button>
-    <button onclick="switchTab('withdraw', this)">উইথড্র</button>
-    <button onclick="switchTab('admin', this)">অ্যাডমিন</button>
+  <nav class="nav" id="bottomNav">
+    <button class="active" data-tab="home" onclick="switchTab('home')">হোম</button>
+    <button data-tab="tasks" onclick="switchTab('tasks')">টাস্ক</button>
+    <button data-tab="quiz" onclick="switchTab('quiz')">কুইজ</button>
+    <button data-tab="ref" onclick="switchTab('ref')">রেফার</button>
+    <button data-tab="withdraw" onclick="switchTab('withdraw')">উইথড্র</button>
+    <button data-tab="admin" onclick="switchTab('admin')">অ্যাডমিন</button>
   </nav>
 
   <script>
     const API = '';
+    const I18N = {
+      bn: { authTitle: 'লগইন / রেজিস্টার', login: 'লগইন', reg: 'রেজিস্টার', bal: 'মোট ব্যালেন্স (USD)', quiz: 'কুইজ', ref: 'রেফার কোড', min: 'উইথড্র সীমা', tg: 'টেলিগ্রাম কমিউনিটি' },
+      en: { authTitle: 'Login / Register', login: 'Log in', reg: 'Register', bal: 'Total Balance (USD)', quiz: 'Quiz', ref: 'Ref Code', min: 'Min Withdraw', tg: 'Telegram Community' },
+      hi: { authTitle: 'लॉगिन / रजिस्टर', login: 'लॉग इन', reg: 'रजिस्टर', bal: 'कुल बैलेंस (USD)', quiz: 'क्विज़', ref: 'रेफर कोड', min: 'न्यूनतम निकासी', tg: 'टेलीग्राम समुदाय' },
+      ar: { authTitle: 'تسجيل الدخول / إنشاء حساب', login: 'دخول', reg: 'تسجيل', bal: 'الرصيد الكلي (USD)', quiz: 'اختبار', ref: 'رمز الإحالة', min: 'الحد الأدنى', tg: 'مجتمع تيليجرام' },
+      fr: { authTitle: 'Connexion / Inscription', login: 'Connexion', reg: 'Inscription', bal: 'Solde total (USD)', quiz: 'Quiz', ref: 'Code parrainage', min: 'Retrait min.', tg: 'Communauté Telegram' },
+      es: { authTitle: 'Iniciar sesión / Registro', login: 'Entrar', reg: 'Registrarse', bal: 'Saldo total (USD)', quiz: 'Quiz', ref: 'Código ref.', min: 'Retiro mín.', tg: 'Comunidad Telegram' }
+    };
+
+    const QUIZZES = [
+      { id: 'q_ca_cap', cat: 'world', q: 'কানাডার রাজধানী কী?', opts: ['Toronto', 'Ottawa', 'Vancouver'], ans: 1, reward: 0.25 },
+      { id: 'q_ca_leaf', cat: 'world', q: 'কানাডার পতাকায় কোন পাতা থাকে?', opts: ['Maple', 'Oak', 'Olive'], ans: 0, reward: 0.25 },
+      { id: 'q_math_1', cat: 'math', q: '18 + 24 = কত?', opts: ['40', '42', '44'], ans: 1, reward: 0.20 },
+      { id: 'q_math_2', cat: 'math', q: '9 × 7 = কত?', opts: ['56', '63', '72'], ans: 1, reward: 0.20 },
+      { id: 'q_tech_1', cat: 'tech', q: 'HTTP-এর পূর্ণরূপ কী?', opts: ['HyperText Transfer Protocol', 'High Transfer Text Program', 'Host Transfer Type Process'], ans: 0, reward: 0.25 },
+      { id: 'q_sp_1', cat: 'sports', q: 'ফিফা বিশ্বকাপ কত বছর পর পর হয়?', opts: ['২ বছর', '৪ বছর', '৬ বছর'], ans: 1, reward: 0.25 }
+    ];
+
+    const safeParse = (raw, fb) => { try { return raw ? JSON.parse(raw) : fb; } catch { return fb; } };
+    const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+
+    function detectLangByTz() {
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+      if (/Dhaka/i.test(tz)) return 'bn';
+      if (/Kolkata|Calcutta/i.test(tz)) return 'hi';
+      if (/Riyadh|Dubai|Qatar|Kuwait|Cairo|Amman|Baghdad/i.test(tz)) return 'ar';
+      if (/Paris|Montreal|Brussels/i.test(tz)) return 'fr';
+      if (/Madrid|Mexico|Bogota|Lima|Buenos_Aires/i.test(tz)) return 'es';
+      return 'en';
+    }
+
+    let lang = localStorage.getItem('ep_lang') || detectLangByTz();
     let token = localStorage.getItem('ep_token') || '';
-    let user = JSON.parse(localStorage.getItem('ep_user') || 'null');
+    let user = safeParse(localStorage.getItem('ep_user'), null);
     let adminPass = localStorage.getItem('ep_admin') || '';
     let payId = '1000095239';
     let tgLink = '';
     let proofBase64 = '';
+    let busy = false;
+    let adminCache = null;
+
+    const todayKey = () => new Date().toISOString().slice(0, 10);
+    const claimedToday = () => safeParse(localStorage.getItem('ep_q_' + todayKey()), []);
 
     const refParam = new URLSearchParams(location.search).get('ref');
-    if (refParam) document.getElementById('authRef').value = refParam;
+    if (refParam && !/^https?:\/\//i.test(refParam)) document.getElementById('authRef').value = refParam;
 
+    let toastTimer = null;
     function toast(msg) {
       const el = document.getElementById('toast');
-      el.textContent = msg;
+      el.textContent = String(msg || '');
       el.style.display = 'block';
-      setTimeout(() => (el.style.display = 'none'), 2400);
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { el.style.display = 'none'; }, 2500);
     }
 
-    function headers() {
-      return token
-        ? { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token }
-        : { 'Content-Type': 'application/json' };
+    function applyLang() {
+      const d = I18N[lang] || I18N.bn;
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      document.getElementById('langSelect').value = lang;
+      document.getElementById('authTitle').textContent = d.authTitle;
+      document.getElementById('btnLogin').textContent = d.login;
+      document.getElementById('btnReg').textContent = d.reg;
+      document.getElementById('lblBal').textContent = d.bal;
+      document.getElementById('lblQuiz').textContent = d.quiz;
+      document.getElementById('lblRef').textContent = d.ref;
+      document.getElementById('lblMin').textContent = d.min;
+      document.getElementById('lblTg').textContent = d.tg;
     }
 
-    function switchTab(name, btn) {
+    document.getElementById('langSelect').addEventListener('change', e => {
+      lang = e.target.value;
+      localStorage.setItem('ep_lang', lang);
+      applyLang();
+    });
+
+    function authHeaders() {
+      const h = { 'Content-Type': 'application/json' };
+      if (token) h.Authorization = 'Bearer ' + token;
+      return h;
+    }
+
+    function switchTab(name) {
       document.querySelectorAll('section[id^="tab-"]').forEach(s => s.classList.add('hidden'));
-      document.getElementById('tab-' + name).classList.remove('hidden');
-      document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
-      if (btn) btn.classList.add('active');
+      const el = document.getElementById('tab-' + name);
+      if (el) el.classList.remove('hidden');
+      document.querySelectorAll('#bottomNav button').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+      if (name === 'quiz') renderQuizzes();
       if (name === 'admin' && adminPass) loadAdmin();
     }
 
+    function saveSession(nextToken, nextUser) {
+      token = nextToken || '';
+      user = nextUser || null;
+      if (token) localStorage.setItem('ep_token', token); else localStorage.removeItem('ep_token');
+      if (user) localStorage.setItem('ep_user', JSON.stringify(user)); else localStorage.removeItem('ep_user');
+    }
+
     function render() {
-      if (!token || !user) {
-        document.getElementById('authBox').classList.remove('hidden');
-        document.getElementById('appBox').classList.add('hidden');
-        document.getElementById('topBal').textContent = '$0.00';
-        return;
-      }
-      document.getElementById('authBox').classList.add('hidden');
-      document.getElementById('appBox').classList.remove('hidden');
-      const bal = Number(user.balance || 0).toFixed(2);
+      const loggedIn = Boolean(token && user);
+      document.getElementById('authBox').classList.toggle('hidden', loggedIn);
+      document.getElementById('appBox').classList.toggle('hidden', !loggedIn);
+      if (!loggedIn) { document.getElementById('topBal').textContent = '$0.00'; return; }
+
+      const balNum = Number(user.balance || 0);
+      const bal = balNum.toFixed(2);
       document.getElementById('topBal').textContent = '$' + bal;
       document.getElementById('heroBal').textContent = '$' + bal;
-      document.getElementById('userEmail').textContent = user.email;
-      document.getElementById('userId').textContent = 'ID #' + user.id;
-      document.getElementById('statQuiz').textContent = user.quiz_count || 0;
+      document.getElementById('goalBar').style.width = Math.min(100, (balNum / 20) * 100) + '%';
+      document.getElementById('goalText').textContent = `$${bal} / $20.00`;
+      document.getElementById('userEmail').textContent = user.email || '-';
+      document.getElementById('userId').textContent = 'ID #' + (user.id || 0);
+      document.getElementById('statQuiz').textContent = Number(user.quiz_count || 0);
       document.getElementById('statRef').textContent = user.ref_code || '-';
-      document.getElementById('refInput').value = `${location.origin}/?ref=${user.ref_code || ''}`;
+      document.getElementById('refInput').value = `${location.origin}/?ref=${encodeURIComponent(user.ref_code || '')}`;
       document.getElementById('payIdText').textContent = payId;
 
       const vb = document.getElementById('verBadge');
-      if (user.verified) {
-        vb.textContent = 'Verified';
-        vb.className = 'badge ok';
-      } else {
-        vb.textContent = 'Verification Required';
-        vb.className = 'badge';
-      }
+      vb.textContent = user.verified ? 'Verified' : 'Verification Required';
+      vb.className = 'badge' + (user.verified ? ' ok' : '');
+
+      const canWd = balNum >= 20 && Boolean(user.verified);
+      document.getElementById('wdForm').classList.toggle('hidden', !canWd);
+      document.getElementById('wdGateMsg').textContent = balNum < 20
+        ? `উইথড্র চালু হতে আরও $${(20 - balNum).toFixed(2)} লাগবে (সর্বনিম্ন $20.00)।`
+        : (!user.verified ? 'ব্যালেন্স $20+ হয়েছে। আগে হোম ট্যাব থেকে $1.50 কস্টিং ফি দিয়ে ভেরিফাই করুন।' : 'উইথড্র চালু আছে।');
     }
+
+    function renderQuizzes() {
+      const cat = document.getElementById('quizCat').value;
+      const done = claimedToday();
+      const list = QUIZZES.filter(z => cat === 'all' || z.cat === cat);
+      document.getElementById('quizList').innerHTML = list.map(z => {
+        const isDone = done.includes(z.id);
+        return `
+          <div class="item">
+            <b>${esc(z.q)}</b> <span class="muted">(+$${z.reward.toFixed(2)})</span>
+            <div style="margin-top:8px">
+              ${z.opts.map((o, idx) => `<button class="opt-btn" ${isDone ? 'disabled' : ''} onclick="answerQuiz('${z.id}', ${idx}, ${z.reward}, this)">${esc(o)}</button>`).join('')}
+            </div>
+            <div class="muted">${isDone ? 'আজকের ক্লেইম সম্পন্ন' : 'উত্তর দিন'}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function readJson(r) { try { return await r.json(); } catch { return {}; } }
 
     async function checkHealth() {
       try {
         const r = await fetch(API + '/api/health');
-        const d = await r.json();
-        if (d.adminBinanceId) payId = d.adminBinanceId;
-        document.getElementById('apiStatus').textContent = d.ok ? 'API Live' : 'Offline';
+        const d = await readJson(r);
+        if (d.adminBinanceId) payId = String(d.adminBinanceId);
+        document.getElementById('apiStatus').textContent = r.ok ? 'API Live' : 'Offline';
         render();
-      } catch {
-        document.getElementById('apiStatus').textContent = 'Offline';
-      }
+      } catch { document.getElementById('apiStatus').textContent = 'Offline'; }
     }
 
     async function loadTg() {
       try {
         const r = await fetch(API + '/api/telegram');
-        const d = await r.json();
+        const d = await readJson(r);
         tgLink = d.link || '';
-        document.getElementById('tgLabel').textContent = d.active ? 'সক্রিয়' : 'সেট করা নেই';
+        document.getElementById('tgLabel').textContent = d.active || tgLink ? 'সক্রিয়' : 'পরে অ্যাডমিন থেকে দিন';
       } catch {}
     }
 
     function openTg() {
-      if (!tgLink) return toast('টেলিগ্রাম লিংক সেট করা নেই');
-      window.open(tgLink, '_blank');
+      if (!tgLink || !/^https?:\/\//i.test(tgLink)) return toast('অ্যাডমিন প্যানেলে টেলিগ্রাম লিংক সেট করুন');
+      window.open(tgLink, '_blank', 'noopener,noreferrer');
     }
 
-    function copyPayId() {
-      navigator.clipboard?.writeText(payId);
-      toast('Binance Pay ID কপি হয়েছে');
+    async function copyText(val, okMsg) {
+      try { await navigator.clipboard.writeText(val); toast(okMsg); } catch { toast('কপি করা যায়নি'); }
     }
-
-    function copyRef() {
-      const inp = document.getElementById('refInput');
-      inp.select();
-      navigator.clipboard?.writeText(inp.value);
-      toast('রেফারেল লিংক কপি হয়েছে');
-    }
+    function copyPayId() { copyText(payId, 'Binance Pay ID কপি হয়েছে'); }
+    function copyRef() { copyText(document.getElementById('refInput').value, 'রেফারেল লিংক কপি হয়েছে'); }
 
     document.getElementById('proofInput').addEventListener('change', e => {
       const file = e.target.files?.[0];
       if (!file) return;
+      if (file.size > 5 * 1024 * 1024) return toast('ফাইল ৫MB-এর কম হতে হবে');
       const reader = new FileReader();
       reader.onload = () => {
         const img = new Image();
         img.onload = () => {
           const canvas = document.createElement('canvas');
-          const scale = Math.min(1, 800 / img.width);
-          canvas.width = img.width * scale;
-          canvas.height = img.height * scale;
+          const scale = Math.min(1, 800 / (img.width || 800));
+          canvas.width = Math.max(1, Math.round(img.width * scale));
+          canvas.height = Math.max(1, Math.round(img.height * scale));
           canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
           proofBase64 = canvas.toDataURL('image/jpeg', 0.72);
           const prev = document.getElementById('proofPreview');
@@ -397,201 +503,252 @@
       reader.readAsDataURL(file);
     });
 
-    async function doAuth(mode) {
-      const r = await fetch(`${API}/api/auth/${mode}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: document.getElementById('authName').value.trim(),
-          email: document.getElementById('authEmail').value.trim(),
-          password: document.getElementById('authPass').value,
-          refCode: document.getElementById('authRef').value.trim(),
-          deviceName: navigator.userAgent.slice(0, 80),
-          timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'
-        })
-      });
-      const d = await r.json();
-      if (!r.ok) return toast(d.error || 'ব্যর্থ হয়েছে');
-      token = d.token;
-      user = d.user;
-      localStorage.setItem('ep_token', token);
-      localStorage.setItem('ep_user', JSON.stringify(user));
-      render();
-      refreshMe();
-      toast(mode === 'register' ? 'অ্যাকাউন্ট তৈরি হয়েছে' : 'লগইন সফল');
+    async function runBusy(btn, fn) {
+      if (busy) return;
+      busy = true;
+      if (btn) btn.disabled = true;
+      try { await fn(); } finally { busy = false; if (btn) btn.disabled = false; }
     }
 
-    async function refreshMe() {
+    async function doAuth(mode, btn) {
+      await runBusy(btn, async () => {
+        const name = document.getElementById('authName').value.trim();
+        const email = document.getElementById('authEmail').value.trim();
+        const password = document.getElementById('authPass').value;
+        const refCode = document.getElementById('authRef').value.trim();
+        const r = await fetch(`${API}/api/auth/${mode}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name, email, password, refCode,
+            deviceName: navigator.userAgent.slice(0, 80),
+            timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'
+          })
+        });
+        const d = await readJson(r);
+        if (!r.ok || !d.token) return toast(d.error || 'লগইন/রেজিস্টার ব্যর্থ');
+        saveSession(d.token, d.user || { email, balance: 0, verified: 0, quiz_count: 0, ref_code: '' });
+        switchTab('home');
+        render();
+        await refreshMe(false);
+        toast(mode === 'register' ? 'অ্যাকাউন্ট তৈরি হয়েছে' : 'লগইন সফল');
+      });
+    }
+
+    async function refreshMe(showToast = false) {
       if (!token) return;
-      const r = await fetch(`${API}/api/me`, { headers: { Authorization: 'Bearer ' + token } });
-      if (r.status === 401 || r.status === 403) return logout();
-      const d = await r.json();
-      if (d.adminBinanceId) payId = d.adminBinanceId;
-      user = d.user;
-      localStorage.setItem('ep_user', JSON.stringify(user));
-      render();
-      document.getElementById('verifyHistory').innerHTML = (d.verifications || []).map(v =>
-        `<div class="item"><b>#${v.id}</b> • ${v.status}<div class="muted">${v.proof_note || ''}</div></div>`
-      ).join('') || '<div class="muted">কোনো রিকোয়েস্ট নেই</div>';
-      document.getElementById('wdHistory').innerHTML = (d.withdrawals || []).map(w =>
-        `<div class="item"><b>$${Number(w.amount).toFixed(2)}</b> (${w.method}) • ${w.status}<div class="muted">${w.destination}</div></div>`
-      ).join('') || '<div class="muted">কোনো উইথড্র নেই</div>';
+      try {
+        const r = await fetch(`${API}/api/me`, { headers: { Authorization: 'Bearer ' + token } });
+        const d = await readJson(r);
+        if (r.status === 401 || r.status === 403) { logout(); return toast(d.error || 'সেশন শেষ'); }
+        if (!r.ok) return;
+        if (d.adminBinanceId) payId = String(d.adminBinanceId);
+        if (d.user) saveSession(token, d.user);
+        render();
+        document.getElementById('verifyHistory').innerHTML = (d.verifications || []).map(v =>
+          `<div class="item"><b>#${esc(v.id)}</b> • ${esc(v.status)}<div class="muted">${esc(v.proof_note || '')}</div></div>`
+        ).join('') || '<div class="muted">কোনো রিকোয়েস্ট নেই</div>';
+        document.getElementById('wdHistory').innerHTML = (d.withdrawals || []).map(w =>
+          `<div class="item"><b>$${Number(w.amount || 0).toFixed(2)}</b> (${esc(w.method)}) • ${esc(w.status)}<div class="muted">${esc(w.destination)}</div></div>`
+        ).join('') || '<div class="muted">কোনো উইথড্র নেই</div>';
+        if (showToast) toast('আপডেট হয়েছে');
+      } catch {}
     }
 
-    async function claimQuiz() {
-      const r = await fetch(`${API}/api/quiz/claim`, { method: 'POST', headers: headers() });
-      const d = await r.json();
-      if (!r.ok) return toast(d.error || 'ত্রুটি');
-      user = d.user;
-      localStorage.setItem('ep_user', JSON.stringify(user));
-      render();
-      toast(`+$${Number(d.reward).toFixed(2)} যুক্ত হয়েছে`);
-    }
+    async function answerQuiz(qid, choice, fallbackReward, btn) {
+      const z = QUIZZES.find(x => x.id === qid);
+      if (!z) return;
+      const done = claimedToday();
+      if (done.includes(qid)) return toast('আজকের কুইজ ইতিমধ্যে ক্লেইম করা হয়েছে');
 
-    async function submitVerify() {
-      const note = document.getElementById('proofNote').value.trim();
-      const r = await fetch(`${API}/api/verify/submit`, {
-        method: 'POST',
-        headers: headers(),
-        body: JSON.stringify({ proofNote: note, proofImage: proofBase64 || null })
+      await runBusy(btn, async () => {
+        if (choice !== z.ans) {
+          done.push(qid);
+          localStorage.setItem('ep_q_' + todayKey(), JSON.stringify(done));
+          renderQuizzes();
+          return toast('ভুল উত্তর');
+        }
+        const r = await fetch(`${API}/api/quiz/claim`, {
+          method: 'POST',
+          headers: authHeaders(),
+          body: JSON.stringify({ quizId: qid, amount: fallbackReward })
+        });
+        const d = await readJson(r);
+        if (!r.ok) return toast(d.error || 'ক্লেইম ব্যর্থ');
+        done.push(qid);
+        localStorage.setItem('ep_q_' + todayKey(), JSON.stringify(done));
+        if (d.user) saveSession(token, d.user);
+        render();
+        renderQuizzes();
+        toast(`সঠিক উত্তর! +$${Number(d.reward || fallbackReward).toFixed(2)}`);
       });
-      const d = await r.json();
-      if (!r.ok) return toast(d.error || 'ত্রুটি');
-      proofBase64 = '';
-      document.getElementById('proofPreview').classList.add('hidden');
-      document.getElementById('proofNote').value = '';
-      refreshMe();
-      toast('ভেরিফিকেশন পেন্ডিং হয়েছে');
     }
 
-    async function requestWithdraw() {
-      const r = await fetch(`${API}/api/withdraw`, {
-        method: 'POST',
-        headers: headers(),
-        body: JSON.stringify({
-          method: document.getElementById('wdMethod').value,
-          currency: document.getElementById('wdCurrency').value.trim() || 'USD',
-          destination: document.getElementById('wdDest').value.trim(),
-          amount: Number(document.getElementById('wdAmount').value)
-        })
+    async function submitVerify(btn) {
+      await runBusy(btn, async () => {
+        const note = document.getElementById('proofNote').value.trim();
+        const r = await fetch(`${API}/api/verify/submit`, {
+          method: 'POST',
+          headers: authHeaders(),
+          body: JSON.stringify({ proofNote: note, proofImage: proofBase64 || null })
+        });
+        const d = await readJson(r);
+        if (!r.ok) return toast(d.error || 'ভেরিফিকেশন ব্যর্থ');
+        proofBase64 = '';
+        document.getElementById('proofInput').value = '';
+        document.getElementById('proofPreview').classList.add('hidden');
+        document.getElementById('proofNote').value = '';
+        await refreshMe(false);
+        toast('ভেরিফিকেশন পেন্ডিং হয়েছে');
       });
-      const d = await r.json();
-      if (!r.ok) return toast(d.error || 'উইথড্র ব্যর্থ');
-      refreshMe();
-      toast('উইথড্র পেন্ডিং হয়েছে');
     }
 
-    async function adminLogin() {
-      const pass = document.getElementById('adminPassInput').value;
-      const r = await fetch(`${API}/api/admin/overview`, { headers: { 'x-admin-pass': pass } });
-      if (!r.ok) return toast('ভুল পাসওয়ার্ড');
-      adminPass = pass;
-      localStorage.setItem('ep_admin', adminPass);
-      document.getElementById('adminLogin').classList.add('hidden');
-      document.getElementById('adminPanel').classList.remove('hidden');
-      renderAdmin(await r.json());
+    async function requestWithdraw(btn) {
+      await runBusy(btn, async () => {
+        const amount = Number(document.getElementById('wdAmount').value);
+        const destination = document.getElementById('wdDest').value.trim();
+        if (!destination || !Number.isFinite(amount) || amount < 20) return toast('সর্বনিম্ন $20 ও সঠিক তথ্য দিন');
+        const r = await fetch(`${API}/api/withdraw`, {
+          method: 'POST',
+          headers: authHeaders(),
+          body: JSON.stringify({
+            method: document.getElementById('wdMethod').value,
+            currency: document.getElementById('wdCurrency').value.trim() || 'USD',
+            destination,
+            amount
+          })
+        });
+        const d = await readJson(r);
+        if (!r.ok) return toast(d.error || 'উইথড্র ব্যর্থ');
+        document.getElementById('wdAmount').value = '';
+        await refreshMe(false);
+        toast('উইথড্র পেন্ডিং হয়েছে');
+      });
     }
 
-    async function loadAdmin() {
-      const r = await fetch(`${API}/api/admin/overview`, { headers: { 'x-admin-pass': adminPass } });
-      if (!r.ok) return;
-      document.getElementById('adminLogin').classList.add('hidden');
-      document.getElementById('adminPanel').classList.remove('hidden');
-      renderAdmin(await r.json());
+    async function adminLogin(btn) {
+      await runBusy(btn, async () => {
+        const pass = document.getElementById('adminPassInput').value;
+        const r = await fetch(`${API}/api/admin/overview`, { headers: { 'x-admin-pass': pass } });
+        const d = await readJson(r);
+        if (!r.ok) return toast(d.error || 'ভুল পাসওয়ার্ড');
+        adminPass = pass;
+        localStorage.setItem('ep_admin', adminPass);
+        document.getElementById('adminLogin').classList.add('hidden');
+        document.getElementById('adminPanel').classList.remove('hidden');
+        renderAdmin(d);
+      });
+    }
+
+    async function loadAdmin(showToast = false) {
+      if (!adminPass) return;
+      try {
+        const r = await fetch(`${API}/api/admin/overview`, { headers: { 'x-admin-pass': adminPass } });
+        const d = await readJson(r);
+        if (!r.ok) return;
+        document.getElementById('adminLogin').classList.add('hidden');
+        document.getElementById('adminPanel').classList.remove('hidden');
+        renderAdmin(d);
+        if (showToast) toast('DB Sync হয়েছে');
+      } catch {}
     }
 
     function renderAdmin(d) {
+      adminCache = d;
       document.getElementById('tgInput').value = d.telegramLink || '';
-      document.getElementById('adminUsers').innerHTML = '<h4>Users</h4>' + (d.users || []).map(u => `
-        <div class="item">
-          <b>${u.email}</b> (ID #${u.id})
-          <div class="muted">$${Number(u.balance).toFixed(2)} • ${u.blocked ? 'Blocked' : 'Active'} • ${u.verified ? 'Verified' : 'Unverified'}</div>
-          <div class="row" style="margin-top:8px">
-            <button class="red mini" onclick="modUser(${u.id}, { blocked: ${u.blocked ? 0 : 1} })">${u.blocked ? 'Unblock' : 'Block'}</button>
-            <button class="mini" onclick="modUser(${u.id}, { balance: ${Number(u.balance) + 1} })">+$1</button>
-            <button class="green mini" onclick="modUser(${u.id}, { verified: 1 })">Verify</button>
-          </div>
-        </div>
-      `).join('');
+      document.getElementById('payInput').value = d.adminBinanceId || payId;
+      const users = d.users || [];
+      const pendingWd = (d.withdrawals || []).filter(w => w.status === 'pending').length;
+      document.getElementById('adminStats').innerHTML = `
+        <div class="stat"><small>Users</small><strong>${users.length}</strong></div>
+        <div class="stat"><small>Pending WD</small><strong>${pendingWd}</strong></div>
+        <div class="stat"><small>Verifies</small><strong>${(d.verifications || []).length}</strong></div>
+      `;
+      filterAdminUsers();
 
-      document.getElementById('adminVerifies').innerHTML = '<h4>Verifications</h4>' + (d.verifications || []).map(v => `
-        <div class="item">
-          <b>${v.email}</b> • ${v.status}
-          <div class="muted">${v.proof_note || ''}</div>
-          ${v.proof_image ? `<img src="${v.proof_image}" style="max-width:100%;max-height:180px;border-radius:10px;margin-top:8px" />` : ''}
+      document.getElementById('adminVerifies').innerHTML = '<h4>Verifications</h4>' + (d.verifications || []).map(v => {
+        const imgHtml = v.proof_image && /^data:image\/(png|jpeg|jpg|webp);base64,/i.test(v.proof_image)
+          ? `<img src="${v.proof_image}" style="max-width:100%;max-height:180px;border-radius:10px;margin-top:8px" alt="Proof" />` : '';
+        return `<div class="item"><b>${esc(v.email)}</b> • ${esc(v.status)}<div class="muted">${esc(v.proof_note || '')}</div>${imgHtml}
           <div class="row" style="margin-top:8px">
-            <button class="green mini" onclick="decideVer(${v.id}, true)">Approve</button>
-            <button class="red mini" onclick="decideVer(${v.id}, false)">Reject</button>
-          </div>
-        </div>
-      `).join('');
+            <button class="green mini" onclick="decideVer(${Number(v.id)}, true)">Approve</button>
+            <button class="red mini" onclick="decideVer(${Number(v.id)}, false)">Reject</button>
+          </div></div>`;
+      }).join('');
 
       document.getElementById('adminWithdraws').innerHTML = '<h4>Withdrawals</h4>' + (d.withdrawals || []).map(w => `
-        <div class="item">
-          <b>${w.email}</b> • $${Number(w.amount).toFixed(2)} • ${w.status}
-          <div class="muted">${w.method} — ${w.destination}</div>
+        <div class="item"><b>${esc(w.email)}</b> • $${Number(w.amount || 0).toFixed(2)} • ${esc(w.status)}
+          <div class="muted">${esc(w.method)} — ${esc(w.destination)}</div>
           <div class="row" style="margin-top:8px">
-            <button class="green mini" onclick="decideWd(${w.id}, 'paid', false)">Paid</button>
-            <button class="red mini" onclick="decideWd(${w.id}, 'rejected', true)">Reject & Refund</button>
-          </div>
-        </div>
-      `).join('');
+            <button class="green mini" onclick="decideWd(${Number(w.id)}, 'paid', false)">Paid</button>
+            <button class="red mini" onclick="decideWd(${Number(w.id)}, 'rejected', true)">Reject & Refund</button>
+          </div></div>`).join('');
+    }
+
+    function filterAdminUsers() {
+      if (!adminCache) return;
+      const q = (document.getElementById('adminSearch').value || '').toLowerCase();
+      const users = (adminCache.users || []).filter(u =>
+        String(u.email || '').toLowerCase().includes(q) || String(u.ip_address || '').toLowerCase().includes(q)
+      );
+      document.getElementById('adminUsers').innerHTML = '<h4>Users</h4>' + users.map(u => {
+        const nextBal = (Number(u.balance || 0) + 1).toFixed(2);
+        return `<div class="item">
+          <b>${esc(u.email)}</b> (ID #${esc(u.id)})
+          <div class="muted">$${Number(u.balance || 0).toFixed(2)} • IP: ${esc(u.ip_address || '-')} • Device: ${esc(u.device_name || '-')}</div>
+          <div class="muted">${u.blocked ? 'Blocked' : 'Active'} • ${u.verified ? 'Verified' : 'Unverified'}</div>
+          <div class="row" style="margin-top:8px">
+            <button class="red mini" onclick="modUser(${Number(u.id)}, { blocked: ${u.blocked ? 0 : 1} })">${u.blocked ? 'Unblock' : 'Block'}</button>
+            <button class="mini" onclick="modUser(${Number(u.id)}, { balance: ${nextBal} })">+$1</button>
+            <button class="green mini" onclick="modUser(${Number(u.id)}, { verified: 1 })">Verify</button>
+          </div></div>`;
+      }).join('');
     }
 
     async function modUser(id, body) {
-      await fetch(`${API}/api/admin/users/${id}/moderate`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'x-admin-pass': adminPass },
-        body: JSON.stringify(body)
+      const r = await fetch(`${API}/api/admin/users/${id}/moderate`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json', 'x-admin-pass': adminPass }, body: JSON.stringify(body)
       });
-      loadAdmin();
-      refreshMe();
-      toast('আপডেট হয়েছে');
+      if (!r.ok) return toast('আপডেট ব্যর্থ');
+      await loadAdmin(false); await refreshMe(false); toast('আপডেট হয়েছে');
     }
 
     async function decideVer(id, approve) {
-      await fetch(`${API}/api/admin/verifications/${id}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'x-admin-pass': adminPass },
-        body: JSON.stringify({ approve })
+      const r = await fetch(`${API}/api/admin/verifications/${id}`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json', 'x-admin-pass': adminPass }, body: JSON.stringify({ approve })
       });
-      loadAdmin();
-      toast(approve ? 'Approved' : 'Rejected');
+      if (!r.ok) return toast('ব্যর্থ');
+      await loadAdmin(false); toast(approve ? 'Approved' : 'Rejected');
     }
 
     async function decideWd(id, status, refund) {
-      await fetch(`${API}/api/admin/withdrawals/${id}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'x-admin-pass': adminPass },
-        body: JSON.stringify({ status, refund })
+      const r = await fetch(`${API}/api/admin/withdrawals/${id}`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json', 'x-admin-pass': adminPass }, body: JSON.stringify({ status, refund })
       });
-      loadAdmin();
-      refreshMe();
-      toast('Updated');
+      if (!r.ok) return toast('ব্যর্থ');
+      await loadAdmin(false); await refreshMe(false); toast('Updated');
     }
 
-    async function saveTg() {
-      await fetch(`${API}/api/admin/telegram`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'x-admin-pass': adminPass },
-        body: JSON.stringify({ link: document.getElementById('tgInput').value.trim() })
+    async function saveSettings(btn) {
+      await runBusy(btn, async () => {
+        const link = document.getElementById('tgInput').value.trim();
+        const nextPay = document.getElementById('payInput').value.trim() || '1000095239';
+        const r = await fetch(`${API}/api/admin/telegram`, {
+          method: 'POST', headers: { 'Content-Type': 'application/json', 'x-admin-pass': adminPass }, body: JSON.stringify({ link })
+        });
+        if (!r.ok) return toast('সেভ ব্যর্থ');
+        payId = nextPay;
+        render(); await loadTg(); toast('সেটিংস সেভ হয়েছে');
       });
-      loadTg();
-      toast('Telegram লিংক সেভ হয়েছে');
     }
 
-    function logout() {
-      localStorage.removeItem('ep_token');
-      localStorage.removeItem('ep_user');
-      token = '';
-      user = null;
-      render();
-    }
+    function logout() { saveSession('', null); switchTab('home'); render(); }
 
+    applyLang();
     checkHealth();
     loadTg();
     render();
-    if (token) refreshMe();
+    if (token) refreshMe(false);
   </script>
 </body>
 </html>
