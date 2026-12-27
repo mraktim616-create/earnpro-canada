@@ -6,26 +6,15 @@
   <title>EarnPro Canada</title>
   <style>
     :root {
-      --bg: #060c13;
-      --card: #0e1824;
-      --card-2: #142233;
-      --line: #21354d;
-      --text: #eef5fc;
-      --muted: #93a7bd;
-      --green: #10b981;
-      --green-dark: #064e3b;
-      --red: #ef4444;
-      --amber: #f59e0b;
-      --accent: #3b82f6;
+      --bg: #060c13; --card: #0e1824; --card-2: #142233; --line: #21354d;
+      --text: #eef5fc; --muted: #93a7bd; --green: #10b981; --green-dark: #064e3b;
+      --red: #ef4444; --amber: #f59e0b; --accent: #3b82f6;
     }
     * { box-sizing: border-box; }
     body {
-      margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       background: radial-gradient(circle at top, #0d2326 0%, var(--bg) 55%);
-      color: var(--text);
-      padding-bottom: 88px;
-      min-height: 100vh;
+      color: var(--text); padding-bottom: 88px; min-height: 100vh;
     }
     .wrap { max-width: 560px; margin: 0 auto; padding: 14px; }
     .topbar {
@@ -38,13 +27,11 @@
     .logo {
       width: 38px; height: 38px; border-radius: 12px;
       background: linear-gradient(135deg, #d93829, #991b1b);
-      border: 1px solid rgba(255,255,255,.22);
-      display: grid; place-items: center; font-weight: 800; font-size: 18px;
+      border: 1px solid rgba(255,255,255,.22); display: grid; place-items: center; font-weight: 800; font-size: 18px;
     }
     .top-right { display: flex; align-items: center; gap: 8px; }
     .pill {
-      background: rgba(16,185,129,.14); color: #34d399;
-      border: 1px solid rgba(16,185,129,.35);
+      background: rgba(16,185,129,.14); color: #34d399; border: 1px solid rgba(16,185,129,.35);
       padding: 6px 12px; border-radius: 999px; font-weight: 700; font-size: 13px; white-space: nowrap;
     }
     .hero {
@@ -73,31 +60,13 @@
     .stat strong { display: block; margin-top: 4px; font-size: 14px; }
     .bar { height: 10px; background: rgba(255,255,255,.1); border-radius: 999px; overflow: hidden; margin-top: 12px; }
     .bar > i { display: block; height: 100%; background: linear-gradient(90deg, #10b981, #34d399); transition: width .3s ease; }
-    .card {
-      background: var(--card); border: 1px solid var(--line);
-      border-radius: 18px; padding: 14px; margin-bottom: 12px;
-    }
-    .notice {
-      background: rgba(59,130,246,.08); border: 1px solid rgba(59,130,246,.28);
-      border-radius: 14px; padding: 12px; margin-bottom: 12px;
-    }
-    .audit-box {
-      background: rgba(16,185,129,.08); border: 1px solid rgba(16,185,129,.32);
-      border-radius: 14px; padding: 10px 12px; margin-bottom: 12px; font-size: 12px;
-    }
-    .v-box {
-      background: var(--card-2); border: 1px solid var(--line);
-      border-radius: 14px; padding: 12px; margin-top: 10px;
-    }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px; margin-bottom: 12px; }
+    .notice { background: rgba(59,130,246,.08); border: 1px solid rgba(59,130,246,.28); border-radius: 14px; padding: 12px; margin-bottom: 12px; }
+    .audit-box { background: rgba(16,185,129,.08); border: 1px solid rgba(16,185,129,.32); border-radius: 14px; padding: 10px 12px; margin-bottom: 12px; font-size: 12px; }
+    .v-box { background: var(--card-2); border: 1px solid var(--line); border-radius: 14px; padding: 12px; margin-top: 10px; }
     .pay-row { display: flex; gap: 8px; align-items: center; margin-top: 8px; }
-    .pay-id {
-      flex: 1; background: var(--bg); border: 1px solid var(--line);
-      border-radius: 10px; padding: 10px 12px; font-weight: 800; color: #34d399; letter-spacing: 1px;
-    }
-    .drop {
-      display: block; border: 1px dashed #3b5370; background: var(--card-2);
-      border-radius: 14px; padding: 16px; text-align: center; cursor: pointer; margin-top: 10px;
-    }
+    .pay-id { flex: 1; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-weight: 800; color: #34d399; letter-spacing: 1px; }
+    .drop { display: block; border: 1px dashed #3b5370; background: var(--card-2); border-radius: 14px; padding: 16px; text-align: center; cursor: pointer; margin-top: 10px; }
     .drop img { max-width: 100%; max-height: 180px; border-radius: 10px; margin-top: 8px; display: block; margin-inline: auto; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
     .item { background: var(--card-2); border: 1px solid var(--line); border-radius: 14px; padding: 12px; margin-bottom: 10px; overflow-wrap: anywhere; }
@@ -201,30 +170,30 @@
         <div class="ref-banner">
           <div class="row" style="justify-content:space-between;align-items:center">
             <div>
-              <div class="muted" id="lblRefSub">Featured • Referral Program</div>
+              <div class="muted">Featured • Referral Program</div>
               <div class="ref-price">$1.00 / Referral</div>
             </div>
-            <button class="green mini" id="btnRefGo" onclick="switchTab('ref')">Get Link</button>
+            <button class="green mini" onclick="switchTab('ref')">Get Link</button>
           </div>
         </div>
 
         <div class="grid-2">
           <div class="card" style="margin:0">
-            <div style="font-weight:700" id="lblQuizCard">Daily Quiz</div>
-            <div class="muted" style="margin:6px 0 10px" id="lblQuizSub">Fixed daily reward</div>
-            <button id="btnQuizGo" onclick="switchTab('quiz')">Open Quiz</button>
+            <div style="font-weight:700">Daily Quiz</div>
+            <div class="muted" style="margin:6px 0 10px">Fixed daily reward</div>
+            <button onclick="switchTab('quiz')">Open Quiz</button>
           </div>
           <div class="card" style="margin:0">
             <div style="font-weight:700" id="lblTg">Telegram Community</div>
             <div class="muted" style="margin:6px 0 10px" id="tgLabel">Pending</div>
-            <button class="green" id="btnTgGo" onclick="openTg()">Join</button>
+            <button class="green" onclick="openTg()">Join</button>
           </div>
         </div>
 
         <div id="homeReadyBanner" class="card hidden" style="margin-top:12px;border-color:rgba(16,185,129,.45)">
-          <b id="lblReadyTitle">$20.00 Threshold Reached</b>
-          <div class="muted" style="margin:6px 0 10px" id="lblReadySub">Complete verification & payout inside the Withdraw tab.</div>
-          <button class="green" id="btnReadyGo" onclick="switchTab('withdraw')">Go to Withdraw</button>
+          <b>$20.00 Threshold Reached</b>
+          <div class="muted" style="margin:6px 0 10px">Complete verification & payout inside the Withdraw tab.</div>
+          <button class="green" onclick="switchTab('withdraw')">Go to Withdraw</button>
         </div>
       </section>
 
@@ -241,7 +210,7 @@
             <h3 id="quizTitle" style="margin:0">Daily Quiz</h3>
             <span class="pill" id="quizPoolPill">$0.00 / $1.00</span>
           </div>
-          <div class="muted" id="quizSub" style="margin:8px 0 12px">Select any option to claim the fixed daily reward (once per day).</div>
+          <div class="muted" style="margin:8px 0 12px">Select any option to claim the fixed daily reward (once per day).</div>
           <div id="quizList"></div>
         </div>
       </section>
@@ -250,12 +219,12 @@
         <div class="ref-banner">
           <div class="muted">Referral Earnings</div>
           <div class="ref-price">$1.00 per Referral</div>
-          <div class="muted" id="refDesc" style="margin-top:4px">Share your invite link—referrals are the primary earning stream.</div>
+          <div class="muted" style="margin-top:4px">Share your invite link—referrals are the primary earning stream.</div>
         </div>
         <div class="card">
-          <h3 id="lblRefLink" style="margin-top:0">Your Referral Link</h3>
+          <h3 style="margin-top:0">Your Referral Link</h3>
           <input id="refInput" readonly />
-          <button class="green" id="btnCopyRef" onclick="copyRef()">Copy Link</button>
+          <button class="green" onclick="copyRef()">Copy Link</button>
         </div>
       </section>
 
@@ -263,7 +232,7 @@
         <div class="card">
           <h3 id="lblWdTitle" style="margin-top:0">Withdrawal Request</h3>
           <div id="wdLockedBox" class="notice">
-            <b id="lblWdLocked">Withdrawal Locked</b>
+            <b>Withdrawal Locked</b>
             <div class="muted" id="wdLockedText" style="margin-top:4px"></div>
           </div>
 
@@ -289,7 +258,7 @@
           </div>
 
           <div id="wdForm" class="hidden">
-            <label class="muted" id="lblWdMethod">Payout Method</label>
+            <label class="muted">Payout Method</label>
             <select id="wdMethod" onchange="updateDestPlaceholder()">
               <option value="Binance Pay">Binance Pay (UID)</option>
               <option value="USDT (TRC20)">USDT (TRC20)</option>
@@ -320,27 +289,18 @@
             </div>
             <div id="adminAuditLog" class="audit-box hidden"></div>
             <div id="adminStats" class="stats" style="margin-bottom:12px"></div>
-
             <div class="subtabs" id="adminSubtabs">
               <button class="active" data-sub="users" onclick="switchAdminSub('users')">Users</button>
               <button data-sub="verifies" onclick="switchAdminSub('verifies')">Verifications</button>
               <button data-sub="withdraws" onclick="switchAdminSub('withdraws')">Withdrawals</button>
               <button data-sub="settings" onclick="switchAdminSub('settings')">Settings</button>
             </div>
-
             <div id="admin-sub-users">
               <input id="adminSearch" placeholder="Search email, IP, device, ref_code" oninput="filterAdminUsers()" />
               <div id="adminUsers"></div>
             </div>
-
-            <div id="admin-sub-verifies" class="hidden">
-              <div id="adminVerifies"></div>
-            </div>
-
-            <div id="admin-sub-withdraws" class="hidden">
-              <div id="adminWithdraws"></div>
-            </div>
-
+            <div id="admin-sub-verifies" class="hidden"><div id="adminVerifies"></div></div>
+            <div id="admin-sub-withdraws" class="hidden"><div id="adminWithdraws"></div></div>
             <div id="admin-sub-settings" class="hidden">
               <div class="card" style="margin:0">
                 <label class="muted">Telegram Channel Link</label>
@@ -377,600 +337,110 @@
 
   <script>
     const API = '';
-    let DAILY_QUIZ_CAP = 1.00;
-    let FIXED_QUIZ_REWARD = 0.25;
-
+    let DAILY_QUIZ_CAP = 1.00, FIXED_QUIZ_REWARD = 0.25;
     const I18N = {
-      en: {
-        authTitle: 'Sign In / Create Account',
-        authRefBanner: '<b>Referral Program:</b> Earn <b>$1.00 USD</b> per verified referral.',
-        namePh: 'Full Name (for registration)', emailPh: 'Email Address', passPh: 'Password (min. 6 characters)', refPh: 'Referral Code (optional)',
-        login: 'Sign In', reg: 'Register', bal: 'Total Balance (CAD/USD)', quiz: 'Today Quiz', ref: 'Ref Code', refs: 'Referrals',
-        tg: 'Telegram Community', tgPending: 'Pending', tgActive: 'Active', quizTitle: 'Daily Quiz',
-        nav: ['Home', 'Tasks', 'Quiz', 'Refer', 'Withdraw', 'Admin'],
-        wdTitle: 'Withdrawal Request', wdBtn: 'Submit Withdrawal', wdHist: 'Withdrawal History', verHist: 'Verification History'
-      },
-      bn: {
-        authTitle: 'লগইন / অ্যাকাউন্ট তৈরি',
-        authRefBanner: '<b>রেফার প্রোগ্রাম:</b> প্রতিটি সফল রেফারে <b>$1.00 USD</b> বোনাস।',
-        namePh: 'পূর্ণ নাম', emailPh: 'ইমেইল অ্যাড্রেস', passPh: 'পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)', refPh: 'রেফারেল কোড (ঐচ্ছিক)',
-        login: 'লগইন', reg: 'রেজিস্টার', bal: 'মোট ব্যালেন্স', quiz: 'আজকের কুইজ', ref: 'রেফার কোড', refs: 'মোট রেফার',
-        tg: 'টেলিগ্রাম কমিউনিটি', tgPending: 'অপেক্ষমাণ', tgActive: 'সক্রিয়', quizTitle: 'ডেইলি কুইজ',
-        nav: ['হোম', 'টাস্ক', 'কুইজ', 'রেফার', 'উইথড্র', 'অ্যাডমিন'],
-        wdTitle: 'উইথড্র রিকোয়েস্ট', wdBtn: 'উইথড্র পাঠান', wdHist: 'উইথড্র হিস্ট্রি', verHist: 'ভেরিফিকেশন হিস্ট্রি'
-      },
-      hi: {
-        authTitle: 'Sign In / Register', authRefBanner: '<b>Referral Program:</b> $1.00 per referral.',
-        namePh: 'Full Name', emailPh: 'Email Address', passPh: 'Password (min. 6)', refPh: 'Referral Code',
-        login: 'Sign In', reg: 'Register', bal: 'Total Balance', quiz: 'Today Quiz', ref: 'Ref Code', refs: 'Referrals',
-        tg: 'Telegram Community', tgPending: 'Pending', tgActive: 'Active', quizTitle: 'Daily Quiz',
-        nav: ['Home', 'Tasks', 'Quiz', 'Refer', 'Withdraw', 'Admin'],
-        wdTitle: 'Withdrawal Request', wdBtn: 'Submit Withdrawal', wdHist: 'Withdrawal History', verHist: 'Verification History'
-      },
-      ar: {
-        authTitle: 'تسجيل الدخول / إنشاء حساب', authRefBanner: '<b>Referral Program:</b> $1.00 per referral.',
-        namePh: 'الاسم الكامل', emailPh: 'البريد الإلكتروني', passPh: 'كلمة المرور', refPh: 'رمز الإحالة',
-        login: 'دخول', reg: 'تسجيل', bal: 'الرصيد الكلي', quiz: 'اختبار اليوم', ref: 'رمز الإحالة', refs: 'الإحالات',
-        tg: 'مجتمع تيليجرام', tgPending: 'قيد الانتظار', tgActive: 'نشط', quizTitle: 'الاختبار اليومي',
-        nav: ['الرئيسية', 'المهام', 'اختبار', 'إحالة', 'سحب', 'إدارة'],
-        wdTitle: 'طلب سحب', wdBtn: 'إرسال السحب', wdHist: 'سجل السحب', verHist: 'سجل التحقق'
-      },
-      fr: {
-        authTitle: 'Connexion / Inscription', authRefBanner: '<b>Programme de parrainage :</b> 1,00 $ par filleul.',
-        namePh: 'Nom complet', emailPh: 'Adresse e-mail', passPh: 'Mot de passe (6+)', refPh: 'Code parrainage',
-        login: 'Connexion', reg: 'Inscription', bal: 'Solde total', quiz: 'Quiz du jour', ref: 'Code réf.', refs: 'Parrainages',
-        tg: 'Communauté Telegram', tgPending: 'En attente', tgActive: 'Actif', quizTitle: 'Quiz quotidien',
-        nav: ['Accueil', 'Tâches', 'Quiz', 'Parrain.', 'Retrait', 'Admin'],
-        wdTitle: 'Demande de retrait', wdBtn: 'Envoyer le retrait', wdHist: 'Historique des retraits', verHist: 'Historique vérif.'
-      },
-      es: {
-        authTitle: 'Iniciar sesión / Registro', authRefBanner: '<b>Programa de referidos:</b> $1.00 por referido.',
-        namePh: 'Nombre completo', emailPh: 'Correo electrónico', passPh: 'Contraseña (6+)', refPh: 'Código referido',
-        login: 'Entrar', reg: 'Registrarse', bal: 'Saldo total', quiz: 'Quiz de hoy', ref: 'Cód. ref.', refs: 'Referidos',
-        tg: 'Comunidad Telegram', tgPending: 'Pendiente', tgActive: 'Activo', quizTitle: 'Quiz diario',
-        nav: ['Inicio', 'Tareas', 'Quiz', 'Referir', 'Retirar', 'Admin'],
-        wdTitle: 'Solicitud de retiro', wdBtn: 'Enviar retiro', wdHist: 'Historial de retiros', verHist: 'Historial verif.'
-      }
+      en: { authTitle: 'Sign In / Create Account', login: 'Sign In', reg: 'Register', bal: 'Total Balance (CAD/USD)', quiz: 'Today Quiz', ref: 'Ref Code', refs: 'Referrals', tg: 'Telegram Community', tgPending: 'Pending', tgActive: 'Active', quizTitle: 'Daily Quiz', nav: ['Home','Tasks','Quiz','Refer','Withdraw','Admin'], wdTitle: 'Withdrawal Request', wdBtn: 'Submit Withdrawal', wdHist: 'Withdrawal History', verHist: 'Verification History' },
+      bn: { authTitle: 'লগইন / অ্যাকাউন্ট তৈরি', login: 'লগইন', reg: 'রেজিস্টার', bal: 'মোট ব্যালেন্স', quiz: 'আজকের কুইজ', ref: 'রেফার কোড', refs: 'মোট রেফার', tg: 'টেলিগ্রাম কমিউনিটি', tgPending: 'অপেক্ষমাণ', tgActive: 'সক্রিয়', quizTitle: 'ডেইলি কুইজ', nav: ['হোম','টাস্ক','কুইজ','রেফার','উইথড্র','অ্যাডমিন'], wdTitle: 'উইথড্র রিকোয়েস্ট', wdBtn: 'উইথড্র পাঠান', wdHist: 'উইথড্র হিস্ট্রি', verHist: 'ভেরিফিকেশন হিস্ট্রি' },
+      hi: { authTitle: 'Sign In / Register', login: 'Sign In', reg: 'Register', bal: 'Total Balance', quiz: 'Today Quiz', ref: 'Ref Code', refs: 'Referrals', tg: 'Telegram Community', tgPending: 'Pending', tgActive: 'Active', quizTitle: 'Daily Quiz', nav: ['Home','Tasks','Quiz','Refer','Withdraw','Admin'], wdTitle: 'Withdrawal Request', wdBtn: 'Submit Withdrawal', wdHist: 'Withdrawal History', verHist: 'Verification History' },
+      ar: { authTitle: 'تسجيل الدخول / إنشاء حساب', login: 'دخول', reg: 'تسجيل', bal: 'الرصيد الكلي', quiz: 'اختبار اليوم', ref: 'رمز الإحالة', refs: 'الإحالات', tg: 'مجتمع تيليجرام', tgPending: 'قيد الانتظار', tgActive: 'نشط', quizTitle: 'الاختبار اليومي', nav: ['الرئيسية','المهام','اختبار','إحالة','سحب','إدارة'], wdTitle: 'طلب سحب', wdBtn: 'إرسال السحب', wdHist: 'سجل السحب', verHist: 'سجل التحقق' },
+      fr: { authTitle: 'Connexion / Inscription', login: 'Connexion', reg: 'Inscription', bal: 'Solde total', quiz: 'Quiz du jour', ref: 'Code réf.', refs: 'Parrainages', tg: 'Communauté Telegram', tgPending: 'En attente', tgActive: 'Actif', quizTitle: 'Quiz quotidien', nav: ['Accueil','Tâches','Quiz','Parrain.','Retrait','Admin'], wdTitle: 'Demande de retrait', wdBtn: 'Envoyer le retrait', wdHist: 'Historique des retraits', verHist: 'Historique vérif.' },
+      es: { authTitle: 'Iniciar sesión / Registro', login: 'Entrar', reg: 'Registrarse', bal: 'Saldo total', quiz: 'Quiz de hoy', ref: 'Cód. ref.', refs: 'Referidos', tg: 'Comunidad Telegram', tgPending: 'Pendiente', tgActive: 'Activo', quizTitle: 'Quiz diario', nav: ['Inicio','Tareas','Quiz','Referir','Retirar','Admin'], wdTitle: 'Solicitud de retiro', wdBtn: 'Enviar retiro', wdHist: 'Historial de retiros', verHist: 'Historial verif.' }
     };
-
     const QUIZZES = [
       { id: 'q1', q: 'What is the capital city of Canada?', opts: ['Toronto', 'Ottawa', 'Vancouver'] },
       { id: 'q2', q: 'Which reward program pays $1.00 per referral?', opts: ['EarnPro Canada', 'Option B', 'Option C'] },
       { id: 'q3', q: 'What is the minimum withdrawal threshold?', opts: ['$10.00', '$20.00', '$50.00'] },
       { id: 'q4', q: 'Claim today’s bonus pick', opts: ['Pick A', 'Pick B', 'Pick C'] }
     ];
-
     const safeParse = (raw, fb) => { try { return raw ? JSON.parse(raw) : fb; } catch { return fb; } };
     const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
-
-    let lang = localStorage.getItem('ep_lang') || 'en';
-    let token = localStorage.getItem('ep_token') || '';
-    let user = safeParse(localStorage.getItem('ep_user'), null);
-    let adminPass = sessionStorage.getItem('ep_admin_sess') || '';
-    let payId = '1000095239';
-    let tgLink = '';
-    let proofBase64 = '';
-    let busy = false;
-    let adminCache = null;
-    let serverClaimedToday = [];
-    let auditLogs = [];
-
+    let lang = localStorage.getItem('ep_lang') || 'en', token = localStorage.getItem('ep_token') || '', user = safeParse(localStorage.getItem('ep_user'), null);
+    let adminPass = sessionStorage.getItem('ep_admin_sess') || '', payId = '1000095239', tgLink = '', proofBase64 = '', busy = false, adminCache = null, serverClaimedToday = [], auditLogs = [];
     const todayKey = () => new Date().toISOString().slice(0, 10);
     const getQuizState = () => safeParse(localStorage.getItem('ep_qstate_' + todayKey()), { claimedIds: [], earned: 0 });
     const setQuizState = st => localStorage.setItem('ep_qstate_' + todayKey(), JSON.stringify(st));
-
     const refParam = new URLSearchParams(location.search).get('ref');
     if (refParam && !/^https?:\/\//i.test(refParam)) document.getElementById('authRef').value = refParam;
-
     let toastTimer = null;
-    function toast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = String(msg || '');
-      el.style.display = 'block';
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => { el.style.display = 'none'; }, 2600);
-    }
-
-    function pushAudit(text) {
-      const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-      auditLogs.unshift(`[${time}] ${text}`);
-      auditLogs = auditLogs.slice(0, 5);
-      const box = document.getElementById('adminAuditLog');
-      box.classList.remove('hidden');
-      box.innerHTML = '<b>Last Actions:</b><br>' + auditLogs.map(x => esc(x)).join('<br>');
-    }
-
-    function updateDestPlaceholder() {
-      const method = document.getElementById('wdMethod').value;
-      const inp = document.getElementById('wdDest');
-      if (method === 'Binance Pay') {
-        inp.placeholder = 'Enter your Binance UID (e.g. 123456789)';
-        inp.inputMode = 'numeric';
-      } else {
-        inp.placeholder = 'Enter USDT (TRC20) wallet address';
-        inp.inputMode = 'text';
-      }
-    }
-
-    function applyLang() {
-      const d = I18N[lang] || I18N.en;
-      document.documentElement.lang = lang;
-      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-      document.getElementById('langSelect').value = lang;
-      document.getElementById('authTitle').textContent = d.authTitle;
-      document.getElementById('authRefBanner').innerHTML = d.authRefBanner;
-      document.getElementById('authName').placeholder = d.namePh;
-      document.getElementById('authEmail').placeholder = d.emailPh;
-      document.getElementById('authPass').placeholder = d.passPh;
-      document.getElementById('authRef').placeholder = d.refPh;
-      document.getElementById('btnLogin').textContent = d.login;
-      document.getElementById('btnReg').textContent = d.reg;
-      document.getElementById('lblBal').textContent = d.bal;
-      document.getElementById('lblQuiz').textContent = d.quiz;
-      document.getElementById('lblRef').textContent = d.ref;
-      document.getElementById('lblRefs').textContent = d.refs;
-      document.getElementById('lblTg').textContent = d.tg;
-      document.getElementById('quizTitle').textContent = d.quizTitle;
-      document.getElementById('lblWdTitle').textContent = d.wdTitle;
-      document.getElementById('btnWithdraw').textContent = d.wdBtn;
-      document.getElementById('lblWdHist').textContent = d.wdHist;
-      document.getElementById('lblVerHist').textContent = d.verHist;
-      document.querySelectorAll('#bottomNav button').forEach((b, i) => { if (d.nav[i]) b.textContent = d.nav[i]; });
-      render();
-    }
-
-    document.getElementById('langSelect').addEventListener('change', e => {
-      lang = e.target.value;
-      localStorage.setItem('ep_lang', lang);
-      applyLang();
-    });
-
-    function authHeaders() {
-      const h = { 'Content-Type': 'application/json' };
-      if (token) h.Authorization = 'Bearer ' + token;
-      return h;
-    }
-
-    function switchTab(name) {
-      document.querySelectorAll('section[id^="tab-"]').forEach(s => s.classList.add('hidden'));
-      const el = document.getElementById('tab-' + name);
-      if (el) el.classList.remove('hidden');
-      document.querySelectorAll('#bottomNav button').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
-      if (name === 'quiz') renderQuizzes();
-      if (name === 'admin' && adminPass) loadAdmin();
-    }
-
-    function switchAdminSub(sub) {
-      ['users', 'verifies', 'withdraws', 'settings'].forEach(k => {
-        document.getElementById('admin-sub-' + k).classList.toggle('hidden', k !== sub);
-      });
-      document.querySelectorAll('#adminSubtabs button').forEach(b => b.classList.toggle('active', b.dataset.sub === sub));
-    }
-
-    function saveSession(nextToken, nextUser) {
-      token = nextToken || '';
-      user = nextUser || null;
-      if (token) localStorage.setItem('ep_token', token); else localStorage.removeItem('ep_token');
-      if (user) localStorage.setItem('ep_user', JSON.stringify(user)); else localStorage.removeItem('ep_user');
-    }
-
+    function toast(msg) { const el = document.getElementById('toast'); el.textContent = String(msg || ''); el.style.display = 'block'; clearTimeout(toastTimer); toastTimer = setTimeout(() => { el.style.display = 'none'; }, 2600); }
+    function pushAudit(text) { const t = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }); auditLogs.unshift(`[${t}] ${text}`); auditLogs = auditLogs.slice(0, 5); const box = document.getElementById('adminAuditLog'); box.classList.remove('hidden'); box.innerHTML = '<b>Last Actions:</b><br>' + auditLogs.map(x => esc(x)).join('<br>'); }
+    function updateDestPlaceholder() { const m = document.getElementById('wdMethod').value, inp = document.getElementById('wdDest'); inp.placeholder = m === 'Binance Pay' ? 'Enter your Binance UID (e.g. 123456789)' : 'Enter USDT (TRC20) wallet address'; inp.inputMode = m === 'Binance Pay' ? 'numeric' : 'text'; }
+    function applyLang() { const d = I18N[lang] || I18N.en; document.documentElement.lang = lang; document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr'; document.getElementById('langSelect').value = lang; document.getElementById('authTitle').textContent = d.authTitle; document.getElementById('btnLogin').textContent = d.login; document.getElementById('btnReg').textContent = d.reg; document.getElementById('lblBal').textContent = d.bal; document.getElementById('lblQuiz').textContent = d.quiz; document.getElementById('lblRef').textContent = d.ref; document.getElementById('lblRefs').textContent = d.refs; document.getElementById('lblTg').textContent = d.tg; document.getElementById('quizTitle').textContent = d.quizTitle; document.getElementById('lblWdTitle').textContent = d.wdTitle; document.getElementById('btnWithdraw').textContent = d.wdBtn; document.getElementById('lblWdHist').textContent = d.wdHist; document.getElementById('lblVerHist').textContent = d.verHist; document.querySelectorAll('#bottomNav button').forEach((b, i) => { if (d.nav[i]) b.textContent = d.nav[i]; }); render(); }
+    document.getElementById('langSelect').addEventListener('change', e => { lang = e.target.value; localStorage.setItem('ep_lang', lang); applyLang(); });
+    function authHeaders() { const h = { 'Content-Type': 'application/json' }; if (token) h.Authorization = 'Bearer ' + token; return h; }
+    function switchTab(name) { document.querySelectorAll('section[id^="tab-"]').forEach(s => s.classList.add('hidden')); document.getElementById('tab-' + name)?.classList.remove('hidden'); document.querySelectorAll('#bottomNav button').forEach(b => b.classList.toggle('active', b.dataset.tab === name)); if (name === 'quiz') renderQuizzes(); if (name === 'admin' && adminPass) loadAdmin(); }
+    function switchAdminSub(sub) { ['users','verifies','withdraws','settings'].forEach(k => document.getElementById('admin-sub-' + k).classList.toggle('hidden', k !== sub)); document.querySelectorAll('#adminSubtabs button').forEach(b => b.classList.toggle('active', b.dataset.sub === sub)); }
+    function saveSession(t, u) { token = t || ''; user = u || null; if (token) localStorage.setItem('ep_token', token); else localStorage.removeItem('ep_token'); if (user) localStorage.setItem('ep_user', JSON.stringify(user)); else localStorage.removeItem('ep_user'); }
     function render() {
-      const d = I18N[lang] || I18N.en;
-      const loggedIn = Boolean(token && user);
-      document.getElementById('authBox').classList.toggle('hidden', loggedIn);
-      document.getElementById('appBox').classList.toggle('hidden', !loggedIn);
+      const d = I18N[lang] || I18N.en, loggedIn = Boolean(token && user);
+      document.getElementById('authBox').classList.toggle('hidden', loggedIn); document.getElementById('appBox').classList.toggle('hidden', !loggedIn);
       if (!loggedIn) { document.getElementById('topBal').textContent = '$0.00'; return; }
-
-      const balNum = Number(user.balance || 0);
-      const bal = balNum.toFixed(2);
+      const balNum = Number(user.balance || 0), bal = balNum.toFixed(2);
       const serverEarned = serverClaimedToday.reduce((a, b) => a + Number(b.reward || 0), 0);
       const earnedToday = Math.min(DAILY_QUIZ_CAP, serverEarned || Number(getQuizState().earned || 0));
-
-      document.getElementById('topBal').textContent = '$' + bal;
-      document.getElementById('heroBal').textContent = '$' + bal;
+      document.getElementById('topBal').textContent = '$' + bal; document.getElementById('heroBal').textContent = '$' + bal;
       document.getElementById('goalBar').style.width = Math.min(100, (balNum / 20) * 100) + '%';
       document.getElementById('goalText').textContent = `$${bal} / $20.00`;
-      document.getElementById('userEmail').textContent = user.email || '-';
-      document.getElementById('userId').textContent = 'ID #' + (user.id || 0);
+      document.getElementById('userEmail').textContent = user.email || '-'; document.getElementById('userId').textContent = 'ID #' + (user.id || 0);
       document.getElementById('statQuiz').textContent = `$${earnedToday.toFixed(2)} / $${DAILY_QUIZ_CAP.toFixed(2)}`;
       document.getElementById('quizPoolPill').textContent = `$${earnedToday.toFixed(2)} / $${DAILY_QUIZ_CAP.toFixed(2)}`;
-      document.getElementById('statRef').textContent = user.ref_code || '-';
-      document.getElementById('statRefs').textContent = Number(user.referral_count || 0);
+      document.getElementById('statRef').textContent = user.ref_code || '-'; document.getElementById('statRefs').textContent = Number(user.referral_count || 0);
       document.getElementById('refInput').value = `${location.origin}/?ref=${encodeURIComponent(user.ref_code || '')}`;
-      document.getElementById('payIdText').textContent = payId;
-      document.getElementById('tgLabel').textContent = tgLink ? d.tgActive : d.tgPending;
-
+      document.getElementById('payIdText').textContent = payId; document.getElementById('tgLabel').textContent = tgLink ? d.tgActive : d.tgPending;
       const vb = document.getElementById('verBadge');
-      if (user.blocked) { vb.textContent = 'Blocked'; vb.className = 'badge bad'; }
-      else if (user.verified) { vb.textContent = 'Verified'; vb.className = 'badge ok'; }
-      else { vb.textContent = 'Unverified'; vb.className = 'badge'; }
-
-      const reachedMin = balNum >= 20;
-      const isVerified = Boolean(user.verified);
+      if (user.blocked) { vb.textContent = 'Blocked'; vb.className = 'badge bad'; } else if (user.verified) { vb.textContent = 'Verified'; vb.className = 'badge ok'; } else { vb.textContent = 'Unverified'; vb.className = 'badge'; }
+      const reachedMin = balNum >= 20, isVerified = Boolean(user.verified);
       document.getElementById('homeReadyBanner').classList.toggle('hidden', !reachedMin);
       document.getElementById('wdLockedBox').classList.toggle('hidden', reachedMin);
       document.getElementById('wdLockedText').textContent = `Need $${(20 - balNum).toFixed(2)} more to unlock withdrawals ($20.00 min).`;
       document.getElementById('wdVerifyBox').classList.toggle('hidden', !(reachedMin && !isVerified));
       document.getElementById('wdForm').classList.toggle('hidden', !(reachedMin && isVerified));
     }
-
     function renderQuizzes() {
-      const qs = getQuizState();
-      const claimedSet = new Set([...qs.claimedIds, ...serverClaimedToday.map(x => x.quiz_id)]);
+      const qs = getQuizState(), claimedSet = new Set([...qs.claimedIds, ...serverClaimedToday.map(x => x.quiz_id)]);
       const serverEarned = serverClaimedToday.reduce((a, b) => a + Number(b.reward || 0), 0);
       const capReached = (serverEarned || Number(qs.earned || 0)) >= DAILY_QUIZ_CAP;
-
       document.getElementById('quizList').innerHTML = QUIZZES.map(z => {
         const isDone = claimedSet.has(z.id) || capReached;
-        return `
-          <div class="item">
-            <b>${esc(z.q)}</b> <span class="muted">(+$${FIXED_QUIZ_REWARD.toFixed(2)})</span>
-            <div style="margin-top:8px">
-              ${z.opts.map(o => `<button class="opt-btn" ${isDone ? 'disabled' : ''} onclick="claimAnyOption('${z.id}', this)">${esc(o)}</button>`).join('')}
-            </div>
-            <div class="muted">${claimedSet.has(z.id) ? 'Claimed today' : (capReached ? 'Daily cap reached' : 'Tap any option to claim')}</div>
-          </div>
-        `;
+        return `<div class="item"><b>${esc(z.q)}</b> <span class="muted">(+$${FIXED_QUIZ_REWARD.toFixed(2)})</span><div style="margin-top:8px">${z.opts.map(o => `<button class="opt-btn" ${isDone ? 'disabled' : ''} onclick="claimAnyOption('${z.id}', this)">${esc(o)}</button>`).join('')}</div><div class="muted">${claimedSet.has(z.id) ? 'Claimed today' : (capReached ? 'Daily cap reached' : 'Tap any option to claim')}</div></div>`;
       }).join('');
     }
-
     async function readJson(r) { try { return await r.json(); } catch { return {}; } }
-
-    async function checkHealth() {
-      try {
-        const r = await fetch(API + '/api/health');
-        const d = await readJson(r);
-        if (d.adminBinanceId) payId = String(d.adminBinanceId);
-        if (Number(d.quizReward) >= 0) FIXED_QUIZ_REWARD = Number(d.quizReward);
-        if (Number(d.dailyQuizCap) > 0) DAILY_QUIZ_CAP = Number(d.dailyQuizCap);
-        document.getElementById('apiStatus').textContent = r.ok ? 'API Live' : 'Offline';
-        render();
-      } catch { document.getElementById('apiStatus').textContent = 'Offline'; }
-    }
-
-    async function loadTg() {
-      try {
-        const r = await fetch(API + '/api/telegram');
-        const d = await readJson(r);
-        tgLink = d.link || '';
-        render();
-      } catch {}
-    }
-
-    function openTg() {
-      if (!tgLink || !/^https?:\/\//i.test(tgLink)) return toast('Telegram link not configured yet');
-      window.open(tgLink, '_blank', 'noopener,noreferrer');
-    }
-
-    async function copyText(val, okMsg) {
-      try { await navigator.clipboard.writeText(val); toast(okMsg); } catch { toast('Copy failed'); }
-    }
+    async function checkHealth() { try { const r = await fetch(API + '/api/health'), d = await readJson(r); if (d.adminBinanceId) payId = String(d.adminBinanceId); if (Number(d.quizReward) >= 0) FIXED_QUIZ_REWARD = Number(d.quizReward); if (Number(d.dailyQuizCap) > 0) DAILY_QUIZ_CAP = Number(d.dailyQuizCap); document.getElementById('apiStatus').textContent = r.ok ? 'API Live' : 'Offline'; render(); } catch { document.getElementById('apiStatus').textContent = 'Offline'; } }
+    async function loadTg() { try { const r = await fetch(API + '/api/telegram'), d = await readJson(r); tgLink = d.link || ''; render(); } catch {} }
+    function openTg() { if (!tgLink || !/^https?:\/\//i.test(tgLink)) return toast('Telegram link not configured yet'); window.open(tgLink, '_blank', 'noopener,noreferrer'); }
+    async function copyText(val, okMsg) { try { await navigator.clipboard.writeText(val); toast(okMsg); } catch { toast('Copy failed'); } }
     function copyPayId() { copyText(payId, 'Binance Pay ID copied'); }
     function copyRef() { copyText(document.getElementById('refInput').value, 'Referral link copied'); }
-
     document.getElementById('proofInput').addEventListener('change', e => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      if (file.size > 5 * 1024 * 1024) return toast('File must be under 5MB');
-      const reader = new FileReader();
-      reader.onload = () => {
-        const img = new Image();
-        img.onload = () => {
-          const canvas = document.createElement('canvas');
-          const scale = Math.min(1, 800 / (img.width || 800));
-          canvas.width = Math.max(1, Math.round(img.width * scale));
-          canvas.height = Math.max(1, Math.round(img.height * scale));
-          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-          proofBase64 = canvas.toDataURL('image/jpeg', 0.72);
-          const prev = document.getElementById('proofPreview');
-          prev.src = proofBase64;
-          prev.classList.remove('hidden');
-        };
-        img.src = reader.result;
-      };
-      reader.readAsDataURL(file);
+      const file = e.target.files?.[0]; if (!file) return; if (file.size > 5 * 1024 * 1024) return toast('File must be under 5MB');
+      const reader = new FileReader(); reader.onload = () => { const img = new Image(); img.onload = () => { const c = document.createElement('canvas'), s = Math.min(1, 800 / (img.width || 800)); c.width = Math.max(1, Math.round(img.width * s)); c.height = Math.max(1, Math.round(img.height * s)); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); proofBase64 = c.toDataURL('image/jpeg', 0.72); const p = document.getElementById('proofPreview'); p.src = proofBase64; p.classList.remove('hidden'); }; img.src = reader.result; }; reader.readAsDataURL(file);
     });
-
-    async function runBusy(btn, fn) {
-      if (busy) return;
-      busy = true;
-      if (btn) btn.disabled = true;
-      try { await fn(); } finally { busy = false; if (btn) btn.disabled = false; }
-    }
-
-    async function doAuth(mode, btn) {
-      await runBusy(btn, async () => {
-        const name = document.getElementById('authName').value.trim();
-        const email = document.getElementById('authEmail').value.trim();
-        const password = document.getElementById('authPass').value;
-        const refCode = document.getElementById('authRef').value.trim();
-        const r = await fetch(`${API}/api/auth/${mode}`, {
-          method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            name, email, password, refCode,
-            deviceName: navigator.userAgent.slice(0, 80),
-            timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || 'America/Toronto'
-          })
-        });
-        const d = await readJson(r);
-        if (!r.ok || !d.token) return toast(d.error || 'Authentication failed');
-        saveSession(d.token, d.user || { email, balance: 0, verified: 0, quiz_count: 0, ref_code: '' });
-        switchTab('home');
-        render();
-        await refreshMe(false);
-        toast(mode === 'register' ? 'Account created' : 'Signed in');
-      });
-    }
-
-    async function refreshMe(showToast = false) {
-      if (!token) return;
-      try {
-        const r = await fetch(`${API}/api/me`, { headers: { Authorization: 'Bearer ' + token } });
-        const d = await readJson(r);
-        if (r.status === 401 || r.status === 403) { logout(); return toast(d.error || 'Session expired'); }
-        if (!r.ok) return;
-        if (d.adminBinanceId) payId = String(d.adminBinanceId);
-        if (Number(d.quizReward) >= 0) FIXED_QUIZ_REWARD = Number(d.quizReward);
-        if (Number(d.dailyQuizCap) > 0) DAILY_QUIZ_CAP = Number(d.dailyQuizCap);
-        serverClaimedToday = Array.isArray(d.claimedToday) ? d.claimedToday : [];
-        if (d.user) saveSession(token, d.user);
-        render();
-        renderQuizzes();
-        document.getElementById('verifyHistory').innerHTML = (d.verifications || []).map(v =>
-          `<div class="item"><b>#${esc(v.id)}</b> • <span class="badge">${esc(v.status)}</span><div class="muted">${esc(v.proof_note || '')}</div></div>`
-        ).join('') || '<div class="muted">No verification requests</div>';
-        document.getElementById('wdHistory').innerHTML = (d.withdrawals || []).map(w =>
-          `<div class="item"><b>$${Number(w.amount || 0).toFixed(2)}</b> (${esc(w.method)}) • <span class="badge">${esc(w.status)}</span><div class="muted">UID/Addr: ${esc(w.destination)}</div></div>`
-        ).join('') || '<div class="muted">No withdrawals yet</div>';
-        if (showToast) toast('Balance synced');
-      } catch {}
-    }
-
-    async function claimAnyOption(qid, btn) {
-      await runBusy(btn, async () => {
-        const r = await fetch(`${API}/api/quiz/claim`, {
-          method: 'POST', headers: authHeaders(), body: JSON.stringify({ quizId: qid })
-        });
-        const d = await readJson(r);
-        if (!r.ok) return toast(d.error || 'Claim failed');
-        const qs = getQuizState();
-        if (!qs.claimedIds.includes(qid)) qs.claimedIds.push(qid);
-        qs.earned = Number((Number(qs.earned || 0) + Number(d.reward || 0)).toFixed(2));
-        setQuizState(qs);
-        if (d.user) saveSession(token, d.user);
-        await refreshMe(false);
-        toast(`+$${Number(d.reward || 0).toFixed(2)} credited`);
-      });
-    }
-
-    async function submitVerify(btn) {
-      await runBusy(btn, async () => {
-        const note = document.getElementById('proofNote').value.trim();
-        const r = await fetch(`${API}/api/verify/submit`, {
-          method: 'POST', headers: authHeaders(),
-          body: JSON.stringify({ proofNote: note, proofImage: proofBase64 || null })
-        });
-        const d = await readJson(r);
-        if (!r.ok) return toast(d.error || 'Verification failed');
-        proofBase64 = '';
-        document.getElementById('proofInput').value = '';
-        document.getElementById('proofPreview').classList.add('hidden');
-        document.getElementById('proofNote').value = '';
-        await refreshMe(false);
-        toast('Verification submitted');
-      });
-    }
-
-    async function requestWithdraw(btn) {
-      await runBusy(btn, async () => {
-        const method = document.getElementById('wdMethod').value;
-        const amount = Number(document.getElementById('wdAmount').value);
-        const destination = document.getElementById('wdDest').value.trim();
-        if (method === 'Binance Pay' && !/^\d{6,14}$/.test(destination)) {
-          return toast('Enter a valid Binance UID (6–14 digits)');
-        }
-        if (!destination || !Number.isFinite(amount) || amount < 20) {
-          return toast('Minimum $20.00 and valid UID/address required');
-        }
-        const r = await fetch(`${API}/api/withdraw`, {
-          method: 'POST', headers: authHeaders(),
-          body: JSON.stringify({
-            method,
-            currency: document.getElementById('wdCurrency').value.trim() || 'USD',
-            destination, amount
-          })
-        });
-        const d = await readJson(r);
-        if (!r.ok) return toast(d.error || 'Withdrawal failed');
-        document.getElementById('wdAmount').value = '';
-        await refreshMe(false);
-        toast('Withdrawal submitted');
-      });
-    }
-
-    async function adminLogin(btn) {
-      await runBusy(btn, async () => {
-        const pass = document.getElementById('adminPassInput').value;
-        document.getElementById('adminPassInput').value = '';
-        const r = await fetch(`${API}/api/admin/overview`, { headers: { 'x-admin-pass': pass } });
-        const d = await readJson(r);
-        if (!r.ok) return toast(d.error || 'Invalid passcode');
-        adminPass = pass;
-        sessionStorage.setItem('ep_admin_sess', adminPass);
-        document.getElementById('adminLogin').classList.add('hidden');
-        document.getElementById('adminPanel').classList.remove('hidden');
-        pushAudit('Admin session unlocked');
-        renderAdmin(d);
-      });
-    }
-
-    function adminLogout() {
-      adminPass = '';
-      sessionStorage.removeItem('ep_admin_sess');
-      adminCache = null;
-      auditLogs = [];
-      document.getElementById('adminAuditLog').classList.add('hidden');
-      document.getElementById('adminPanel').classList.add('hidden');
-      document.getElementById('adminLogin').classList.remove('hidden');
-    }
-
-    async function loadAdmin(showToast = false) {
-      if (!adminPass) return;
-      try {
-        const r = await fetch(`${API}/api/admin/overview`, { headers: { 'x-admin-pass': adminPass } });
-        const d = await readJson(r);
-        if (r.status === 403) return adminLogout();
-        if (!r.ok) return;
-        document.getElementById('adminLogin').classList.add('hidden');
-        document.getElementById('adminPanel').classList.remove('hidden');
-        renderAdmin(d);
-        if (showToast) { pushAudit('Database synced'); toast('Synced'); }
-      } catch {}
-    }
-
+    async function runBusy(btn, fn) { if (busy) return; busy = true; if (btn) btn.disabled = true; try { await fn(); } finally { busy = false; if (btn) btn.disabled = false; } }
+    async function doAuth(mode, btn) { await runBusy(btn, async () => { const name = document.getElementById('authName').value.trim(), email = document.getElementById('authEmail').value.trim(), password = document.getElementById('authPass').value, refCode = document.getElementById('authRef').value.trim(); const r = await fetch(`${API}/api/auth/${mode}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name, email, password, refCode, deviceName: navigator.userAgent.slice(0, 80), timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || 'America/Toronto' }) }); const d = await readJson(r); if (!r.ok || !d.token) return toast(d.error || 'Authentication failed'); saveSession(d.token, d.user || { email, balance: 0, verified: 0, quiz_count: 0, ref_code: '' }); switchTab('home'); render(); await refreshMe(false); toast(mode === 'register' ? 'Account created' : 'Signed in'); }); }
+    async function refreshMe(showToast = false) { if (!token) return; try { const r = await fetch(`${API}/api/me`, { headers: { Authorization: 'Bearer ' + token } }), d = await readJson(r); if (r.status === 401 || r.status === 403) { logout(); return toast(d.error || 'Session expired'); } if (!r.ok) return; if (d.adminBinanceId) payId = String(d.adminBinanceId); if (Number(d.quizReward) >= 0) FIXED_QUIZ_REWARD = Number(d.quizReward); if (Number(d.dailyQuizCap) > 0) DAILY_QUIZ_CAP = Number(d.dailyQuizCap); serverClaimedToday = Array.isArray(d.claimedToday) ? d.claimedToday : []; if (d.user) saveSession(token, d.user); render(); renderQuizzes(); document.getElementById('verifyHistory').innerHTML = (d.verifications || []).map(v => `<div class="item"><b>#${esc(v.id)}</b> • <span class="badge">${esc(v.status)}</span><div class="muted">${esc(v.proof_note || '')}</div></div>`).join('') || '<div class="muted">No verification requests</div>'; document.getElementById('wdHistory').innerHTML = (d.withdrawals || []).map(w => `<div class="item"><b>$${Number(w.amount || 0).toFixed(2)}</b> (${esc(w.method)}) • <span class="badge">${esc(w.status)}</span><div class="muted">UID/Addr: ${esc(w.destination)}</div></div>`).join('') || '<div class="muted">No withdrawals yet</div>'; if (showToast) toast('Balance synced'); } catch {} }
+    async function claimAnyOption(qid, btn) { await runBusy(btn, async () => { const r = await fetch(`${API}/api/quiz/claim`, { method: 'POST', headers: authHeaders(), body: JSON.stringify({ quizId: qid }) }), d = await readJson(r); if (!r.ok) return toast(d.error || 'Claim failed'); const qs = getQuizState(); if (!qs.claimedIds.includes(qid)) qs.claimedIds.push(qid); qs.earned = Number((Number(qs.earned || 0) + Number(d.reward || 0)).toFixed(2)); setQuizState(qs); if (d.user) saveSession(token, d.user); await refreshMe(false); toast(`+$${Number(d.reward || 0).toFixed(2)} credited`); }); }
+    async function submitVerify(btn) { await runBusy(btn, async () => { const note = document.getElementById('proofNote').value.trim(); const r = await fetch(`${API}/api/verify/submit`, { method: 'POST', headers: authHeaders(), body: JSON.stringify({ proofNote: note, proofImage: proofBase64 || null }) }), d = await readJson(r); if (!r.ok) return toast(d.error || 'Verification failed'); proofBase64 = ''; document.getElementById('proofInput').value = ''; document.getElementById('proofPreview').classList.add('hidden'); document.getElementById('proofNote').value = ''; await refreshMe(false); toast('Verification submitted'); }); }
+    async function requestWithdraw(btn) { await runBusy(btn, async () => { const method = document.getElementById('wdMethod').value, amount = Number(document.getElementById('wdAmount').value), destination = document.getElementById('wdDest').value.trim(); if (method === 'Binance Pay' && !/^\d{6,14}$/.test(destination)) return toast('Enter a valid Binance UID (6–14 digits)'); if (!destination || !Number.isFinite(amount) || amount < 20) return toast('Minimum $20.00 and valid UID/address required'); const r = await fetch(`${API}/api/withdraw`, { method: 'POST', headers: authHeaders(), body: JSON.stringify({ method, currency: document.getElementById('wdCurrency').value.trim() || 'USD', destination, amount }) }), d = await readJson(r); if (!r.ok) return toast(d.error || 'Withdrawal failed'); document.getElementById('wdAmount').value = ''; await refreshMe(false); toast('Withdrawal submitted'); }); }
+    async function adminLogin(btn) { await runBusy(btn, async () => { const pass = document.getElementById('adminPassInput').value; document.getElementById('adminPassInput').value = ''; const r = await fetch(`${API}/api/admin/overview`, { headers: { 'x-admin-pass': pass } }), d = await readJson(r); if (!r.ok) return toast(d.error || 'Invalid passcode'); adminPass = pass; sessionStorage.setItem('ep_admin_sess', adminPass); document.getElementById('adminLogin').classList.add('hidden'); document.getElementById('adminPanel').classList.remove('hidden'); pushAudit('Admin session unlocked'); renderAdmin(d); }); }
+    function adminLogout() { adminPass = ''; sessionStorage.removeItem('ep_admin_sess'); adminCache = null; auditLogs = []; document.getElementById('adminAuditLog').classList.add('hidden'); document.getElementById('adminPanel').classList.add('hidden'); document.getElementById('adminLogin').classList.remove('hidden'); }
+    async function loadAdmin(showToast = false) { if (!adminPass) return; try { const r = await fetch(`${API}/api/admin/overview`, { headers: { 'x-admin-pass': adminPass } }), d = await readJson(r); if (r.status === 403) return adminLogout(); if (!r.ok) return; document.getElementById('adminLogin').classList.add('hidden'); document.getElementById('adminPanel').classList.remove('hidden'); renderAdmin(d); if (showToast) { pushAudit('Database synced'); toast('Synced'); } } catch {} }
     function renderAdmin(d) {
-      adminCache = d;
-      document.getElementById('tgInput').value = d.telegramLink || '';
-      document.getElementById('payInput').value = d.adminBinanceId || payId;
-      document.getElementById('quizRewardInput').value = d.quizReward ?? FIXED_QUIZ_REWARD;
-      document.getElementById('quizCapInput').value = d.dailyQuizCap ?? DAILY_QUIZ_CAP;
-
-      const users = d.users || [];
-      const pendingWd = (d.withdrawals || []).filter(w => w.status === 'pending').length;
-      const pendingVer = (d.verifications || []).filter(v => v.status === 'pending').length;
-      document.getElementById('adminStats').innerHTML = `
-        <div class="stat"><small>Users</small><strong>${users.length}</strong></div>
-        <div class="stat"><small>Pending Verify</small><strong>${pendingVer}</strong></div>
-        <div class="stat"><small>Pending WD</small><strong>${pendingWd}</strong></div>
-      `;
+      adminCache = d; document.getElementById('tgInput').value = d.telegramLink || ''; document.getElementById('payInput').value = d.adminBinanceId || payId; document.getElementById('quizRewardInput').value = d.quizReward ?? FIXED_QUIZ_REWARD; document.getElementById('quizCapInput').value = d.dailyQuizCap ?? DAILY_QUIZ_CAP;
+      const users = d.users || [], pendingWd = (d.withdrawals || []).filter(w => w.status === 'pending').length, pendingVer = (d.verifications || []).filter(v => v.status === 'pending').length;
+      document.getElementById('adminStats').innerHTML = `<div class="stat"><small>Users</small><strong>${users.length}</strong></div><div class="stat"><small>Pending Verify</small><strong>${pendingVer}</strong></div><div class="stat"><small>Pending WD</small><strong>${pendingWd}</strong></div>`;
       filterAdminUsers();
-
-      document.getElementById('adminVerifies').innerHTML = (d.verifications || []).map(v => {
-        const imgHtml = v.proof_image && /^data:image\/(png|jpeg|jpg|webp);base64,/i.test(v.proof_image)
-          ? `<a href="${v.proof_image}" target="_blank" rel="noopener"><img src="${v.proof_image}" style="max-width:100%;max-height:200px;border-radius:10px;margin-top:8px;display:block" alt="Proof" /></a>` : '';
-        const cls = v.status === 'approved' ? 'badge ok' : (v.status === 'rejected' ? 'badge bad' : 'badge');
-        return `<div class="item">
-          <b>${esc(v.email)}</b> • <span class="${cls}">${esc(v.status.toUpperCase())}</span>
-          <div class="muted" style="margin-top:4px">Pay ID: ${esc(v.binance_id || payId)} • Note: ${esc(v.proof_note || '-')}</div>
-          ${imgHtml}
-          <div class="row" style="margin-top:8px">
-            <button class="green mini" onclick="decideVer(${Number(v.id)}, true, '${esc(v.email)}')">Approve</button>
-            <button class="red mini" onclick="decideVer(${Number(v.id)}, false, '${esc(v.email)}')">Reject</button>
-          </div>
-        </div>`;
-      }).join('') || '<div class="muted">No verifications</div>';
-
-      document.getElementById('adminWithdraws').innerHTML = (d.withdrawals || []).map(w => {
-        const cls = w.status === 'paid' || w.status === 'approved' ? 'badge ok' : (w.status === 'rejected' ? 'badge bad' : 'badge');
-        return `<div class="item">
-          <b>${esc(w.email)}</b> • $${Number(w.amount || 0).toFixed(2)} (Net $${Number(w.net_amount || 0).toFixed(2)}) • <span class="${cls}">${esc(w.status.toUpperCase())}</span>
-          <div class="muted">${esc(w.method)} — UID/Addr: <b>${esc(w.destination)}</b></div>
-          <div class="row" style="margin-top:8px">
-            <button class="amber mini" onclick="decideWd(${Number(w.id)}, 'approved', false, '${esc(w.email)}')">Approve</button>
-            <button class="green mini" onclick="decideWd(${Number(w.id)}, 'paid', false, '${esc(w.email)}')">Paid</button>
-            <button class="red mini" onclick="decideWd(${Number(w.id)}, 'rejected', true, '${esc(w.email)}')">Reject & Refund</button>
-          </div>
-        </div>`;
-      }).join('') || '<div class="muted">No withdrawals</div>';
+      document.getElementById('adminVerifies').innerHTML = (d.verifications || []).map(v => { const img = v.proof_image && /^data:image\/(png|jpeg|jpg|webp);base64,/i.test(v.proof_image) ? `<a href="${v.proof_image}" target="_blank" rel="noopener"><img src="${v.proof_image}" style="max-width:100%;max-height:200px;border-radius:10px;margin-top:8px;display:block" alt="Proof" /></a>` : ''; const cls = v.status === 'approved' ? 'badge ok' : (v.status === 'rejected' ? 'badge bad' : 'badge'); return `<div class="item"><b>${esc(v.email)}</b> • <span class="${cls}">${esc(v.status.toUpperCase())}</span><div class="muted" style="margin-top:4px">Pay ID: ${esc(v.binance_id || payId)} • Note: ${esc(v.proof_note || '-')}</div>${img}<div class="row" style="margin-top:8px"><button class="green mini" onclick="decideVer(${Number(v.id)}, true, '${esc(v.email)}')">Approve</button><button class="red mini" onclick="decideVer(${Number(v.id)}, false, '${esc(v.email)}')">Reject</button></div></div>`; }).join('') || '<div class="muted">No verifications</div>';
+      document.getElementById('adminWithdraws').innerHTML = (d.withdrawals || []).map(w => { const cls = w.status === 'paid' || w.status === 'approved' ? 'badge ok' : (w.status === 'rejected' ? 'badge bad' : 'badge'); return `<div class="item"><b>${esc(w.email)}</b> • $${Number(w.amount || 0).toFixed(2)} (Net $${Number(w.net_amount || 0).toFixed(2)}) • <span class="${cls}">${esc(w.status.toUpperCase())}</span><div class="muted">${esc(w.method)} — UID/Addr: <b>${esc(w.destination)}</b></div><div class="row" style="margin-top:8px"><button class="amber mini" onclick="decideWd(${Number(w.id)}, 'approved', false, '${esc(w.email)}')">Approve</button><button class="green mini" onclick="decideWd(${Number(w.id)}, 'paid', false, '${esc(w.email)}')">Paid</button><button class="red mini" onclick="decideWd(${Number(w.id)}, 'rejected', true, '${esc(w.email)}')">Reject & Refund</button></div></div>`; }).join('') || '<div class="muted">No withdrawals</div>';
     }
-
-    function filterAdminUsers() {
-      if (!adminCache) return;
-      const q = (document.getElementById('adminSearch').value || '').toLowerCase().trim();
-      const users = (adminCache.users || []).filter(u =>
-        [u.email, u.name, u.ip_address, u.device_name, u.ref_code].some(v => String(v || '').toLowerCase().includes(q))
-      );
-      document.getElementById('adminUsers').innerHTML = users.map(u => `
-        <div class="item">
-          <div class="row" style="justify-content:space-between">
-            <b>${esc(u.email)}</b>
-            <span class="muted">ID #${esc(u.id)} • Refs: ${Number(u.referral_count || 0)}</span>
-          </div>
-          <div class="muted" style="margin-top:4px">
-            Balance: <b>$${Number(u.balance || 0).toFixed(2)}</b> • Ref: ${esc(u.ref_code)} • ${u.verified ? 'Verified' : 'Unverified'} • ${u.blocked ? 'Blocked' : 'Active'}
-          </div>
-          <div class="muted">IP: ${esc(u.ip_address || '-')} • TZ: ${esc(u.timezone || '-')} • VPN: ${u.vpn_flag ? 'Yes' : 'No'}</div>
-          <div class="row" style="margin-top:8px">
-            <button class="red mini" onclick="modUser(${Number(u.id)}, { blocked: ${u.blocked ? 0 : 1} }, '${u.blocked ? 'Unblocked' : 'Blocked'} #${Number(u.id)}')">${u.blocked ? 'Unblock' : 'Block'}</button>
-            <button class="green mini" onclick="modUser(${Number(u.id)}, { verified: ${u.verified ? 0 : 1} }, '${u.verified ? 'Unverified' : 'Verified'} #${Number(u.id)}')">${u.verified ? 'Unverify' : 'Verify'}</button>
-            <button class="mini" onclick="setExactBalance(${Number(u.id)}, ${Number(u.balance || 0)})">Set Balance</button>
-          </div>
-        </div>
-      `).join('') || '<div class="muted">No users found</div>';
-    }
-
-    async function setExactBalance(id, currentBal) {
-      const raw = prompt(`New exact balance (USD) for user #${id}:`, Number(currentBal).toFixed(2));
-      if (raw === null) return;
-      const val = Number(raw);
-      if (!Number.isFinite(val) || val < 0) return toast('Invalid balance');
-      await modUser(id, { balance: val }, `Balance set to $${val.toFixed(2)} for #${id}`);
-    }
-
-    async function modUser(id, body, label) {
-      const r = await fetch(`${API}/api/admin/users/${id}/moderate`, {
-        method: 'POST', headers: { 'Content-Type': 'application/json', 'x-admin-pass': adminPass }, body: JSON.stringify(body)
-      });
-      if (!r.ok) return toast('Update failed');
-      pushAudit(label || `Updated user #${id}`);
-      await loadAdmin(false);
-      await refreshMe(false);
-      toast(label || 'Updated');
-    }
-
-    async function decideVer(id, approve, email) {
-      const r = await fetch(`${API}/api/admin/verifications/${id}`, {
-        method: 'POST', headers: { 'Content-Type': 'application/json', 'x-admin-pass': adminPass }, body: JSON.stringify({ approve })
-      });
-      if (!r.ok) return toast('Action failed');
-      const msg = `${approve ? 'APPROVED' : 'REJECTED'} verification #${id} (${email})`;
-      pushAudit(msg);
-      await loadAdmin(false);
-      await refreshMe(false);
-      toast(msg);
-    }
-
-    async function decideWd(id, status, refund, email) {
-      const r = await fetch(`${API}/api/admin/withdrawals/${id}`, {
-        method: 'POST', headers: { 'Content-Type': 'application/json', 'x-admin-pass': adminPass }, body: JSON.stringify({ status, refund })
-      });
-      if (!r.ok) return toast('Action failed');
-      const msg = `${status.toUpperCase()}${refund ? ' + REFUNDED' : ''} WD #${id} (${email})`;
-      pushAudit(msg);
-      await loadAdmin(false);
-      await refreshMe(false);
-      toast(msg);
-    }
-
-    async function saveSettings(btn) {
-      await runBusy(btn, async () => {
-        const telegramLink = document.getElementById('tgInput').value.trim();
-        const adminBinanceId = document.getElementById('payInput').value.trim() || '1000095239';
-        const quizReward = Number(document.getElementById('quizRewardInput').value);
-        const dailyQuizCap = Number(document.getElementById('quizCapInput').value);
-
-        const r = await fetch(`${API}/api/admin/settings`, {
-          method: 'POST', headers: { 'Content-Type': 'application/json', 'x-admin-pass': adminPass },
-          body: JSON.stringify({ telegramLink, adminBinanceId, quizReward, dailyQuizCap })
-        });
-        if (!r.ok) return toast('Save failed');
-        payId = adminBinanceId;
-        pushAudit('Saved app settings');
-        await checkHealth();
-        await loadTg();
-        await loadAdmin(false);
-        toast('Settings saved');
-      });
-    }
-
+    function filterAdminUsers() { if (!adminCache) return; const q = (document.getElementById('adminSearch').value || '').toLowerCase().trim(); const users = (adminCache.users || []).filter(u => [u.email, u.name, u.ip_address, u.device_name, u.ref_code].some(v => String(v || '').toLowerCase().includes(q))); document.getElementById('adminUsers').innerHTML = users.map(u => `<div class="item"><div class="row" style="justify-content:space-between"><b>${esc(u.email)}</b><span class="muted">ID #${esc(u.id)} • Refs: ${Number(u.referral_count || 0)}</span></div><div class="muted" style="margin-top:4px">Balance: <b>$${Number(u.balance || 0).toFixed(2)}</b> • Ref: ${esc(u.ref_code)} • ${u.verified ? 'Verified' : 'Unverified'} • ${u.blocked ? 'Blocked' : 'Active'}</div><div class="muted">IP: ${esc(u.ip_address || '-')} • TZ: ${esc(u.timezone || '-')} • VPN: ${u.vpn_flag ? 'Yes' : 'No'}</div><div class="muted">Device: ${esc(u.device_name || '-')}</div><div class="row" style="margin-top:8px"><button class="red mini" onclick="modUser(${Number(u.id)}, { blocked: ${u.blocked ? 0 : 1} }, '${u.blocked ? 'Unblocked' : 'Blocked'} #${Number(u.id)}')">${u.blocked ? 'Unblock' : 'Block'}</button><button class="green mini" onclick="modUser(${Number(u.id)}, { verified: ${u.verified ? 0 : 1} }, '${u.verified ? 'Unverified' : 'Verified'} #${Number(u.id)}')">${u.verified ? 'Unverify' : 'Verify'}</button><button class="mini" onclick="setExactBalance(${Number(u.id)}, ${Number(u.balance || 0)})">Set Balance</button></div></div>`).join('') || '<div class="muted">No users found</div>'; }
+    async function setExactBalance(id, currentBal) { const raw = prompt(`New exact balance (USD) for user #${id}:`, Number(currentBal).toFixed(2)); if (raw === null) return; const val = Number(raw); if (!Number.isFinite(val) || val < 0) return toast('Invalid balance'); await modUser(id, { balance: val }, `Balance set to $${val.toFixed(2)} for #${id}`); }
+    async function modUser(id, body, label) { const r = await fetch(`${API}/api/admin/users/${id}/moderate`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-admin-pass': adminPass }, body: JSON.stringify(body) }); if (!r.ok) return toast('Update failed'); pushAudit(label || `Updated user #${id}`); await loadAdmin(false); await refreshMe(false); toast(label || 'Updated'); }
+    async function decideVer(id, approve, email) { const r = await fetch(`${API}/api/admin/verifications/${id}`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-admin-pass': adminPass }, body: JSON.stringify({ approve }) }); if (!r.ok) return toast('Action failed'); const msg = `${approve ? 'APPROVED' : 'REJECTED'} verification #${id} (${email})`; pushAudit(msg); await loadAdmin(false); await refreshMe(false); toast(msg); }
+    async function decideWd(id, status, refund, email) { const r = await fetch(`${API}/api/admin/withdrawals/${id}`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-admin-pass': adminPass }, body: JSON.stringify({ status, refund }) }); if (!r.ok) return toast('Action failed'); const msg = `${status.toUpperCase()}${refund ? ' + REFUNDED' : ''} WD #${id} (${email})`; pushAudit(msg); await loadAdmin(false); await refreshMe(false); toast(msg); }
+    async function saveSettings(btn) { await runBusy(btn, async () => { const telegramLink = document.getElementById('tgInput').value.trim(), adminBinanceId = document.getElementById('payInput').value.trim() || '1000095239', quizReward = Number(document.getElementById('quizRewardInput').value), dailyQuizCap = Number(document.getElementById('quizCapInput').value); const r = await fetch(`${API}/api/admin/settings`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-admin-pass': adminPass }, body: JSON.stringify({ telegramLink, adminBinanceId, quizReward, dailyQuizCap }) }); if (!r.ok) return toast('Save failed'); payId = adminBinanceId; pushAudit('Saved app settings'); await checkHealth(); await loadTg(); await loadAdmin(false); toast('Settings saved'); }); }
     function logout() { saveSession('', null); serverClaimedToday = []; switchTab('home'); render(); }
-
-    updateDestPlaceholder();
-    applyLang();
-    checkHealth();
-    loadTg();
-    render();
-    if (token) refreshMe(false);
+    updateDestPlaceholder(); applyLang(); checkHealth(); loadTg(); render(); if (token) refreshMe(false);
   </script>
 </body>
 </html>
